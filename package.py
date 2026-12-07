@@ -1,4 +1,4 @@
-"""Build and package the client and world without bundling game files or BepInEx."""
+"""Build the client and world, optionally including a verified BepInEx setup bundle. No game files are packaged."""
 import argparse
 import hashlib
 from pathlib import Path
@@ -35,7 +35,11 @@ this zip goes in the game folder, the one with ConbunnCardboard.exe.
 7. start the game, press F8 on the title screen, and connect.
    F7 switches toast/feed notifications; F9 opens the check browser.
 
-the full readme lives in the repo. have fun, and don't stand on the cables.
+v0.5.0 needs its matching APWorld and a new seed; older seeds need their old client.
+the full readme is included as ConbunnArchipelago-README.md and lives in the repo:
+https://github.com/atlasnail/ap-conbunn
+
+have fun, and don't stand on the cables.
 """
 
 parser = argparse.ArgumentParser(description=__doc__)
@@ -70,6 +74,7 @@ with ZipFile(ROOT / 'ConbunnArchipelago-Snail-client.zip', 'w', ZIP_DEFLATED) as
     for name in CLIENT_FILES:
         archive.write(CLIENT / name, f'BepInEx/plugins/ConbunnArchipelago/{name}')
     archive.writestr('INSTALL.txt', INSTALL_TEXT)
+    archive.write(ROOT / 'README.md', 'ConbunnArchipelago-README.md')
 print('built world/conbunn_cardboard_snail.apworld and ConbunnArchipelago-Snail-client.zip')
 
 if args.bepinex_zip:
@@ -86,6 +91,8 @@ if args.bepinex_zip:
         archive.write(ROOT / 'world/conbunn_cardboard_snail.apworld', 'conbunn_cardboard_snail.apworld')
         archive.write(ROOT / 'world/test.yaml', 'test.yaml')
         archive.write(ROOT / 'README.md', 'README.md')
+        archive.write(ROOT / 'RELEASE_NOTES.md', 'RELEASE_NOTES.md')
+        archive.write(ROOT / 'installer/README.md', 'INSTALLER-README.md')
         for path in sorted((ROOT / 'third_party').iterdir()):
             archive.write(path, 'licenses/' + path.name)
         archive.write(args.doorstop_source, 'licenses/UnityDoorstop-4.5.0-source.zip')

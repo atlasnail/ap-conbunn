@@ -16,8 +16,15 @@ get the files from [releases](https://github.com/atlasnail/ap-conbunn/releases/l
 - `ConbunnArchipelago-Snail-client.zip`: just the client, for an existing BepInEx installation.
 - `conbunn_cardboard_snail.apworld`: install through the Archipelago launcher.
 - `test.yaml`: documented player options. also available as [world/test.yaml](world/test.yaml).
+- `Conbunn-Cardboard-Snail-v0.5.0.mediawiki`: paste-ready source for the Archipelago community wiki article.
 
 you need the Windows Steam game and Archipelago. generation and local-server testing use **Archipelago 0.6.7**; the world declares 0.6.5 minimum. building from source also needs Python 3 and the .NET SDK.
+
+## upgrading from v0.4.4 or earlier
+
+close the game, keep a copy of your old client if you still play an older seed, and install the v0.5.0 client and APWorld together. update your player YAML and generate a new multiworld. a seed generated with the previous world cannot enable the new checks or items.
+
+an existing, initialized BepInEx installation does not need another first-run setup. the setup installer backs up the previous mod folder; the client-only ZIP can also update an existing installation. your server and slot settings remain in the local BepInEx config. the normal YAML defaults still use a 25-CD goal, 40 CDs in the pool, CD/costume checks on, and traps/visit checks/random starts off.
 
 ## install with the setup package
 
@@ -145,6 +152,10 @@ python tests/run_world_tests.py --ap-root "C:/path/to/Archipelago"
 ```
 
 see [tests/README.md](tests/README.md) for runtime-test scope and limitations.
+
+## community wiki
+
+the [atlasnail wiki link](https://archipelago.miraheze.org/wiki/Conbunn_Cardboard_%28atlasnail%29) redirects to [Conbunn Cardboard (Snail Version)](https://archipelago.miraheze.org/wiki/Conbunn_Cardboard_%28Snail_Version%29). editable MediaWiki source for the v0.5.0 article is in [docs/wiki/Conbunn-Cardboard-Snail-v0.5.0.mediawiki](docs/wiki/Conbunn-Cardboard-Snail-v0.5.0.mediawiki), with paste instructions in [docs/wiki/README.md](docs/wiki/README.md). the original redirect can stay in place.
 
 ## if it breaks
 
