@@ -1,5 +1,17 @@
 # changelog
 
+## v0.4.0 — 2026-12-07
+
+notification cards and readable CD check names.
+
+- toast cards are smaller, no longer tilted, and use a readable UI font. text has proper padding and enough vertical room, so the top-left label and descenders no longer clip.
+- long toast titles and check names are ellipsized at two lines instead of clipping or spilling out of the card.
+- the cardboard and tape look stays. the colored edge still shows whether a card is a check, an item, or a note.
+- when a check and its item pair on a solo card, the item name is the headline and the check name is underneath it.
+- checks no longer produce a separate "picked up" card. items sent by other players are marked "received" instead of "got".
+- CD checks now use the in-game disc title plus `(CD)` instead of area labels. for example: `Bunbun Rush B(un) (CD)`, `It was on that moment (CD)`, and `Fuya's Dedication EP (CD)`.
+- location IDs are unchanged. existing seeds keep the names they were generated with; generate a fresh seed to see the new labels.
+
 ## v0.3.1 — 2026-12-07
 
 connection screen cleanup. no gameplay changes.

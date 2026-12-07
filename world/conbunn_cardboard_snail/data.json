@@ -1009,163 +1009,163 @@
   ],
   "cds": [
     [
-      "Cutout Forest CD #1",
+      "Bunbun Rush B(un) (CD)",
       "Cutout Forest"
     ],
     [
-      "Cutout Forest CD #2",
+      "Linked Waves (CD)",
       "Cutout Forest"
     ],
     [
-      "Ribbon Village CD #1",
+      "Trouble Shooting (CD)",
       "Ribbon Village"
     ],
     [
-      "Ribbon Village CD #2",
+      "Void() (CD)",
       "Ribbon Village"
     ],
     [
-      "Ribbon Village CD #3",
+      "Testroom (CD)",
       "Ribbon Village"
     ],
     [
-      "Ribbon Village CD #4",
+      "Please Me With You (CD)",
       "Ribbon Village"
     ],
     [
-      "Origami Tree CD #1",
+      "It was on that moment (CD)",
       "Origami Tree (Ribbon Village)"
     ],
     [
-      "Bunny Circuit CD #1",
+      "Aerodynamix (CD)",
       "Bunny Circuit (Ribbon Village)"
     ],
     [
-      "IBee's Honeycomb CD #1",
+      "Arbeetrary (CD)",
       "IBee's Honeycomb (Ribbon Village)"
     ],
     [
-      "Paint Hills CD #1",
+      "Toxostoma Rufum (CD)",
       "Paint Hills"
     ],
     [
-      "Paint Hills CD #2",
+      "Lighting State (CD)",
       "Paint Hills"
     ],
     [
-      "Paint Hills CD #3",
+      "Bunny Groove (CD)",
       "Paint Hills"
     ],
     [
-      "Paint Hills CD #4",
+      "500 Planet Shards (CD)",
       "Paint Hills"
     ],
     [
-      "Graffiti Panels CD #1",
+      "Bite of Brain (CD)",
       "Graffiti Panels (Paint Hills)"
     ],
     [
-      "Paint Hills CD #5",
+      "Floating On a Cut Pyramid Vex (CD)",
       "Paint Hills"
     ],
     [
-      "Paint Hills CD #6",
+      "Null Reference (CD)",
       "Paint Hills"
     ],
     [
-      "Paint Hills CD #7",
+      "Crimson Vortex (CD)",
       "Paint Hills"
     ],
     [
-      "Paint Hills CD #8",
+      "Call Me Leader (CD)",
       "Paint Hills"
     ],
     [
-      "Mountain Confetti CD #1",
+      "Spider Trap (CD)",
       "Mountain Confetti"
     ],
     [
-      "Mountain Confetti CD #2",
+      "Soft Feelings (CD)",
       "Mountain Confetti"
     ],
     [
-      "Cotton Skies CD #1",
+      "Take the Flight (CD)",
       "Cotton Skies (Mountain Confetti)"
     ],
     [
-      "Cardbun Viewing Area CD #1",
+      "Year of the bunny (CD)",
       "Cardbun Viewing Area (Paper Bay)"
     ],
     [
-      "Paper Bay CD #1",
+      "Original Soundtrack (CD)",
       "Paper Bay"
     ],
     [
-      "Paper Bay CD #2",
+      "Hardkore Euphoria (CD)",
       "Paper Bay"
     ],
     [
-      "Paper Bay CD #3",
+      "Dragon Bunny Untold Legend (CD)",
       "Paper Bay"
     ],
     [
-      "Paper Bay CD #4",
+      "Reminiscence (CD)",
       "Paper Bay"
     ],
     [
-      "Paper Bay CD #5",
+      "Shatter Reality (CD)",
       "Paper Bay"
     ],
     [
-      "Ink Beach CD #1",
+      "Fuya's Dedication EP (CD)",
       "Ink Beach (Paper Bay)"
     ],
     [
-      "Clay Canyon CD #1",
+      "New Concept (CD)",
       "Clay Canyon"
     ],
     [
-      "Samual Golf CD #1",
+      "CSFC (CD)",
       "Samual Golf (Clay Canyon)"
     ],
     [
-      "Sticker Park CD #1",
+      "Nova Plasma Blaster (CD)",
       "Sticker Park"
     ],
     [
-      "Dragon Raceway CD #1",
+      "Wave Function Collapsed (CD)",
       "Dragon Raceway (Sticker Park)"
     ],
     [
-      "Cardboard Station CD #1",
+      "Cardbun Collapse (CD)",
       "Cardboard Station (Sticker Park)"
     ],
     [
-      "Cardboard Station CD #2",
+      "Among the Stars (CD)",
       "Cardboard Station (Sticker Park)"
     ],
     [
-      "Polystyrene Peak CD #1",
+      "cruSSSSher (CD)",
       "Polystyrene Peak"
     ],
     [
-      "Polystyrene Peak CD #2",
+      "While Breach (CD)",
       "Polystyrene Peak"
     ],
     [
-      "Polystyrene Peak CD #3",
+      "Ambeeguous (CD)",
       "Polystyrene Peak"
     ],
     [
-      "Polystyrene Peak CD #4",
+      "I really like U (CD)",
       "Polystyrene Peak"
     ],
     [
-      "Glue Summit CD #1",
+      "Neverending Summit (CD)",
       "Glue Summit (Polystyrene Peak)"
     ],
     [
-      "Polystyrene Peak CD #5",
+      "Birds and Clouds (CD)",
       "Polystyrene Peak"
     ]
   ],
@@ -1246,21 +1246,21 @@
         1
       ]
     ],
-    "Origami Tree CD #1": [
+    "It was on that moment (CD)": [
       [
         "item",
         "Bounce Pads",
         1
       ]
     ],
-    "Bunny Circuit CD #1": [
+    "Aerodynamix (CD)": [
       [
         "item",
         "Bounce Pads",
         1
       ]
     ],
-    "Paint Hills CD #4": [
+    "500 Planet Shards (CD)": [
       [
         "item",
         "Bounce Pads",
@@ -1295,7 +1295,7 @@
         1
       ]
     ],
-    "Cardbun Viewing Area CD #1": [
+    "Year of the bunny (CD)": [
       [
         "item",
         "Bounce Pads",
@@ -1351,21 +1351,21 @@
         1
       ]
     ],
-    "Paper Bay CD #1": [
+    "Original Soundtrack (CD)": [
       [
         "item",
         "Bounce Pads",
         1
       ]
     ],
-    "Paper Bay CD #2": [
+    "Hardkore Euphoria (CD)": [
       [
         "item",
         "Bounce Pads",
         1
       ]
     ],
-    "Paper Bay CD #3": [
+    "Dragon Bunny Untold Legend (CD)": [
       [
         "item",
         "Bounce Pads",
@@ -1393,7 +1393,7 @@
         1
       ]
     ],
-    "Paper Bay CD #5": [
+    "Shatter Reality (CD)": [
       [
         "item",
         "Bounce Pads",
@@ -1456,14 +1456,14 @@
         1
       ]
     ],
-    "Sticker Park CD #1": [
+    "Nova Plasma Blaster (CD)": [
       [
         "item",
         "Bounce Pads",
         1
       ]
     ],
-    "Polystyrene Peak CD #4": [
+    "I really like U (CD)": [
       [
         "item",
         "Bounce Pads",
@@ -1512,7 +1512,7 @@
         1
       ]
     ],
-    "Polystyrene Peak CD #5": [
+    "Birds and Clouds (CD)": [
       [
         "item",
         "Bounce Pads",

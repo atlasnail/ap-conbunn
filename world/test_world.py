@@ -21,6 +21,15 @@ class SnailWorldTests(unittest.TestCase):
         self.assertEqual(ITEM_IDS['Dash'], 21)
         self.assertEqual(ITEM_IDS['CD'], 23)
 
+    def test_cd_checks_use_disc_titles(self):
+        cd_names = [row[0] for row in DATA['cds']]
+        self.assertEqual(len(cd_names), 40)
+        self.assertTrue(all(name.endswith(' (CD)') for name in cd_names))
+        self.assertIn('Bunbun Rush B(un) (CD)', LOCATION_IDS)
+        self.assertIn("Fuya's Dedication EP (CD)", LOCATION_IDS)
+        self.assertNotIn('Cutout Forest CD #1', LOCATION_IDS)
+        self.assertTrue(all(name in LOCATION_IDS for name in cd_names))
+
     def test_options_and_pool(self):
         world = self.generate(cds_required_to_goal=5, cds_in_pool=5, start_with_dash=True,
                               start_with_bounce_pads=True, start_with_cable_car=True)
@@ -51,7 +60,9 @@ class SnailWorldTests(unittest.TestCase):
         if original is None:
             self.skipTest('Install the original APWorld to test coexistence')
         self.assertEqual(original.item_name_to_id, ITEM_IDS)
-        self.assertEqual(original.location_name_to_id, LOCATION_IDS)
+        # The Snail Version intentionally uses readable CD titles, so names differ;
+        # the stable location IDs are what the two worlds share.
+        self.assertEqual(set(original.location_name_to_id.values()), set(LOCATION_IDS.values()))
         self.assertIsNot(original, ConbunnCardboardSnailWorld)
 
 

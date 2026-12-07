@@ -43,7 +43,7 @@ close the game before swapping clients. don't try to run this and the original B
 
 - **F8** opens/closes the panel. it also releases your cursor, so close it before walking.
 - checks only pop up once the server confirms them. no more "check queued" noise.
-- notification cards have a timestamp, what you picked up (the check name), and what you got for it. they fade in and out on their own.
+- notification cards show the item you got, the check it came from (in solo), and a timestamp. items sent by other players say "received". they fade in and out on their own.
 - in a solo seed, the check and its item share one card. in a multiplayer seed they stay separate, so it doesn't claim someone else's item as yours.
 - try to walk through a transition you haven't unlocked and you'll get a brick wall and a very polite **nuh uh!**, plus a reminder of what you're missing. the wall is just a visual; you can keep walking around.
 - the connection screen is plain, high-contrast, and uses a readable font. the notification cards and wall keep the cardboard look.

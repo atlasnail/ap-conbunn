@@ -31,6 +31,8 @@ namespace ConbunnArchipelago
 
         private static readonly Color Ink = new Color(.20f, .13f, .09f);
         private static readonly Color Pencil = new Color(.42f, .35f, .27f);
+        private static readonly Color ToastMuted = new Color(.30f, .23f, .16f);
+        private static readonly Color ToastBlue = new Color(.16f, .31f, .40f);
         private static readonly Color MarkerRed = new Color(.68f, .24f, .19f);
         private static readonly Color MarkerBlue = new Color(.20f, .38f, .48f);
 
@@ -38,6 +40,7 @@ namespace ConbunnArchipelago
         private readonly Queue<ToastNote> pending = new Queue<ToastNote>();
         private readonly List<ToastNote> visible = new List<ToastNote>();
         private readonly List<WaitingAward> waitingAwards = new List<WaitingAward>();
+        private readonly Dictionary<long, PendingCheck> pendingChecks = new Dictionary<long, PendingCheck>();
 
         private string blockedItem;
         private string blockedLine;
@@ -81,7 +84,6 @@ namespace ConbunnArchipelago
             public string Kind;
             public string Title;
             public string Detail;
-            public long CheckLocationId;
             public float CreatedAt;
             public float ExpiresAt;
         }
@@ -96,39 +98,44 @@ namespace ConbunnArchipelago
             public float ArrivedAt;
         }
 
+        private sealed class PendingCheck
+        {
+            public string Name;
+        }
+
         /// <summary>Queue a small note. Safe to call from a network callback.</summary>
         public void Toast(string title, string message)
         {
             Enqueue(new ToastNote { Time = Clock(), Kind = "note", Title = title ?? "", Detail = message ?? "" });
         }
 
-        /// <summary>The server confirmed one of our checks.</summary>
+        /// <summary>The server confirmed one of our checks. It is shown only once its item is known.</summary>
         public void CheckPicked(long locationId, string checkName)
         {
-            if (!PairChecks)
-            {
-                Enqueue(new ToastNote { Time = Clock(), Kind = "picked up", Title = checkName, CheckLocationId = locationId });
-                return;
-            }
-            string detail = null;
+            // In a multiworld the item at this check belongs to someone else, so the
+            // check itself is not a notification; the received-item card is.
+            if (!PairChecks) return;
+
             for (int i = waitingAwards.Count - 1; i >= 0; i--)
             {
                 if (waitingAwards[i].LocationId != locationId) continue;
-                detail = "got " + waitingAwards[i].Item;
+                WaitingAward award = waitingAwards[i];
                 waitingAwards.RemoveAt(i);
-                break;
-            }
-            for (int i = 0; i < visible.Count; i++)
-            {
-                if (visible[i].CheckLocationId != locationId || !string.IsNullOrEmpty(visible[i].Detail)) continue;
-                if (detail != null) visible[i].Detail = detail;
+                Enqueue(new ToastNote
+                {
+                    Time = Clock(), Kind = "got", Title = award.Item, Detail = checkName
+                });
                 return;
             }
-            Enqueue(new ToastNote
+            if (pendingChecks.Count >= 50)
             {
-                Time = Clock(), Kind = "picked up", Title = checkName,
-                Detail = detail, CheckLocationId = locationId
-            });
+                foreach (long pendingId in pendingChecks.Keys)
+                {
+                    pendingChecks.Remove(pendingId);
+                    break;
+                }
+            }
+            pendingChecks[locationId] = new PendingCheck { Name = checkName };
         }
 
         /// <summary>An item arrived. It waits a moment in case the matching check is right behind it.</summary>
@@ -136,13 +143,14 @@ namespace ConbunnArchipelago
         {
             if (!PairChecks)
             {
-                Enqueue(new ToastNote { Time = Clock(), Kind = "got", Title = itemName, Detail = From(sourcePlayer, locationName) });
+                Enqueue(new ToastNote { Time = Clock(), Kind = "received", Title = itemName, Detail = From(sourcePlayer, locationName) });
                 return;
             }
-            for (int i = 0; i < visible.Count; i++)
+            PendingCheck check;
+            if (pendingChecks.TryGetValue(locationId, out check))
             {
-                if (visible[i].CheckLocationId != locationId || !string.IsNullOrEmpty(visible[i].Detail)) continue;
-                visible[i].Detail = "got " + itemName;
+                pendingChecks.Remove(locationId);
+                Enqueue(new ToastNote { Time = Clock(), Kind = "got", Title = itemName, Detail = check.Name });
                 return;
             }
             if (waitingAwards.Count >= 50) waitingAwards.RemoveAt(0);
@@ -215,7 +223,7 @@ namespace ConbunnArchipelago
                 WaitingAward award = waitingAwards[i];
                 if (now - award.ArrivedAt < AwardHold) continue;
                 waitingAwards.RemoveAt(i);
-                Enqueue(new ToastNote { Time = award.Time, Kind = "got", Title = award.Item,
+                Enqueue(new ToastNote { Time = award.Time, Kind = "received", Title = award.Item,
                     Detail = From(award.SourcePlayer, award.LocationName) });
             }
 
@@ -311,7 +319,7 @@ namespace ConbunnArchipelago
             GUI.color = Color.white;
             DrawCard(new Rect(x, y, cardWidth, cardHeight), panelTexture);
             DrawBorder(new Rect(x, y, cardWidth, cardHeight), new Color(.26f, .31f, .38f), 1f);
-            GUI.Label(new Rect(left, y + 18, fieldWidth, 28), "Archipelago Connect", titleStyle);
+            GUI.Label(new Rect(left, y + 14, fieldWidth, 34), "Archipelago Connect", titleStyle);
             DrawBorder(new Rect(left, y + 54, fieldWidth, 1), new Color(.26f, .31f, .38f), 0f);
 
             GUI.Label(new Rect(left, y + 66, fieldWidth, 18), "Server", subtitleStyle);
@@ -349,9 +357,9 @@ namespace ConbunnArchipelago
 
         private void DrawToasts(float width)
         {
-            const float toastWidth = 420f;
-            const float toastHeight = 118f;
-            float x = width - toastWidth - 22f;
+            const float toastWidth = 360f;
+            const float toastHeight = 96f;
+            float x = width - toastWidth - 18f;
             float now = Time.realtimeSinceStartup;
             for (int i = 0; i < visible.Count; i++)
             {
@@ -359,27 +367,52 @@ namespace ConbunnArchipelago
                 float alpha = Mathf.Clamp(Mathf.Min((now - note.CreatedAt) / ToastFadeIn,
                     (note.ExpiresAt - now) / ToastFadeOut), 0f, 1f);
                 if (alpha <= 0f) continue;
-                float y = 22f + i * (toastHeight + 9f) - (1f - alpha) * 6f;
+                float y = 18f + i * (toastHeight + 8f) - (1f - alpha) * 5f;
                 Rect rect = new Rect(x, y, toastWidth, toastHeight);
                 Color oldColor = GUI.color;
-                Matrix4x4 oldMatrix = GUI.matrix;
                 GUI.color = new Color(1f, 1f, 1f, alpha);
-                GUIUtility.RotateAroundPivot(i % 2 == 0 ? 0.45f : -0.35f, new Vector2(rect.center.x, rect.center.y));
 
                 DrawCard(rect, toastTexture);
                 DrawBorder(rect, Ink, 2f);
-                DrawTape(new Rect(rect.x + rect.width * .5f - 48f, rect.y - 10f, 96f, 22f), i % 2 == 0 ? -2f : 3f);
-                DrawBorder(new Rect(rect.x + 11f, rect.y + 13f, 6f, rect.height - 26f), KindColor(note.Kind), 0f);
+                DrawTape(new Rect(rect.x + rect.width * .5f - 42f, rect.y - 9f, 84f, 20f), i % 2 == 0 ? -2f : 2f);
+                DrawBorder(new Rect(rect.x + 10f, rect.y + 11f, 5f, rect.height - 22f), KindColor(note.Kind), 0f);
 
-                GUI.Label(new Rect(rect.x + 24f, rect.y + 9f, 240f, 18f), note.Kind ?? "", toastKindStyle);
-                GUI.Label(new Rect(rect.x + rect.width - 92f, rect.y + 9f, 72f, 18f), note.Time ?? "", toastTimeStyle);
-                GUI.Label(new Rect(rect.x + 24f, rect.y + 26f, rect.width - 48f, 48f), note.Title ?? "", toastTitleStyle);
+                float left = rect.x + 22f;
+                float contentWidth = rect.width - 44f;
+                GUI.Label(new Rect(left, rect.y + 5f, 210f, 20f), note.Kind ?? "", toastKindStyle);
+                GUI.Label(new Rect(rect.x + rect.width - 100f, rect.y + 5f, 78f, 20f), note.Time ?? "", toastTimeStyle);
+                GUI.Label(new Rect(left, rect.y + 26f, contentWidth, 36f), Fit(note.Title, toastTitleStyle, contentWidth, 2), toastTitleStyle);
                 if (!string.IsNullOrEmpty(note.Detail))
-                    GUI.Label(new Rect(rect.x + 24f, rect.y + 76f, rect.width - 48f, 34f), note.Detail, toastDetailStyle);
+                    GUI.Label(new Rect(left, rect.y + 64f, contentWidth, 30f), Fit(note.Detail, toastDetailStyle, contentWidth, 2), toastDetailStyle);
 
-                GUI.matrix = oldMatrix;
                 GUI.color = oldColor;
             }
+        }
+
+        private static string Fit(string text, GUIStyle style, float width, int maxLines)
+        {
+            if (string.IsNullOrEmpty(text)) return text ?? "";
+            float lineHeight = style.lineHeight > 0f ? style.lineHeight : style.fontSize + 4f;
+            float maxHeight = lineHeight * maxLines + 1f;
+            if (Fits(text, style, width, maxHeight)) return text;
+
+            int low = 0, high = text.Length;
+            while (low < high)
+            {
+                int mid = (low + high + 1) / 2;
+                string candidate = text.Substring(0, mid).TrimEnd() + "\u2026";
+                if (Fits(candidate, style, width, maxHeight)) low = mid;
+                else high = mid - 1;
+            }
+            string fitted = low > 0 ? text.Substring(0, low).TrimEnd() : "";
+            return fitted.Length > 0 ? fitted + "\u2026" : "\u2026";
+        }
+
+        private static bool Fits(string text, GUIStyle style, float width, float maxHeight)
+        {
+            GUIContent content = new GUIContent(text);
+            if (style.CalcHeight(content, width) > maxHeight) return false;
+            return text.IndexOf(' ') >= 0 || style.CalcSize(content).x <= width;
         }
 
         private static string From(string sourcePlayer, string locationName)
@@ -392,8 +425,7 @@ namespace ConbunnArchipelago
 
         private static Color KindColor(string kind)
         {
-            if (kind == "picked up") return MarkerRed;
-            if (kind == "got") return MarkerBlue;
+            if (kind == "got" || kind == "received") return MarkerBlue;
             return Pencil;
         }
 
@@ -526,12 +558,22 @@ namespace ConbunnArchipelago
             secondaryButtonStyle.normal.textColor = new Color(.85f, .89f, .94f);
 
             titleStyle = UI(22, new Color(.94f, .96f, .98f), true);
+            titleStyle.alignment = TextAnchor.MiddleLeft;
+            titleStyle.wordWrap = false;
             subtitleStyle = UI(12, new Color(.65f, .72f, .81f), true);
+            subtitleStyle.alignment = TextAnchor.MiddleLeft;
+            subtitleStyle.wordWrap = false;
             statusStyle = UI(12, new Color(.78f, .83f, .89f), false);
-            toastKindStyle = Hand(12, Pencil, false);
-            toastTimeStyle = Hand(12, Pencil, false);
-            toastTitleStyle = Hand(20, Ink, true);
-            toastDetailStyle = Hand(16, MarkerBlue, true);
+            toastKindStyle = UI(12, ToastMuted, true);
+            toastKindStyle.alignment = TextAnchor.MiddleLeft;
+            toastKindStyle.wordWrap = false;
+            toastTimeStyle = UI(12, ToastMuted, false);
+            toastTimeStyle.alignment = TextAnchor.MiddleRight;
+            toastTimeStyle.wordWrap = false;
+            toastTitleStyle = UI(15, Ink, true);
+            toastTitleStyle.padding = new RectOffset(0, 0, 0, 0);
+            toastDetailStyle = UI(12, ToastBlue, false);
+            toastDetailStyle.padding = new RectOffset(0, 0, 0, 0);
             wallTitleStyle = Hand(54, MarkerRed, true);
             wallLineStyle = Hand(17, Pencil, false);
             wallNeedStyle = Hand(20, Ink, true);
