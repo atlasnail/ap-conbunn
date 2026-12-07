@@ -36,12 +36,17 @@ namespace ConbunnArchipelago
         private static readonly Color MarkerRed = new Color(.68f, .24f, .19f);
         private static readonly Color MarkerBlue = new Color(.20f, .38f, .48f);
         private static readonly Color MarkerGreen = new Color(.18f, .42f, .25f);
+        private static readonly Color ToastCream = new Color(.95f, .91f, .82f);
 
         private readonly object toastLock = new object();
         private readonly Queue<ToastNote> pending = new Queue<ToastNote>();
         private readonly List<ToastNote> visible = new List<ToastNote>();
         private readonly List<WaitingAward> waitingAwards = new List<WaitingAward>();
         private readonly Dictionary<long, PendingCheck> pendingChecks = new Dictionary<long, PendingCheck>();
+        // A location can only be collected once per seed. Keep local guards as well as
+        // the client's checked/pending sets so a repeated server update cannot toast twice.
+        private readonly HashSet<long> handledChecks = new HashSet<long>();
+        private readonly HashSet<long> handledAwards = new HashSet<long>();
 
         private string blockedItem;
         private string blockedLine;
@@ -62,7 +67,6 @@ namespace ConbunnArchipelago
         private Texture2D buttonTexture;
         private Texture2D buttonHoverTexture;
         private Texture2D tapeTexture;
-        private Texture2D brickTexture;
         private Texture2D whiteTexture;
         private GUIStyle fieldStyle;
         private GUIStyle buttonStyle;
@@ -75,7 +79,6 @@ namespace ConbunnArchipelago
         private GUIStyle toastTitleStyle;
         private GUIStyle toastDetailStyle;
         private GUIStyle wallTitleStyle;
-        private GUIStyle wallLineStyle;
         private GUIStyle wallNeedStyle;
 
         private sealed class ToastNote
@@ -115,6 +118,7 @@ namespace ConbunnArchipelago
             // In a multiworld the item at this check belongs to someone else, so the
             // check itself is not a notification; the received-item card is.
             if (!PairChecks) return;
+            if (!handledChecks.Add(locationId)) return;
 
             for (int i = waitingAwards.Count - 1; i >= 0; i--)
             {
@@ -141,6 +145,9 @@ namespace ConbunnArchipelago
         /// <summary>An item arrived. It waits a moment in case the matching check is right behind it.</summary>
         public void AwardArrived(long locationId, string itemName, string sourcePlayer, string locationName)
         {
+            // Ignore duplicated history for a real location. Starting inventory has
+            // locationId -2 and must still be allowed through if it ever arrives late.
+            if (locationId > 0 && !handledAwards.Add(locationId)) return;
             if (!PairChecks)
             {
                 Enqueue(new ToastNote { Time = Clock(), Kind = "received", Title = itemName, Detail = From(sourcePlayer, locationName) });
@@ -262,7 +269,6 @@ namespace ConbunnArchipelago
             DestroyTexture(buttonTexture);
             DestroyTexture(buttonHoverTexture);
             DestroyTexture(tapeTexture);
-            DestroyTexture(brickTexture);
             DestroyTexture(whiteTexture);
             if (handFont != null) Destroy(handFont);
             if (uiFont != null) Destroy(uiFont);
@@ -439,33 +445,28 @@ namespace ConbunnArchipelago
             float now = Time.realtimeSinceStartup;
             float alpha = Mathf.Clamp(Mathf.Min((now - blockedAt) / 0.16f, (blockedUntil - now) / 0.65f), 0f, 1f);
             if (alpha <= 0f) return;
-            const float wallWidth = 720f;
-            const float wallHeight = 300f;
-            const float signHeight = 190f;
-            float x = (width - wallWidth) * .5f;
-            float y = height * .30f;
-            Rect wall = new Rect(x, y, wallWidth, wallHeight);
+
+            const float boxWidth = 560f;
+            const float padding = 26f;
+            const float gap = 12f;
+            float contentWidth = boxWidth - padding * 2f;
+            string title = "nuh uh!";
+            string body = blockedLine ?? "";
+            float titleHeight = wallTitleStyle.CalcHeight(new GUIContent(title), contentWidth);
+            // Measure the body instead of guessing at a fixed label height; this is
+            // what keeps long location names from being cut off at the bottom.
+            float bodyHeight = wallNeedStyle.CalcHeight(new GUIContent(body), contentWidth) + 4f;
+            float boxHeight = padding + titleHeight + gap + bodyHeight + padding;
+            float x = (width - boxWidth) * .5f;
+            float y = (height - boxHeight) * .5f;
+            Rect box = new Rect(x, y, boxWidth, boxHeight);
+
             Color oldColor = GUI.color;
             GUI.color = new Color(1f, 1f, 1f, alpha);
-
-            GUI.DrawTextureWithTexCoords(wall, brickTexture,
-                new Rect(0f, 0f, wall.width / 96f, wall.height / 48f));
-            DrawBorder(wall, new Color(.22f, .13f, .10f), 3f);
-
-            // Keep the sign straight. Rotating the whole GUI matrix also moves the
-            // tape pivots and makes the strips land at different heights.
-            Rect sign = new Rect(x + 80f, y + (wallHeight - signHeight) * .5f,
-                wallWidth - 160f, signHeight);
-            DrawCard(sign, toastTexture);
-            DrawBorder(sign, Ink, 2f);
-            DrawTape(new Rect(sign.x + 44f, sign.y + 2f, 96f, 20f), -3f);
-            DrawTape(new Rect(sign.x + sign.width - 140f, sign.y + 2f, 96f, 20f), 3f);
-
-            float contentLeft = sign.x + 30f;
-            float contentWidth = sign.width - 60f;
-            GUI.Label(new Rect(contentLeft, sign.y + 8f, contentWidth, 66f), "nuh uh!", wallTitleStyle);
-            GUI.Label(new Rect(contentLeft, sign.y + 76f, contentWidth, 28f), "this way's taped shut for now.", wallLineStyle);
-            GUI.Label(new Rect(contentLeft, sign.y + 108f, contentWidth, 62f), blockedLine ?? "", wallNeedStyle);
+            GUI.DrawTexture(box, panelTexture);
+            DrawBorder(box, new Color(.90f, .72f, .42f), 2f);
+            GUI.Label(new Rect(x + padding, y + padding, contentWidth, titleHeight + 2f), title, wallTitleStyle);
+            GUI.Label(new Rect(x + padding, y + padding + titleHeight + gap, contentWidth, bodyHeight + 2f), body, wallNeedStyle);
             GUI.color = oldColor;
         }
 
@@ -530,7 +531,6 @@ namespace ConbunnArchipelago
             buttonTexture = Solid(new Color(.20f, .35f, .56f, 1f));
             buttonHoverTexture = Solid(new Color(.27f, .46f, .70f, 1f));
             tapeTexture = Tape();
-            brickTexture = Bricks(71);
             whiteTexture = Solid(Color.white);
 
             fieldStyle = new GUIStyle(GUI.skin.textField);
@@ -582,9 +582,10 @@ namespace ConbunnArchipelago
             toastTitleStyle.padding = new RectOffset(0, 0, 0, 0);
             toastDetailStyle = UI(12, ToastBlue, false);
             toastDetailStyle.padding = new RectOffset(0, 0, 0, 0);
-            wallTitleStyle = Hand(54, MarkerRed, true);
-            wallLineStyle = Hand(17, Pencil, false);
-            wallNeedStyle = Hand(20, Ink, true);
+            wallTitleStyle = UI(28, MarkerRed, true);
+            wallTitleStyle.padding = new RectOffset(0, 0, 0, 0);
+            wallNeedStyle = UI(18, ToastCream, false);
+            wallNeedStyle.padding = new RectOffset(0, 0, 0, 0);
             stylesReady = true;
         }
 

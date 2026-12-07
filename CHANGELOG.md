@@ -1,5 +1,13 @@
 # changelog
 
+## v0.4.4 — 2026-12-07
+
+simple blocked-transition box and notification deduplication.
+
+- replaced the themed taped sign with a plain centered text box. the box measures its body text and sizes itself, so long location names cannot clip.
+- kept `nuh uh!` and the sentence explaining which transition is blocked.
+- duplicated check acknowledgements and repeated items from a location no longer create a second notification.
+
 ## v0.4.3 — 2026-12-07
 
 sign, setup, and connection fixes.
