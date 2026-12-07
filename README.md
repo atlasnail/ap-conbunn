@@ -31,7 +31,7 @@ the current build is in [releases](https://github.com/atlasnail/ap-conbunn/relea
 4. extract `ConbunnArchipelago-Snail-client.zip` into the game folder. you should end up with `BepInEx/plugins/ConbunnArchipelago/ConbunnArchipelago.dll` and a `Data` folder beside it.
 5. in the Archipelago launcher, hit **Install APWorld** and pick `conbunn_cardboard_snail.apworld`. restart the launcher afterwards if it asks. keep the original `conbunn_cardboard.apworld` installed too if you want to play both.
 6. copy `world/test.yaml` into the launcher's player-files folder (usually `Players`), change `name:` to something that's yours, and generate a **new** multiworld. this isn't a renamed old seed.
-7. start the game. on the title screen, press **F8**, type the server address + slot + password, and hit **plug me in**.
+7. start the game. on the title screen, press **F8**, type the server address + slot + password, and hit **Connect**.
 
 if you built from source instead, `py -3 install.py --game-dir "C:/path/to/Conbunn Cardboard"` handles step 4 for you and backs up any old plugin folder first.
 
@@ -46,7 +46,7 @@ close the game before swapping clients. don't try to run this and the original B
 - notification cards have a timestamp, what you picked up (the check name), and what you got for it. they fade in and out on their own.
 - in a solo seed, the check and its item share one card. in a multiplayer seed they stay separate, so it doesn't claim someone else's item as yours.
 - try to walk through a transition you haven't unlocked and you'll get a brick wall and a very polite **nuh uh!**, plus a reminder of what you're missing. the wall is just a visual; you can keep walking around.
-- the connection panel, cards, and that wall are cardboard and marker now. slightly wonky on purpose.
+- the connection screen is plain, high-contrast, and uses a readable font. the notification cards and wall keep the cardboard look.
 
 the goal is to collect the required number of CDs, get to the Cardbun Festival, and talk to the DJ. with `test.yaml` that's 5 CDs.
 

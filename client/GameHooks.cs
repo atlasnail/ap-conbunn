@@ -68,7 +68,7 @@ namespace ConbunnArchipelago
         public static void AttachAtTitle(GameSessionHooks hooks)
         {
             if (SceneManager.GetActiveScene().name != "ConbunnTitle")
-                throw new InvalidOperationException("plug in from the title screen, before loading a save.");
+                throw new InvalidOperationException("Connect from the title screen before loading a save.");
             if (Active) throw new InvalidOperationException("an AP save is already running — restart the game before switching.");
             if (hooks == null || string.IsNullOrEmpty(hooks.SeedName) || hooks.Team < 0 || hooks.Slot <= 0 ||
                 hooks.CdsRequired < 1 || hooks.CollectibleLocations == null || hooks.TransitionItems == null ||

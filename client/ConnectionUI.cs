@@ -5,9 +5,8 @@ using UnityEngine;
 namespace ConbunnArchipelago
 {
     /// <summary>
-    /// A connection panel that looks like it was taped together on a kitchen table.
-    /// Also owns the notification feed: each check says what got picked up and what
-    /// showed up because of it, with a time and a soft fade-out.
+    /// Plain connection dialog, plus the notification feed. The panel stays out of the
+    /// way and uses a high-contrast, readable layout; the cards keep the in-game styling.
     /// </summary>
     public sealed class ConnectionUI : MonoBehaviour
     {
@@ -21,7 +20,7 @@ namespace ConbunnArchipelago
         public bool ShowPanel = true;
         // Pair a check with the item it produced only in a solo seed; multiworld items come from elsewhere.
         public bool PairChecks = true;
-        public string Status = "sitting here, ready when you are.";
+        public string Status = "Not connected";
 
         private const int MaxPending = 120;
         private const int MaxVisible = 4;
@@ -51,10 +50,11 @@ namespace ConbunnArchipelago
         private bool previousCursorVisible;
         private bool stylesReady;
         private Font handFont;
+        private Font uiFont;
         private Texture2D panelTexture;
         private Texture2D toastTexture;
-        private Texture2D paperTexture;
         private Texture2D fieldTexture;
+        private Texture2D fieldFocusTexture;
         private Texture2D buttonTexture;
         private Texture2D buttonHoverTexture;
         private Texture2D tapeTexture;
@@ -65,7 +65,6 @@ namespace ConbunnArchipelago
         private GUIStyle secondaryButtonStyle;
         private GUIStyle titleStyle;
         private GUIStyle subtitleStyle;
-        private GUIStyle labelStyle;
         private GUIStyle statusStyle;
         private GUIStyle toastKindStyle;
         private GUIStyle toastTimeStyle;
@@ -250,14 +249,15 @@ namespace ConbunnArchipelago
         {
             DestroyTexture(panelTexture);
             DestroyTexture(toastTexture);
-            DestroyTexture(paperTexture);
             DestroyTexture(fieldTexture);
+            DestroyTexture(fieldFocusTexture);
             DestroyTexture(buttonTexture);
             DestroyTexture(buttonHoverTexture);
             DestroyTexture(tapeTexture);
             DestroyTexture(brickTexture);
             DestroyTexture(whiteTexture);
             if (handFont != null) Destroy(handFont);
+            if (uiFont != null) Destroy(uiFont);
         }
 
         private static void DestroyTexture(Texture2D texture)
@@ -301,45 +301,38 @@ namespace ConbunnArchipelago
 
         private void DrawPanel(float width, float height)
         {
-            const float cardWidth = 500f;
-            const float cardHeight = 556f;
+            const float cardWidth = 420f;
+            const float cardHeight = 370f;
             float x = (width - cardWidth) * .5f;
             float y = (height - cardHeight) * .5f;
-            float left = x + 36f;
-            const float fieldWidth = 428f;
+            float left = x + 24f;
+            const float fieldWidth = 372f;
 
             GUI.color = Color.white;
             DrawCard(new Rect(x, y, cardWidth, cardHeight), panelTexture);
-            DrawBorder(new Rect(x, y, cardWidth, cardHeight), Ink, 2f);
-            DrawTape(new Rect(x + 42, y - 12, 112, 26), -8f);
-            DrawTape(new Rect(x + cardWidth - 158, y - 10, 104, 24), 7f);
+            DrawBorder(new Rect(x, y, cardWidth, cardHeight), new Color(.26f, .31f, .38f), 1f);
+            GUI.Label(new Rect(left, y + 18, fieldWidth, 28), "Archipelago Connect", titleStyle);
+            DrawBorder(new Rect(left, y + 54, fieldWidth, 1), new Color(.26f, .31f, .38f), 0f);
 
-            GUI.Label(new Rect(left, y + 22, fieldWidth, 18), "conbunn cardboard  ·  snail version", subtitleStyle);
-            GUI.Label(new Rect(left, y + 42, fieldWidth, 52), "archipelago clubhouse", titleStyle);
-            GUI.Label(new Rect(left, y + 96, fieldWidth, 42), "plug in. the cardboard gods sort out the rest.", labelStyle);
-
-            GUI.Label(new Rect(left, y + 146, fieldWidth, 20), "server (wherever it lives)", subtitleStyle);
+            GUI.Label(new Rect(left, y + 66, fieldWidth, 18), "Server", subtitleStyle);
             GUI.SetNextControlName("ap-address");
-            Address = GUI.TextField(new Rect(left, y + 168, fieldWidth, 44), Address ?? "", fieldStyle);
+            Address = GUI.TextField(new Rect(left, y + 86, fieldWidth, 38), Address ?? "", fieldStyle);
 
-            GUI.Label(new Rect(left, y + 220, fieldWidth, 20), "slot name (who you are)", subtitleStyle);
+            GUI.Label(new Rect(left, y + 134, fieldWidth, 18), "Slot", subtitleStyle);
             GUI.SetNextControlName("ap-slot");
-            Slot = GUI.TextField(new Rect(left, y + 242, fieldWidth, 44), Slot ?? "", fieldStyle);
+            Slot = GUI.TextField(new Rect(left, y + 154, fieldWidth, 38), Slot ?? "", fieldStyle);
 
-            GUI.Label(new Rect(left, y + 294, fieldWidth, 20), "password (only if the host is fussy)", subtitleStyle);
+            GUI.Label(new Rect(left, y + 202, fieldWidth, 18), "Password", subtitleStyle);
             GUI.SetNextControlName("ap-password");
-            Password = GUI.PasswordField(new Rect(left, y + 316, fieldWidth, 44), Password ?? "", '•', fieldStyle);
+            Password = GUI.PasswordField(new Rect(left, y + 222, fieldWidth, 38), Password ?? "", '•', fieldStyle);
 
-            Rect note = new Rect(left, y + 372, fieldWidth, 58);
-            DrawCard(note, paperTexture);
-            DrawBorder(note, new Color(.62f, .53f, .40f), 1f);
-            GUI.Label(new Rect(note.x + 12, note.y + 8, note.width - 24, note.height - 12), Status ?? "", statusStyle);
+            GUI.Label(new Rect(left, y + 268, fieldWidth, 36), Status ?? "", statusStyle);
 
             bool previousEnabled = GUI.enabled;
             try
             {
-                if (GUI.Button(new Rect(left, y + 442, 262, 48),
-                        Connected ? "unplug" : (Connecting ? "never mind" : "plug me in"), buttonStyle))
+                if (GUI.Button(new Rect(left, y + 310, 236, 40),
+                        Connected ? "Disconnect" : (Connecting ? "Cancel" : "Connect"), buttonStyle))
                 {
                     if (Connected || Connecting)
                     {
@@ -350,9 +343,8 @@ namespace ConbunnArchipelago
                 }
             }
             finally { GUI.enabled = previousEnabled; }
-            if (GUI.Button(new Rect(left + 274, y + 442, 154, 48), "close (F8)", secondaryButtonStyle))
+            if (GUI.Button(new Rect(left + 248, y + 310, 124, 40), "Close (F8)", secondaryButtonStyle))
                 ShowPanel = false;
-            GUI.Label(new Rect(left, y + 506, fieldWidth, 20), "F8 opens this again. no rush.", subtitleStyle);
         }
 
         private void DrawToasts(float width)
@@ -483,47 +475,59 @@ namespace ConbunnArchipelago
                     new[] { "Segoe Print", "Comic Sans MS", "Segoe UI" }, 18);
             }
             catch { handFont = null; }
+            try
+            {
+                // Verdana is a common, high-legibility choice for dyslexic readers.
+                uiFont = Font.CreateDynamicFontFromOSFont(
+                    new[] { "Verdana", "Tahoma", "Segoe UI", "Arial" }, 16);
+            }
+            catch { uiFont = null; }
 
-            panelTexture = Cardboard(new Color(.79f, .64f, .45f), 7, .075f);
+            panelTexture = Solid(new Color(.075f, .09f, .12f, .97f));
             toastTexture = Cardboard(new Color(.86f, .73f, .53f), 19, .055f);
-            paperTexture = Cardboard(new Color(.96f, .92f, .81f), 31, .025f);
-            fieldTexture = Cardboard(new Color(.97f, .93f, .82f), 43, .018f);
-            buttonTexture = Scrap(new Color(.88f, .74f, .52f), 53);
-            buttonHoverTexture = Scrap(new Color(.96f, .83f, .61f), 59);
+            fieldTexture = Solid(new Color(.12f, .15f, .19f, 1f));
+            fieldFocusTexture = Solid(new Color(.16f, .20f, .25f, 1f));
+            buttonTexture = Solid(new Color(.20f, .35f, .56f, 1f));
+            buttonHoverTexture = Solid(new Color(.27f, .46f, .70f, 1f));
             tapeTexture = Tape();
             brickTexture = Bricks(71);
             whiteTexture = Solid(Color.white);
 
             fieldStyle = new GUIStyle(GUI.skin.textField);
-            fieldStyle.font = handFont;
-            fieldStyle.fontSize = 18;
-            fieldStyle.padding = new RectOffset(12, 12, 11, 8);
+            fieldStyle.font = uiFont;
+            fieldStyle.fontSize = 15;
+            fieldStyle.alignment = TextAnchor.MiddleLeft;
+            fieldStyle.padding = new RectOffset(10, 10, 0, 0);
             fieldStyle.border = new RectOffset(0, 0, 0, 0);
             fieldStyle.normal.background = fieldTexture;
-            fieldStyle.focused.background = fieldTexture;
-            fieldStyle.hover.background = fieldTexture;
-            fieldStyle.normal.textColor = Ink;
-            fieldStyle.focused.textColor = Ink;
-            fieldStyle.hover.textColor = Ink;
+            fieldStyle.focused.background = fieldFocusTexture;
+            fieldStyle.hover.background = fieldFocusTexture;
+            fieldStyle.normal.textColor = new Color(.92f, .95f, .98f);
+            fieldStyle.focused.textColor = Color.white;
+            fieldStyle.hover.textColor = Color.white;
 
             buttonStyle = new GUIStyle(GUI.skin.button);
-            buttonStyle.font = handFont;
-            buttonStyle.fontSize = 20;
+            buttonStyle.font = uiFont;
+            buttonStyle.fontSize = 15;
             buttonStyle.fontStyle = FontStyle.Bold;
+            buttonStyle.alignment = TextAnchor.MiddleCenter;
+            buttonStyle.padding = new RectOffset(0, 0, 0, 0);
             buttonStyle.border = new RectOffset(0, 0, 0, 0);
             buttonStyle.normal.background = buttonTexture;
             buttonStyle.hover.background = buttonHoverTexture;
             buttonStyle.active.background = buttonHoverTexture;
-            buttonStyle.normal.textColor = Ink;
-            buttonStyle.hover.textColor = Ink;
-            buttonStyle.active.textColor = Ink;
+            buttonStyle.normal.textColor = Color.white;
+            buttonStyle.hover.textColor = Color.white;
+            buttonStyle.active.textColor = Color.white;
             secondaryButtonStyle = new GUIStyle(buttonStyle);
-            secondaryButtonStyle.fontSize = 17;
+            secondaryButtonStyle.normal.background = fieldTexture;
+            secondaryButtonStyle.hover.background = fieldFocusTexture;
+            secondaryButtonStyle.active.background = fieldFocusTexture;
+            secondaryButtonStyle.normal.textColor = new Color(.85f, .89f, .94f);
 
-            titleStyle = Hand(36, Ink, true);
-            subtitleStyle = Hand(12, Pencil, false);
-            labelStyle = Hand(16, Ink, false);
-            statusStyle = Hand(13, Ink, false);
+            titleStyle = UI(22, new Color(.94f, .96f, .98f), true);
+            subtitleStyle = UI(12, new Color(.65f, .72f, .81f), true);
+            statusStyle = UI(12, new Color(.78f, .83f, .89f), false);
             toastKindStyle = Hand(12, Pencil, false);
             toastTimeStyle = Hand(12, Pencil, false);
             toastTitleStyle = Hand(20, Ink, true);
@@ -539,6 +543,18 @@ namespace ConbunnArchipelago
         {
             GUIStyle style = new GUIStyle(GUI.skin.label);
             style.font = handFont;
+            style.fontSize = size;
+            style.fontStyle = bold ? FontStyle.Bold : FontStyle.Normal;
+            style.normal.textColor = color;
+            style.wordWrap = true;
+            style.clipping = TextClipping.Clip;
+            return style;
+        }
+
+        private GUIStyle UI(int size, Color color, bool bold)
+        {
+            GUIStyle style = new GUIStyle(GUI.skin.label);
+            style.font = uiFont;
             style.fontSize = size;
             style.fontStyle = bold ? FontStyle.Bold : FontStyle.Normal;
             style.normal.textColor = color;
@@ -577,33 +593,6 @@ namespace ConbunnArchipelago
             }
             texture.SetPixels(pixels);
             texture.wrapMode = TextureWrapMode.Repeat;
-            texture.filterMode = FilterMode.Bilinear;
-            texture.Apply();
-            return texture;
-        }
-
-        private static Texture2D Scrap(Color fill, int seed)
-        {
-            const int width = 96, height = 48;
-            Texture2D texture = new Texture2D(width, height, TextureFormat.RGBA32, false);
-            System.Random random = new System.Random(seed);
-            Color edge = new Color(.46f, .33f, .21f);
-            Color[] pixels = new Color[width * height];
-            for (int y = 0; y < height; y++)
-            {
-                for (int x = 0; x < width; x++)
-                {
-                    bool border = x < 3 || y < 3 || x >= width - 3 || y >= height - 3;
-                    float grain = ((float)random.NextDouble() - .5f) * .07f;
-                    Color color = border ? edge : fill;
-                    float shade = 1f + grain;
-                    pixels[y * width + x] = new Color(
-                        Mathf.Clamp01(color.r * shade), Mathf.Clamp01(color.g * shade),
-                        Mathf.Clamp01(color.b * shade), 1f);
-                }
-            }
-            texture.SetPixels(pixels);
-            texture.wrapMode = TextureWrapMode.Clamp;
             texture.filterMode = FilterMode.Bilinear;
             texture.Apply();
             return texture;

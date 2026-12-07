@@ -29,7 +29,7 @@ this zip goes in the game folder, the one with ConbunnCardboard.exe.
    ("Install APWorld"). keep the original apworld too if you want both games.
 5. drop test.yaml into the player files folder, rename the slot, and generate a
    brand new multiworld. this isn't a rename of an old seed.
-6. start the game, press F8 on the title screen, and plug in.
+6. start the game, press F8 on the title screen, and connect.
 
 the full readme lives in the repo. have fun, and don't stand on the cables.
 """

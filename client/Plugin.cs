@@ -16,7 +16,7 @@ namespace ConbunnArchipelago
 {
     // Keep the original plugin GUID so BepInEx cannot activate two incompatible
     // clients in one process. Replace the existing client when switching versions.
-            [BepInPlugin("org.conbunn.archipelago", "Conbunn Archipelago (Snail Version)", "0.3.0")]
+            [BepInPlugin("org.conbunn.archipelago", "Conbunn Archipelago (Snail Version)", "0.3.1")]
     public sealed class Plugin : BaseUnityPlugin
     {
         private ArchipelagoClient client;
@@ -63,9 +63,9 @@ namespace ConbunnArchipelago
                 SceneManager.sceneLoaded += SceneLoaded;
                 new Harmony("org.conbunn.archipelago").PatchAll(typeof(GameHooks).Assembly);
                 initialized = true;
-                Logger.LogInfo("Conbunn Archipelago (Snail Version) is up. F8 opens the panel.");
+                Logger.LogInfo("Conbunn Archipelago (Snail Version) ready. F8 opens the panel.");
             }
-            catch (Exception ex) { Logger.LogError("Archipelago didn't start: " + ex); }
+            catch (Exception ex) { Logger.LogError("Archipelago could not start: " + ex); }
         }
 
         private static Dictionary<string, string> ReadMap(string path, char separator, string prefix)
@@ -85,7 +85,7 @@ namespace ConbunnArchipelago
         {
             if (GameHooks.AttachmentFailed)
             {
-                panel.Status = "the save got tangled up — restart the game before trying again.";
+                panel.Status = "The AP save did not initialize. Restart the game before trying again.";
                 return;
             }
             if (GameHooks.Active)
@@ -96,7 +96,7 @@ namespace ConbunnArchipelago
             }
             if (SceneManager.GetActiveScene().name != "ConbunnTitle")
             {
-                panel.Status = "pop back to the title screen before plugging in.";
+                panel.Status = "Return to the title screen before connecting.";
                 return;
             }
             try { client.Connect(address, slot, password); }
@@ -107,7 +107,7 @@ namespace ConbunnArchipelago
         {
             client.Disconnect();
             panel.Password = "";
-            panel.Status = GameHooks.Active ? "unplugged. plug back into the same slot, or restart for vanilla." : "unplugged.";
+            panel.Status = GameHooks.Active ? "Disconnected. Reconnect with the same slot, or restart for vanilla." : "Disconnected.";
         }
 
         private void StateChanged(ArchipelagoClient.ConnectionState state, string status)
@@ -115,14 +115,14 @@ namespace ConbunnArchipelago
             panel.Connected = state == ArchipelagoClient.ConnectionState.Connected;
             panel.Connecting = state == ArchipelagoClient.ConnectionState.Connecting || state == ArchipelagoClient.ConnectionState.Reconnecting;
             panel.Status = status;
-            if (state == ArchipelagoClient.ConnectionState.Reconnecting) panel.Toast("connection hiccup", "hang tight — trying again. your checks are safe.");
+            if (state == ArchipelagoClient.ConnectionState.Reconnecting) panel.Toast("Connection lost", "Reconnecting. Queued checks will be sent when the connection returns.");
         }
 
         private void Connected()
         {
             try
             {
-                if (GameHooks.AttachmentFailed) throw new InvalidOperationException("the AP save didn't start — restart the game.");
+                if (GameHooks.AttachmentFailed) throw new InvalidOperationException("The AP save failed to initialize; restart the game.");
                 if (GameHooks.Active) { GameHooks.ResendGoal(); GameHooks.Reconcile(); return; }
                 client.ValidateGameData(items, locations);
                 // Only pair check→item when there's a single player; in a real multiworld the
@@ -141,15 +141,15 @@ namespace ConbunnArchipelago
                     BlockedTransition = panel.ShowBlocked
                 });
                 panel.ShowPanel = false;
-                panel.Toast("we're in", "your save's ready. go wander.");
+                panel.Toast("Connected", "Archipelago session ready.");
                 GameHooks.ResendGoal();
             }
             catch (Exception ex)
             {
-                Logger.LogError("couldn't get the session ready: " + ex);
+                Logger.LogError("Could not prepare AP session: " + ex);
                 client.Disconnect();
                 panel.ShowPanel = true;
-                panel.Status = "couldn't get the save ready: " + ex.Message + " — restart the game and try again.";
+                panel.Status = "Could not prepare AP save: " + ex.Message + " Restart the game before retrying.";
             }
         }
 
@@ -201,7 +201,7 @@ namespace ConbunnArchipelago
             yield return new WaitForSecondsRealtime(1f);
             GameHooks.Reconcile();
         }
-        private void Error(string message) { Logger.LogError(message); if (panel != null) panel.Toast("oops", message); }
+        private void Error(string message) { Logger.LogError(message); if (panel != null) panel.Toast("Archipelago error", message); }
         private void Update() { if (initialized) client.Update(); }
         private void OnDestroy()
         {

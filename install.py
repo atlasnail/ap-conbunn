@@ -41,4 +41,4 @@ if backup is not None:
 if (game / 'MelonLoader').is_dir():
     print('heads up: this game also has MelonLoader. remove or disable the older')
     print('Conbunnipelago client before playing — two clients will fight.')
-print('start the game, press F8 on the title screen, and plug in.')
+print('start the game, press F8 on the title screen, and connect.')

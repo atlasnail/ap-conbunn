@@ -1,5 +1,15 @@
 # changelog
 
+## v0.3.1 — 2026-12-07
+
+connection screen cleanup. no gameplay changes.
+
+- title is now **Archipelago Connect** and that's it. no headers, slogans, captions, or footer text.
+- fields are labelled Server, Slot, and Password. buttons are Connect / Disconnect / Cancel and Close (F8), with the labels actually centred inside them.
+- panel uses a plain high-contrast dark layout with a readable font (Verdana, falling back to Tahoma / Segoe UI / Arial).
+- status line is now just the connection state or error. no "ready when you are" chatter.
+- notification cards and the locked-transition wall are unchanged.
+
 ## v0.3.0 — 2026-12-07
 
 first actual release. here's what's in it.

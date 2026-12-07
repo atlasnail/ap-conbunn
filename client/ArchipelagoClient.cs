@@ -116,8 +116,8 @@ namespace ConbunnArchipelago
             if (!Uri.TryCreate(value, UriKind.Absolute, out uri) ||
                 (uri.Scheme != "ws" && uri.Scheme != "wss") || string.IsNullOrEmpty(uri.Host) ||
                 uri.Port < 1 || !string.IsNullOrEmpty(uri.UserInfo) || !string.IsNullOrEmpty(uri.Fragment))
-                throw new ArgumentException("that address looks off — try host:port or ws://host:port.", "serverAddress");
-            if (string.IsNullOrWhiteSpace(slotName)) throw new ArgumentException("you'll need a slot name.", "slotName");
+                throw new ArgumentException("Enter a valid ws:// or wss:// server address and port.", "serverAddress");
+            if (string.IsNullOrWhiteSpace(slotName)) throw new ArgumentException("A slot name is required.", "slotName");
             StopTransport();
             address = uri;
             player = slotName.Trim();
@@ -188,7 +188,7 @@ namespace ConbunnArchipelago
             if (wantsConnection && transportRunning && !IsConnected && DateTime.UtcNow >= handshakeDeadline)
             {
                 StopTransport();
-                ConnectionLost("the server didn't answer in time.");
+                ConnectionLost("Connection timed out.");
             }
             if (wantsConnection && !transportRunning && State == ConnectionState.Reconnecting && DateTime.UtcNow >= reconnectAt)
                 StartTransport();
@@ -286,7 +286,7 @@ namespace ConbunnArchipelago
             transportRunning = true;
             handshakeDeadline = DateTime.UtcNow.AddSeconds(20);
             SetState(attempts == 0 ? ConnectionState.Connecting : ConnectionState.Reconnecting,
-                attempts == 0 ? "plugging in…" : "trying again…");
+                attempts == 0 ? "Connecting…" : "Reconnecting…");
             Task.Run(() => RunTransport(endpoint, current, queue, signal, token));
         }
 
@@ -436,7 +436,7 @@ namespace ConbunnArchipelago
             catch (Exception ex)
             {
                 ReportError("Invalid server packet: " + ex.Message);
-                if (wantsConnection) { StopTransport(); ConnectionLost("couldn't make sense of what the server sent."); }
+                if (wantsConnection) { StopTransport(); ConnectionLost("Could not process server data."); }
             }
         }
 
@@ -495,7 +495,7 @@ namespace ConbunnArchipelago
             bool changed = pendingLocations.RemoveWhere(id => checkedLocations.Contains(id)) != 0;
             if (changed && PendingChecksChanged != null) PendingChecksChanged();
             attempts = 0;
-            SetState(ConnectionState.Connected, "in as " + PlayerName(Slot));
+            SetState(ConnectionState.Connected, "Connected as " + PlayerName(Slot));
             if (LocationsChanged != null) LocationsChanged();
         }
 
