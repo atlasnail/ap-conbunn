@@ -65,6 +65,8 @@ namespace ConbunnArchipelago
         public event Action InventoryChanged;
         // Fires only for new items after initial inventory synchronization, never for history on login/reconnect.
         public event Action<ArchipelagoItem> ItemReceived;
+        public event Action<ArchipelagoItem, string> ItemSent;
+        private readonly HashSet<long> notifiedSends = new HashSet<long>();
         // Fired once the server acknowledges a pending local location, not merely when sent.
         public event Action<long, string> LocationAcknowledged;
         public event Action<string> Error;
@@ -134,6 +136,7 @@ namespace ConbunnArchipelago
             checkedLocations.Clear();
             missingLocations.Clear();
             inventory.Clear();
+            notifiedSends.Clear();
             playerNames.Clear();
             playerGames.Clear();
             itemNames.Clear();
@@ -418,6 +421,7 @@ namespace ConbunnArchipelago
                             break;
                         case "RoomUpdate": HandleRoomUpdate(packet); break;
                         case "ReceivedItems": HandleItems(packet); break;
+                        case "PrintJSON": HandlePrint(packet); break;
                         case "InvalidPacket": ReportError("Server rejected " + (string)packet["original_cmd"] + ": " + (string)packet["text"]); break;
                     }
                     if (!wantsConnection) break;
@@ -461,6 +465,19 @@ namespace ConbunnArchipelago
                 ["version"] = new JObject { ["class"] = "Version", ["major"] = 0, ["minor"] = 6, ["build"] = 0 },
                 ["items_handling"] = 7, ["tags"] = new JArray(), ["slot_data"] = true
             });
+        }
+
+        private void HandlePrint(JObject packet)
+        {
+            if ((string)packet["type"] != "ItemSend" || !(packet["item"] is JObject raw)) return;
+            int source = (int?)raw["player"] ?? 0, receiver = (int?)packet["receiving"] ?? 0;
+            long location = (long?)raw["location"] ?? 0, item = (long?)raw["item"] ?? 0;
+            if (source != Slot || receiver == Slot || !notifiedSends.Add(location)) return;
+            if (ItemSent != null) ItemSent(new ArchipelagoItem {
+                ItemId = item, LocationId = location, SourceSlot = source,
+                Flags = (int?)raw["flags"] ?? 0, ItemName = ItemName(item, receiver),
+                LocationName = LocationName(location, source), SourcePlayer = PlayerName(source)
+            }, PlayerName(receiver));
         }
 
         private void HandleConnected(JObject packet)

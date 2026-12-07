@@ -1,127 +1,164 @@
-# ap-conbunn
+﻿# ap-conbunn
 
 ![release](https://img.shields.io/github/v/release/atlasnail/ap-conbunn?label=release&color=c98a4b)
 ![archipelago](https://img.shields.io/badge/archipelago-0.6.7-4b6b57)
 ![game](https://img.shields.io/badge/game-Conbunn%20Cardboard-c98a4b)
 
-a homemade archipelago world and BepInEx client for **Conbunn Cardboard** on windows. it registers as its own game, `Conbunn Cardboard (Snail Version)`, so the generator can tell it apart from the original `Conbunn Cardboard`. both worlds can sit in the same multiworld and mind their own business.
+a homemade Archipelago world and BepInEx client for **Conbunn Cardboard** on Windows. it registers as `Conbunn Cardboard (Snail Version)`, so it can share a multiworld with the original `Conbunn Cardboard` world.
 
-this is a fan project and still a bit scrappy. make a save backup, test on a throwaway run, and don't be surprised if something acts up. the item logic is the same as before; most of this is a rename and a fresh coat of cardboard.
+**v0.5.0 is a content update. install the matching client and APWorld and generate a new seed.** older seeds need their old client. physical pickup IDs are preserved, but the new item table and optional check categories need the new world.
 
 ## download
 
-the current build is in [releases](https://github.com/atlasnail/ap-conbunn/releases/latest). grab:
+get the files from [releases](https://github.com/atlasnail/ap-conbunn/releases/latest):
 
-- `ConbunnArchipelago-Snail-client.zip` — the client. goes in the game folder. **does not include BepInEx.**
-- `conbunn_cardboard_snail.apworld` — the world. install it with the Archipelago launcher.
-- `test.yaml` — sample player file. lives in `world/test.yaml` in the repo.
+- `ConbunnArchipelago-Snail-setup.zip`: the two-stage Windows installer, including BepInEx 5.4.23.5 x64, the client, APWorld, sample YAML, licenses, and UnityDoorstop source.
+- `ConbunnArchipelago-Snail-client.zip`: just the client, for an existing BepInEx installation.
+- `conbunn_cardboard_snail.apworld`: install through the Archipelago launcher.
+- `test.yaml`: documented player options. also available as [world/test.yaml](world/test.yaml).
 
-## what you need
+you need the Windows Steam game and Archipelago. generation and local-server testing use **Archipelago 0.6.7**; the world declares 0.6.5 minimum. building from source also needs Python 3 and the .NET SDK.
 
-- the windows steam version of Conbunn Cardboard
-- [BepInEx 5.4.23.5, windows x64](https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.5) — the `BepInEx_win_x64_5.4.23.5.zip` one
-- Archipelago **0.6.7** (what i tested with; the world asks for 0.6.5 minimum, but older versions haven't been checked)
-- python 3 and the .NET sdk, only if you want to build it yourself
+## install with the setup package
 
-## install
+1. close the game and back up your saves. extract `ConbunnArchipelago-Snail-setup.zip` into a separate folder.
+2. run `Install.cmd` and enter the game folder from Steam → Manage → Browse local files. you can also run `Install.cmd "C:\path\to\Conbunn Cardboard"`.
+3. on a fresh install, the installer adds **BepInEx only** and stops. **launch the game once through Steam, then close it. BepInEx must generate its folders before any mods go in `BepInEx/plugins`.**
+4. run `Install.cmd` again. it now installs the client, backing up an existing `ConbunnArchipelago` plugin folder. an already initialized BepInEx installation can go straight to this step.
+5. disable the old Conbunnipelago client if you have it. use one game client at a time; the two APWorlds can remain installed together.
+6. in the Archipelago launcher, choose **Install APWorld**, select the included `conbunn_cardboard_snail.apworld`, and restart the launcher if prompted.
+7. copy `test.yaml` into Archipelago's `Players` folder, change `name:`, choose your options, and generate a **new** multiworld.
+8. start the game. on the title screen, press **F8**, enter the server, slot, and password, then connect.
 
-1. close the game. back up your saves and any multiworld you actually care about.
-2. install BepInEx 5 x64 into the folder with `ConbunnCardboard.exe`, following BepInEx's own instructions. if a loader or `winhttp.dll` is already there, don't stomp on it blindly.
-3. **pick one client.** this one replaces the old BepInEx client (and doesn't use MelonLoader). turn off or remove the original Conbunnipelago mod before playing. the generator can hold both worlds fine; the game itself should only have one of these clients loaded.
-4. extract `ConbunnArchipelago-Snail-client.zip` into the game folder. you should end up with `BepInEx/plugins/ConbunnArchipelago/ConbunnArchipelago.dll` and a `Data` folder beside it.
-5. in the Archipelago launcher, hit **Install APWorld** and pick `conbunn_cardboard_snail.apworld`. restart the launcher afterwards if it asks. keep the original `conbunn_cardboard.apworld` installed too if you want to play both.
-6. copy `world/test.yaml` into the launcher's player-files folder (usually `Players`), change `name:` to something that's yours, and generate a **new** multiworld. this isn't a renamed old seed.
-7. start the game. on the title screen, press **F8**, type the server address + slot + password, and hit **Connect**.
+the installer preserves an existing loader. if it finds an unfamiliar `winhttp.dll` without BepInEx, it stops so you can resolve that loader first. it does not install over a running game.
 
-if you built from source instead, `py -3 install.py --game-dir "C:/path/to/Conbunn Cardboard"` handles step 4 for you and backs up any old plugin folder first.
+## manual install
 
-### switching clients
+1. close the game and back up your saves.
+2. extract the official [BepInEx 5.4.23.5 Windows x64 release](https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.5) into the folder containing `ConbunnCardboard.exe`.
+3. **start the game once through Steam, then close it.** this creates BepInEx's `plugins` and `config` folders. do this **before** putting the mod in the plugins folder.
+4. disable any other Conbunnipelago client. extract `ConbunnArchipelago-Snail-client.zip` into the game folder. check for `BepInEx/plugins/ConbunnArchipelago/ConbunnArchipelago.dll` and its adjacent `Data` folder.
+5. install the APWorld, customize the YAML, and generate a new seed as above.
 
-close the game before swapping clients. don't try to run this and the original BepInEx client together — they patch the same game and will get on each other's nerves. to go back, put the old client back; the snail apworld can stay installed.
+for source builds, `py -3 install.py --game-dir "C:/path/to/Conbunn Cardboard"` installs the built client and backs up the previous plugin. it also checks that BepInEx's first-run folders exist.
 
-## how it plays
+## playing
 
-- **F8** opens/closes the panel. it also releases your cursor, so close it before walking.
-- checks only pop up once the server confirms them. no more "check queued" noise.
-- notification cards show the item you got, the check it came from (in solo), and a timestamp. items sent by other players say "received". they fade in and out on their own.
-- in a solo seed, the check and its item share one card. in a multiplayer seed they stay separate, so it doesn't claim someone else's item as yours.
-- try to walk through a transition you haven't unlocked and you'll get a brick wall and a very polite **nuh uh!**, plus a reminder of what you're missing. the wall is just a visual; you can keep walking around.
-- the connection screen is plain, high-contrast, and uses a readable font. the notification cards and wall keep the cardboard look.
+- **F8**: connection panel. remembers your last server, slot, and password locally. the password is stored in plain text in the BepInEx config.
+- **F7**: switch between cardboard toast cards and a compact text feed. the choice is remembered locally. the feed uses green for items, blue for checks, purple for players, and pink for traps. it keeps the latest 80 entries in memory, including items sent to other players.
+- **F9**: check browser. search by name or region, and filter Available, Remaining, or Done. it includes server-confirmed checks, locally queued checks, and locked checks. disabled check categories are omitted.
 
-the goal is to collect the required number of CDs, get to the Cardbun Festival, and talk to the DJ. `test.yaml` uses the normal 25-CD goal; lower `cds_required_to_goal` for a shorter run.
+panels release the cursor and block gameplay input. close them to move again. checks queue durably during a connection outage and send after reconnecting to the same seed and slot. the browser still works from the data already in memory while disconnected.
 
-saves are kept per seed/team/slot in a file named `ConbunnArchipelagoSnail_...es3`, and unsent checks live under `BepInEx/config/ConbunnArchipelagoSnail`. disconnecting leaves the AP save active; plug back into the same slot, or restart for vanilla. if save setup goes sideways, restart the game instead of carrying on. **none of this has been proven to keep your vanilla save 100% untouched in every situation**, so keep that backup.
+“Available” uses the generator's region graph, current items, and coins you have actually collected. it is an estimate of logical access, not a map route or a guarantee you can reach a platform from your current position. it does not reveal rewards or ask the server for hints.
 
-## options
+the goal is to collect the required number of CDs, reach the Cardbun Festival, and talk to the DJ. locked transitions still show the brick wall and **nuh uh!** reminder.
 
-| option | what it does |
-| --- | --- |
-| `cds_required_to_goal` | how many CDs before the DJ lets you finish (5–40, default 25) |
-| `cds_in_pool` | how many CDs get shuffled around (5–40, default 40, can't be under the goal) |
-| `start_with_dash` | start with Dash; the pool's copy becomes a filler coin |
-| `start_with_bounce_pads` | same deal for Bounce Pads |
-| `start_with_cable_car` | same deal for the Cable Car |
+## YAML options
 
-the usual Archipelago options (`start_inventory`, `local_items`, accessibility, etc.) still work.
+all custom options live under `Conbunn Cardboard (Snail Version):`. the sample YAML explains each one.
 
-## repo layout
+| option | default | effect |
+| --- | --- | --- |
+| `cd_checks` | `true` | CDs are checks and the CD items are shuffled. off leaves all 40 CDs in their normal places, collected locally for the goal. |
+| `costume_checks` | `true` | costume rewards send checks. off leaves them as local rewards. |
+| `visit_checks` | `false` | add 22 checks, one for arriving in each region, including your starting region. Connie's house shares Cutout Forest's visit. |
+| `cds_required_to_goal` | `25` | required CDs, 5–40. |
+| `cds_in_pool` | `40` | shuffled CDs, 5–40, at least the goal. ignored when CD checks are off. |
+| `traps` | `false` | master switch for traps. |
+| `trap_percentage` | `1` | 0–2 percent of filler becomes traps, rounded down, capped at **5 total** per player. normally about 2 traps at 1%. |
+| `movement_trap` | `true` | enable the movement-direction scramble. only used when `traps` is on. |
+| `teleport_trap` | `true` | enable a surprise trip to a reachable, unlocked transition arrival point. |
+| `sluggish_trap` | `true` | enable half-speed movement. jumping and Dash remain available. |
+| `starting_location` | `vanilla` | home, a chosen main region, or `random_region`; details below. |
+| `bounce_pad_placement` | `normal` | normal, start, local, early_local, or early_global. |
+| `start_with_dash` | `false` | precollect Dash; replace the pool copy with filler. |
+| `start_with_bounce_pads` | `false` | legacy start toggle; takes priority over `bounce_pad_placement`. |
+| `start_with_cable_car` | `false` | precollect Cable Car; replace the pool copy with filler. |
+| `random_starting_costume` | `false` | start wearing a seed-selected non-default costume. does not collect that costume's check. |
+| `randomize_costume_on_transition` | `false` | choose a different costume after each transition. cosmetic only; costumes need not have been collected. |
 
-```
-ap-conbunn/
-├─ client/                          BepInEx client source
-│  ├─ ConbunnArchipelago.csproj
-│  ├─ ArchipelagoClient.cs          protocol, inventory, pending checks
-│  ├─ ConnectionUI.cs               cardboard panel + notification cards + wall
-│  ├─ GameHooks.cs                  game-side patches and save redirection
-│  ├─ Plugin.cs                     wiring
-│  └─ Data/                         item/location/transition tables
-├─ world/
-│  ├─ conbunn_cardboard_snail/      APWorld source
-│  ├─ conbunn_cardboard_snail.apworld
-│  ├─ test.yaml
-│  └─ test_world.py
-├─ ConbunnArchipelago-Snail-client.zip
-├─ install.py                       copies a built client into a game folder
-├─ package.py                       builds + verifies + packages both artifacts
-├─ CHANGELOG.md
-└─ README.md
-```
+filler is split evenly between **Cardboard Coin, Fans, Junk Vinyl, and Broken Headphones**. “Fans” means music fans; these are themed filler items and do not grant extra game currency or progression.
 
-## building it yourself
+with both pickup categories on and visits off, there are the usual **296 checks**. disabling CDs removes 40, disabling costumes removes 5, and visits add 22, up to **318**. coins and the Museum Book remain checks. physical coins also drive the local coin-count requirements.
 
-you need the game, BepInEx, python 3 and the .NET sdk. from this folder:
+### traps
+
+movement traps swap and flip the game's two movement axes, so the same scramble affects keyboard and controller. movement and sluggish traps last **10 gameplay seconds** with a visible countdown. timers pause in menus, dialogue, the CD collection screen, and AP panels. traps queue instead of stacking, with at least five gameplay seconds between effects.
+
+teleport traps use the game's own arrival, lighting, camera, and music pipeline. they select an unlocked destination reachable under your current items, and avoid respawn and special-case transitions. traps wait until ordinary gameplay is active. consumed traps and queued traps are saved per AP save so reconnecting does not replay them. an interrupted active timed effect ends on restart.
+
+turning every individual type off produces no traps even if the master switch is on. trap items replace filler only; they never replace abilities, entrance unlocks, or CDs.
+
+### starting locations
+
+`starting_location` accepts `vanilla`, `cutout_forest`, `ribbon_village`, `paper_bay`, `clay_canyon`, `polystyrene_peak`, and `random_region`. random chooses one of those five regions, using a normal transition arrival point. `vanilla` keeps Connie's house.
+
+the selected region becomes the generator's root and the check browser's root. its entrance unlock, when applicable, is precollected and replaced by filler. return routes use the game's normal exits; forward gates and movement requirements still matter. this changes which unlocks are useful first, without shuffling entrance destinations. starting-region and costume choices are stored in slot data for regeneration. an existing save resumes at its checkpoint, so reconnecting does not send you back to the starting point.
+
+### jump pads
+
+Bounce Pads are the jump-pad unlock, as in Conbunnipelago. they stay hidden and inactive until you receive `Bounce Pads`. choose:
+
+- `normal`: ordinary multiworld placement.
+- `start`: access from the beginning.
+- `local`: the item stays in your own world.
+- `early_local`: local placement with Archipelago's early-item request.
+- `early_global`: an early-item request anywhere in the multiworld.
+
+“early” follows Archipelago's early-item placement rules, so it is not a promised number of minutes. local modes conflict with placing Bounce Pads in `non_local_items`. `start_with_bounce_pads: true` overrides the placement choice. avoid requesting the same starting ability again in `start_inventory_from_pool`.
+
+standard Archipelago options such as `start_inventory`, `local_items`, accessibility, and hints still work. this world forces minimal accessibility back to full.
+
+## saves
+
+AP saves are named `ConbunnArchipelagoSnail_...es3` and separated by seed/team/slot. pending checks live under `BepInEx/config/ConbunnArchipelagoSnail`. disconnecting leaves the AP save attached: reconnect to the same slot, or restart for vanilla. if save setup fails, restart before trying again.
+
+keep a save backup. local automated tests use redirected disposable saves; they do not prove that every production-game save interaction is isolated.
+
+## repo and building
+
+- `client/`: C# BepInEx plugin. `ArchipelagoClient.cs` handles protocol and inventory; `GameHooks.cs` patches progression and saves; `ContentRuntime.cs` handles new content, traps, and local access rules; `ConnectionUI*.cs` draws the panels, feed, cards, and browser.
+- `world/conbunn_cardboard_snail/`: Python APWorld, options, and shared tables.
+- `world/test_world.py`, `tests/`: world tests and the disposable Unity runtime harness.
+- `package.py`, `install.py`, `installer/`: build, packaging, and installation.
+- `third_party/`: notices for the optional BepInEx bundle.
+
+build the ordinary client and APWorld:
 
 ```sh
 py -3 package.py --game-dir "C:/path/to/Conbunn Cardboard"
 ```
 
-that builds the client, checks its mapping data against the world, and writes both the `.apworld` and the client zip. if BepInEx lives somewhere else, add `--bepinex-core-dir "C:/path/to/BepInEx/core"`. on systems without `py`, use `python3`.
-
-the build references your installed game and BepInEx assemblies. don't commit those, and don't ship them. `package.py` doesn't bundle BepInEx either; people install that themselves.
-
-## tests
-
-with the snail apworld installed in an Archipelago 0.6.7 source checkout (dependencies installed), from the Archipelago folder:
+add `--bepinex-core-dir` if BepInEx lives elsewhere. to also build the setup ZIP, supply the unmodified official BepInEx archive and the matching UnityDoorstop source archive:
 
 ```sh
-python -m unittest discover -s "C:/path/to/ap-conbunn/world" -p test_world.py -v
+py -3 package.py --game-dir "C:/path/to/Conbunn Cardboard" --bepinex-zip "BepInEx_win_x64_5.4.23.5.zip" --doorstop-source "UnityDoorstop-4.5.0-source.zip"
 ```
 
-the coexistence test skips itself if the original apworld isn't installed. the original v0.1.3 world was tested under python 3.12; it didn't want to import under 3.11 in earlier tests.
+both dependencies are checked against pinned SHA256 values. the setup ZIP includes all notices and the LGPL UnityDoorstop source. game assemblies are build references only and are never packaged.
+
+run world tests with an Archipelago source checkout and its dependencies available in your Python environment:
+
+```sh
+python tests/run_world_tests.py --ap-root "C:/path/to/Archipelago"
+```
+
+see [tests/README.md](tests/README.md) for runtime-test scope and limitations.
 
 ## if it breaks
 
-- **game doesn't load / plugin missing:** check `BepInEx/LogOutput.txt`, and make sure BepInEx 5 x64 is actually installed.
-- **can't connect:** make sure the slot uses game `Conbunn Cardboard (Snail Version)`, not plain `Conbunn Cardboard`. old seeds from before the rename won't work.
-- **two clients fighting:** remove the old MelonLoader or BepInEx Conbunn client, keep one.
-- **weird save:** restart the game. if it keeps happening, restore your backup and open an issue with the log.
+- plugin missing: check `BepInEx/LogOutput.log` (or `LogOutput.txt` on some installations), the DLL path, and whether you completed BepInEx's first game launch.
+- connection refused: the slot must use `Conbunn Cardboard (Snail Version)` and a freshly generated v0.5.0 seed.
+- two clients fighting: disable the old MelonLoader or BepInEx Conbunnipelago client.
+- unexpected save state: restart; if it persists, restore your backup and include the log when reporting it.
 
-## changelog
+## credits and licensing
 
-see [CHANGELOG.md](CHANGELOG.md).
+world tables and item/location mappings are derived from [Conbunnipelago v0.1.3](https://github.com/SWCreeperKing/Conbunnipelago/releases/tag/v0.1.3). that upstream project has no stated source license; no license is claimed here for the derived project.
 
-## credits and the fine print
+BepInEx is separately [MIT licensed](https://github.com/BepInEx/BepInEx/blob/v5.4.23.5/LICENSE) and permits redistribution with its notice. its bundled libraries have their own licenses. the setup package includes those notices and UnityDoorstop 4.5.0's LGPL source archive. see [third_party/README.txt](third_party/README.txt).
 
-the world tables and item/location mappings are derived from [Conbunnipelago v0.1.3](https://github.com/SWCreeperKing/Conbunnipelago/releases/tag/v0.1.3). that repo doesn't state a source license, so **don't publish this as a licensed project or redistribute the derived data until you've asked the author or had someone look at it**. no license is claimed here. BepInEx is its own thing with its own license.
+not a full start-to-finish playthrough. remote servers, physical controller interaction, and production-save isolation still need broader playtesting. the client currently uses uncompressed WebSockets.
 
-archipelago 0.6.7 generated a two-player seed with the original and snail entries side by side, and a local server test sent items/checks both ways. the client compiles against the real game and has been played locally. the renamed client and the new cardboard UI haven't had a full start-to-finish playthrough, and native UI interaction, save isolation and remote servers are still "probably fine, haven't proven it" territory. the client also doesn't do compressed websockets; Archipelago warns about that and may stop accepting it someday.
+see [CHANGELOG.md](CHANGELOG.md) for the release history.

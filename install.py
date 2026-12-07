@@ -18,6 +18,8 @@ if not (game / 'ConbunnCardboard.exe').is_file():
     raise SystemExit(f"couldn't find ConbunnCardboard.exe in {game}")
 if not (game / 'BepInEx' / 'core' / 'BepInEx.dll').is_file():
     raise SystemExit('BepInEx 5 isn\'t installed there yet. pop it in first, then run this again.')
+if not (game / 'BepInEx' / 'plugins').is_dir() or not (game / 'BepInEx' / 'config').is_dir():
+    raise SystemExit('Run the game once through Steam after installing BepInEx, then close it before installing the mod.')
 for name in FILES:
     if not (CLIENT / name).is_file():
         raise SystemExit(f'missing {name}; build the client first (see README).')

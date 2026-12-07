@@ -1,5 +1,6 @@
 """Build and package the client and world without bundling game files or BepInEx."""
 import argparse
+import hashlib
 from pathlib import Path
 import subprocess
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -17,19 +18,22 @@ conbunn archipelago — snail version
 
 this zip goes in the game folder, the one with ConbunnCardboard.exe.
 
-0. close the game. back up your saves if you're the cautious type (you should be).
+0. close the game and back up your saves.
 1. install BepInEx 5.4.23.5 x64 first, if it isn't already there:
    https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.5
-2. extract this zip straight into that folder. you should end up with:
+2. FIRST INSTALL ONLY: start the game once through Steam, then close it. BepInEx
+   must create its plugins and config folders BEFORE adding any mod files.
+3. extract this zip straight into that folder. you should end up with:
    BepInEx/plugins/ConbunnArchipelago/ConbunnArchipelago.dll
    ...and a Data folder next to it.
-3. don't run the old MelonLoader client, or an older BepInEx client, at the same
+4. don't run the old MelonLoader client, or an older BepInEx client, at the same
    time. this replaces it. (generator-side worlds can both be installed fine.)
-4. install conbunn_cardboard_snail.apworld with the Archipelago launcher
+5. install conbunn_cardboard_snail.apworld with the Archipelago launcher
    ("Install APWorld"). keep the original apworld too if you want both games.
-5. drop test.yaml into the player files folder, rename the slot, and generate a
+6. drop test.yaml into the player files folder, rename the slot, and generate a
    brand new multiworld. this isn't a rename of an old seed.
-6. start the game, press F8 on the title screen, and connect.
+7. start the game, press F8 on the title screen, and connect.
+   F7 switches toast/feed notifications; F9 opens the check browser.
 
 the full readme lives in the repo. have fun, and don't stand on the cables.
 """
@@ -37,6 +41,8 @@ the full readme lives in the repo. have fun, and don't stand on the cables.
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--game-dir', required=True, help='Conbunn Cardboard game installation folder')
 parser.add_argument('--bepinex-core-dir', help='BepInEx/core, if different from game installation')
+parser.add_argument('--bepinex-zip', type=Path, help='official BepInEx 5.4.23.5 x64 ZIP; enables the all-in-one setup package')
+parser.add_argument('--doorstop-source', type=Path, help='UnityDoorstop v4.5.0 source ZIP, required for the setup package')
 args = parser.parse_args()
 
 world_data = WORLD / 'data.json'
@@ -65,3 +71,25 @@ with ZipFile(ROOT / 'ConbunnArchipelago-Snail-client.zip', 'w', ZIP_DEFLATED) as
         archive.write(CLIENT / name, f'BepInEx/plugins/ConbunnArchipelago/{name}')
     archive.writestr('INSTALL.txt', INSTALL_TEXT)
 print('built world/conbunn_cardboard_snail.apworld and ConbunnArchipelago-Snail-client.zip')
+
+if args.bepinex_zip:
+    def verified(path, digest):
+        if path is None or not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            raise SystemExit(f'installer dependency failed SHA256 verification: {path}')
+    verified(args.bepinex_zip, '82f9878551030f54657792c0740d9d51a09500eeae1fba21106b0c441e6732c4')
+    verified(args.doorstop_source, '7f0c963104aa08bf5fefef8ff85e7fecd8306838f5af3101487d9db4e9188d63')
+    with ZipFile(ROOT / 'ConbunnArchipelago-Snail-setup.zip', 'w', ZIP_DEFLATED) as archive:
+        for name in ('Install.cmd', 'Install.ps1'):
+            archive.write(ROOT / 'installer' / name, name)
+        archive.write(args.bepinex_zip, 'payload/BepInEx_win_x64_5.4.23.5.zip')
+        archive.write(ROOT / 'ConbunnArchipelago-Snail-client.zip', 'payload/ConbunnArchipelago-Snail-client.zip')
+        archive.write(ROOT / 'world/conbunn_cardboard_snail.apworld', 'conbunn_cardboard_snail.apworld')
+        archive.write(ROOT / 'world/test.yaml', 'test.yaml')
+        archive.write(ROOT / 'README.md', 'README.md')
+        for path in sorted((ROOT / 'third_party').iterdir()):
+            archive.write(path, 'licenses/' + path.name)
+        archive.write(args.doorstop_source, 'licenses/UnityDoorstop-4.5.0-source.zip')
+        archive.writestr('START-HERE.txt', 'Extract this setup ZIP to a separate folder. Run Install.cmd and select your game folder.\n'
+            'On first installation it installs BepInEx only. Run the game once through Steam, close it, then rerun Install.cmd.\n'
+            'The second pass installs the mod. Install the APWorld in Archipelago and generate a new v0.5.0 seed.\n')
+    print('built ConbunnArchipelago-Snail-setup.zip (BepInEx, notices, Doorstop source, two-stage installer)')

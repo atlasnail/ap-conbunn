@@ -10,9 +10,48 @@ Conbunn Cardboard (Snail Version):
   # How many CDs are shuffled into the item pool. Must be at least the goal;
   # set this to 40 if you want every CD available somewhere in the world.
   cds_in_pool: 40
+  # Disable either category to leave those rewards as normal local pickups.
+  # With cd_checks false, all 40 CDs stay in their vanilla places and cds_in_pool
+  # is ignored; physical CDs still satisfy the CD goal.
+  cd_checks: true
+  costume_checks: true
+  # One check per region on arrival (22 regions); includes your starting region.
+  visit_checks: false
+
+  # Traps replace FILLER only. Default: off. With traps enabled, 1% of filler
+  # becomes traps (usually 2), rounded down; never more than 5 per player.
+  # Each type can be disabled independently. Timed effects last 10 gameplay
+  # seconds, have an on-screen countdown, pause in menus/dialogue, and never stack.
+  traps: false
+  trap_percentage: 1  # 0–2 percent, still capped at 5 traps total
+  movement_trap: true  # Scramble keyboard/controller movement directions.
+  teleport_trap: true  # Warp to a reachable, unlocked transition arrival point.
+  sluggish_trap: true  # Half movement speed; jumping and Dash still work.
+
+  # vanilla starts at Connie's house. random_region chooses one of:
+  # cutout_forest, ribbon_village, paper_bay, clay_canyon, polystyrene_peak.
+  # Any of those names can also be selected directly. The chosen region's
+  # transition unlock is precollected (replaced by filler), and the generator
+  # and in-memory check browser both use that region as their starting point.
+  # Return routes stay open; this does not shuffle entrance destinations.
+  # Resuming a save keeps your current checkpoint instead of moving you again.
+  starting_location: vanilla
+
+  # Bounce Pads (jump pads) require their AP item. Choices:
+  # normal: shuffle normally; start: begin with pads;
+  # local: keep pads in your world; early_local: request early in your world;
+  # early_global: request early anywhere in the multiworld.
+  # "Early" uses Archipelago's early-item placement, not a guaranteed time limit.
+  bounce_pad_placement: normal
+
+  # Cosmetic only: these do not send checks or award their underlying pickups.
+  random_starting_costume: false  # Wear a seed-selected non-default costume.
+  randomize_costume_on_transition: false  # Choose a different costume on arrival.
+
   # Start with these movement abilities instead of finding them in the pool.
   start_with_dash: false
   start_with_bounce_pads: false
+  # Legacy start_with_bounce_pads takes priority over bounce_pad_placement.
   start_with_cable_car: false
 
   # Standard Archipelago options. The defaults below are safe to keep.

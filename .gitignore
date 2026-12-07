@@ -11,3 +11,7 @@ __pycache__/
 *.es3
 *.tmp
 host.lock
+.tools/
+.test-work/
+tests/bin/
+tests/obj/

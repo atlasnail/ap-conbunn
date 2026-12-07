@@ -1783,5 +1783,173 @@
       "Paint Hills",
       []
     ]
+  ],
+  "fillers": [
+    "Cardboard Coin",
+    "Fans",
+    "Junk Vinyl",
+    "Broken Headphones"
+  ],
+  "traps": [
+    "Movement Trap",
+    "Teleport Trap",
+    "Sluggish Trap"
+  ],
+  "regions": [
+    "Bunny Circuit (Ribbon Village)",
+    "Cardboard Station (Sticker Park)",
+    "Cardbun Festival",
+    "Cardbun Museum (Ribbon Village)",
+    "Cardbun Viewing Area (Paper Bay)",
+    "Clay Canyon",
+    "Connie's Garden (Cutout Forest)",
+    "Cotton Skies (Mountain Confetti)",
+    "Cutout Forest",
+    "Dragon Raceway (Sticker Park)",
+    "Glue Summit (Polystyrene Peak)",
+    "Graffiti Panels (Paint Hills)",
+    "IBee's Honeycomb (Ribbon Village)",
+    "Ink Beach (Paper Bay)",
+    "Mountain Confetti",
+    "Origami Tree (Ribbon Village)",
+    "Paint Hills",
+    "Paper Bay",
+    "Polystyrene Peak",
+    "Ribbon Village",
+    "Samual Golf (Clay Canyon)",
+    "Sticker Park"
+  ],
+  "region_keys": {
+    "Foresta Recorte": "Cutout Forest",
+    "Villa Serpentina": "Ribbon Village",
+    "Pradera Pintura": "Paint Hills",
+    "Colina Confeti": "Mountain Confetti",
+    "Canon Arcilla": "Clay Canyon",
+    "Pico Poliestireno": "Polystyrene Peak",
+    "Bahia Cartulina": "Paper Bay",
+    "Huerto Connie": "Connie's Garden (Cutout Forest)",
+    "Panal Ibee": "IBee's Honeycomb (Ribbon Village)",
+    "Circuito Conejo": "Bunny Circuit (Ribbon Village)",
+    "Arbol Origami": "Origami Tree (Ribbon Village)",
+    "Paneles Grafiti": "Graffiti Panels (Paint Hills)",
+    "Cielo Algodon": "Cotton Skies (Mountain Confetti)",
+    "Golf Samual": "Samual Golf (Clay Canyon)",
+    "Parque Pegatina": "Sticker Park",
+    "Pista Dragon": "Dragon Raceway (Sticker Park)",
+    "Estacion Carton": "Cardboard Station (Sticker Park)",
+    "Cumbre Pegamento": "Glue Summit (Polystyrene Peak)",
+    "Concierto Cardbun": "Cardbun Festival",
+    "Playa Tinta": "Ink Beach (Paper Bay)",
+    "Mirador Cardbun": "Cardbun Viewing Area (Paper Bay)",
+    "Museo Cardbun": "Cardbun Museum (Ribbon Village)",
+    "Casa Connie": "Cutout Forest"
+  },
+  "starting_regions": [
+    "Cutout Forest",
+    "Ribbon Village",
+    "Paper Bay",
+    "Clay Canyon",
+    "Polystyrene Peak"
+  ],
+  "start_triggers": {
+    "Cutout Forest": "TP_CasaConnieOutside",
+    "Ribbon Village": "TP_VillaSerpentinaEntrada",
+    "Paper Bay": "TP_BahiaCartulinaEntrada",
+    "Clay Canyon": "TP_CanyonArcillaEntrada",
+    "Polystyrene Peak": "TP_PicoPoliestirenoEntrada"
+  },
+  "return_edges": [
+    [
+      "Connie's Garden (Cutout Forest)",
+      "Cutout Forest",
+      []
+    ],
+    [
+      "Ribbon Village",
+      "Cutout Forest",
+      []
+    ],
+    [
+      "Origami Tree (Ribbon Village)",
+      "Ribbon Village",
+      []
+    ],
+    [
+      "Paper Bay",
+      "Ribbon Village",
+      []
+    ],
+    [
+      "Cardbun Viewing Area (Paper Bay)",
+      "Paper Bay",
+      []
+    ],
+    [
+      "Ink Beach (Paper Bay)",
+      "Paper Bay",
+      []
+    ],
+    [
+      "Bunny Circuit (Ribbon Village)",
+      "Ribbon Village",
+      []
+    ],
+    [
+      "IBee's Honeycomb (Ribbon Village)",
+      "Ribbon Village",
+      []
+    ],
+    [
+      "Cardbun Museum (Ribbon Village)",
+      "Ribbon Village",
+      []
+    ],
+    [
+      "Paint Hills",
+      "Ribbon Village",
+      [
+        "Bounce Pads"
+      ]
+    ],
+    [
+      "Graffiti Panels (Paint Hills)",
+      "Paint Hills",
+      []
+    ],
+    [
+      "Cotton Skies (Mountain Confetti)",
+      "Mountain Confetti",
+      []
+    ],
+    [
+      "Samual Golf (Clay Canyon)",
+      "Clay Canyon",
+      []
+    ],
+    [
+      "Sticker Park",
+      "Clay Canyon",
+      []
+    ],
+    [
+      "Dragon Raceway (Sticker Park)",
+      "Sticker Park",
+      []
+    ],
+    [
+      "Cardboard Station (Sticker Park)",
+      "Sticker Park",
+      []
+    ],
+    [
+      "Glue Summit (Polystyrene Peak)",
+      "Polystyrene Peak",
+      []
+    ],
+    [
+      "Cardbun Festival",
+      "Polystyrene Peak",
+      []
+    ]
   ]
 }

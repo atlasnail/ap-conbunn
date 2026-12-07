@@ -177,7 +177,7 @@ namespace ConbunnArchipelago
             foreach (var coin in Resources.FindObjectsOfTypeAll<CoinController>())
                 ReconcilePickup(coin, "Coin", coins);
             foreach (var cd in Resources.FindObjectsOfTypeAll<CDController>())
-                ReconcilePickup(cd, "Cd", cds);
+                if (ContentRuntime.CDChecks) ReconcilePickup(cd, "Cd", cds);
             ReconcileSkins(manager);
             Recount(manager, coins, cds);
         }
@@ -228,8 +228,17 @@ namespace ConbunnArchipelago
         { return manager.saveFileID == 0 ? manager.cDsCollected0 : manager.saveFileID == 1 ? manager.cDsCollected1 : manager.cDsCollected2; }
         private static bool[] SkinList(SaveLoadManager manager)
         { return manager.saveFileID == 0 ? manager.skinUnlocked0 : manager.saveFileID == 1 ? manager.skinUnlocked1 : manager.skinUnlocked2; }
+        public static void SyncCostumeFlags(PauseMenu menu, bool includeCosmetics)
+        {
+            if (!Active || menu == null || menu.skinArray == null || SaveLoadManager.Instance == null) return;
+            var skins = SkinList(SaveLoadManager.Instance);
+            for (int i = 1; i <= SkinLocations.Length && i < menu.skinArray.Length; i++)
+                menu.skinArray[i].skinUnlocked = (ContentRuntime.CostumeChecks ? Done(SkinLocations[i - 1]) : skins[i]) ||
+                    (includeCosmetics && ContentRuntime.CosmeticCostume(i));
+        }
         private static void ReconcileSkins(SaveLoadManager manager)
         {
+            if (!ContentRuntime.CostumeChecks) return;
             var skins = SkinList(manager);
             var menu = Object.FindObjectOfType<PauseMenu>();
             if (skins == null || skins.Length < 6) return;
@@ -239,8 +248,8 @@ namespace ConbunnArchipelago
                 bool unlocked = Done(SkinLocations[i]);
                 skins[i + 1] = unlocked;
                 if (menu != null && menu.skinArray != null && menu.skinArray.Length > i + 1)
-                    menu.skinArray[i + 1].skinUnlocked = unlocked;
-                any |= unlocked;
+                    menu.skinArray[i + 1].skinUnlocked = unlocked || ContentRuntime.CosmeticCostume(i + 1);
+                any |= unlocked || ContentRuntime.CosmeticCostume(i + 1);
             }
             manager.oneSkinUnlocked[manager.saveFileID] = any;
             if (menu != null && menu.skinChangeIcon != null) menu.skinChangeIcon.SetActive(any);
@@ -268,7 +277,8 @@ namespace ConbunnArchipelago
             int skinCount = 0;
             var skins = SkinList(manager);
             if (skins != null) for (int i = 0; i < SkinLocations.Length && i + 1 < skins.Length; i++)
-                if (skins[i + 1]) { skinCount++; AddCount(areas, globals, SkinAreas[i], SkinGlobals[i]); }
+                if (ContentRuntime.CostumeChecks ? Done(SkinLocations[i]) : skins[i + 1])
+                { skinCount++; AddCount(areas, globals, SkinAreas[i], SkinGlobals[i]); }
             manager.monedasTotales[slot] = uniqueCoins.Length;
             manager.CDsTotales[slot] = uniqueCds.Length;
             manager.skinsTotales[slot] = skinCount;
@@ -300,8 +310,11 @@ namespace ConbunnArchipelago
         [HarmonyPatch(typeof(Rewired.Player), "GetAxisRaw", typeof(string))]
         private static class BlockAxisInput
         {
-            private static void Postfix(ref float __result)
-            { if (BlockGameInput()) __result = 0f; }
+            private static void Postfix(Rewired.Player __instance, string __0, ref float __result)
+            {
+                if (BlockGameInput()) __result = 0f;
+                else __result = ContentRuntime.RemapAxis(__instance, __0, __result);
+            }
         }
         [HarmonyPatch]
         private static class BlockButtonInput
@@ -331,7 +344,8 @@ namespace ConbunnArchipelago
         private static class CdPatch
         {
             private static bool Prefix(CDController __instance, Collider other)
-            { return !Active || !IsPlayer(other) || CheckPickup(__instance, "Cd"); }
+            { return !Active || !IsPlayer(other) || !ContentRuntime.CDChecks || CheckPickup(__instance, "Cd"); }
+            private static void Postfix() { if (Active && !ContentRuntime.CDChecks) RefreshProgression(); }
         }
         [HarmonyPatch(typeof(SaveLoadManager), "LoadLists")]
         private static class LoadListsPatch { private static void Postfix() { if (Active) Reconcile(); } }
@@ -377,7 +391,7 @@ namespace ConbunnArchipelago
         {
             private static bool Prefix(PauseMenu __instance, int i)
             {
-                if (!Active) return true;
+                if (!Active || !ContentRuntime.CostumeChecks) return true;
                 if (i < 1 || i > SkinLocations.Length) { Report("that skin number doesn't exist: " + i); return false; }
                 string name = SkinLocations[i - 1];
                 if (Done(name)) return false;
@@ -391,14 +405,20 @@ namespace ConbunnArchipelago
         [HarmonyPatch(typeof(DialogueManager), "IsExceptionSentences")]
         private static class DialoguePatch
         {
+            // The vanilla shop reads the wardrobe's display flags. Cosmetic access
+            // must not make Ara or the space merchant think their real reward was collected.
+            private static void Prefix() { SyncCostumeFlags(Object.FindObjectOfType<PauseMenu>(), false); }
             private static void Postfix(Dialogue dialogue)
             {
                 if (!Active || dialogue == null) return;
                 int index = dialogue.englishName == "Taladra" ? 3 : dialogue.englishName == "Fuya" ? 5 : 0;
                 var menu = Object.FindObjectOfType<PauseMenu>();
-                if (index != 0 && menu != null && !Done(SkinLocations[index - 1]))
+                bool collected = index != 0 && (ContentRuntime.CostumeChecks ? Done(SkinLocations[index - 1]) : SkinList(SaveLoadManager.Instance)[index]);
+                if (index != 0 && menu != null && !collected)
                     menu.ProvideSkins(index, false, SkinAreas[index - 1], SkinGlobals[index - 1]);
             }
+            private static Exception Finalizer(Exception __exception)
+            { SyncCostumeFlags(Object.FindObjectOfType<PauseMenu>(), true); return __exception; }
         }
         [HarmonyPatch(typeof(CDConciertoUnlock), "OnTriggerEnter")]
         private static class ConcertDoorPatch

@@ -17,7 +17,7 @@ namespace ConbunnArchipelago
 {
     // Keep the original plugin GUID so BepInEx cannot activate two incompatible
     // clients in one process. Replace the existing client when switching versions.
-            [BepInPlugin("org.conbunn.archipelago", "Conbunn Archipelago (Snail Version)", "0.4.4")]
+    [BepInPlugin("org.conbunn.archipelago", "Conbunn Archipelago (Snail Version)", "0.5.0")]
     public sealed class Plugin : BaseUnityPlugin
     {
         private ArchipelagoClient client;
@@ -43,14 +43,21 @@ namespace ConbunnArchipelago
                 long id = 1;
                 foreach (string type in new[] { "npcs", "coins", "cds", "skins" })
                     foreach (JArray row in (JArray)world[type]) locations.Add((string)row[0], id++);
+                foreach (string region in world["regions"].Values<string>()) locations.Add("Visit: " + region, id++);
                 items = new Dictionary<string, long>(); id = 1;
                 foreach (string type in new[] { "unlocks", "abilities" })
                     foreach (JToken item in (JArray)world[type]) items.Add((string)item, id++);
-                items.Add("CD", id++); items.Add("Cardboard Coin", id);
+                items.Add("CD", id++);
+                foreach (string type in new[] { "fillers", "traps" })
+                    foreach (string name in world[type].Values<string>()) items.Add(name, id++);
                 foreach (string name in collectibleMap.Values)
                     if (!locations.ContainsKey(name)) throw new InvalidDataException("Unknown mapped location: " + name);
                 client = new ArchipelagoClient();
                 panel = gameObject.AddComponent<ConnectionUI>();
+                ContentRuntime.Initialize(client, world, locations, panel);
+                var feedMode = Config.Bind("Display", "TextFeed", false, "Use a compact text feed instead of toast cards. Toggle with F7.");
+                panel.UseTextFeed = feedMode.Value;
+                panel.FeedModeChanged = value => { feedMode.Value = value; Config.Save(); };
                 rememberedAddress = Config.Bind("Connection", "Address", "archipelago.gg:38281",
                     "Last server address entered on the connect screen.");
                 rememberedSlot = Config.Bind("Connection", "Slot", "",
@@ -63,14 +70,15 @@ namespace ConbunnArchipelago
                 panel.ShowPanel = SceneManager.GetActiveScene().name == "ConbunnTitle";
                 panel.ConnectRequested = Connect;
                 panel.DisconnectRequested = Disconnect;
-                GameHooks.TitleInputBlocked = () => panel != null && (panel.ShowPanel || panel.Connecting);
-                GameHooks.GameplayInputBlocked = () => panel != null && panel.ShowPanel;
+                GameHooks.TitleInputBlocked = () => panel != null && (panel.ShowPanel || panel.ShowChecks || panel.Connecting);
+                GameHooks.GameplayInputBlocked = () => panel != null && (panel.ShowPanel || panel.ShowChecks);
                 client.StateChanged += StateChanged;
                 client.SessionConnected += Connected;
                 client.PendingChecksChanged += PersistPending;
                 client.LocationsChanged += GameHooks.Reconcile;
                 client.InventoryChanged += GameHooks.RefreshProgression;
-                client.ItemReceived += item => panel.AwardArrived(item.LocationId, item.ItemName, item.SourcePlayer, item.LocationName);
+                client.ItemReceived += panel.ReceiveItem;
+                client.ItemSent += panel.SentItem;
                 client.LocationAcknowledged += (id, name) => panel.CheckPicked(id, name);
                 client.Error += Error;
                 SceneManager.sceneLoaded += SceneLoaded;
@@ -144,6 +152,8 @@ namespace ConbunnArchipelago
                 if (GameHooks.AttachmentFailed) throw new InvalidOperationException("The AP save failed to initialize; restart the game.");
                 if (GameHooks.Active) { GameHooks.ResendGoal(); GameHooks.Reconcile(); return; }
                 client.ValidateGameData(items, locations);
+                if ((int?)client.SlotData["content_version"] != 5)
+                    throw new InvalidDataException("This client needs a new v0.5.0 seed and the matching Snail APWorld.");
                 // Only pair check→item when there's a single player; in a real multiworld the
                 // item at your check belongs to someone else, so separate cards are honest.
                 panel.PairChecks = client.PlayerSlots <= 1;
@@ -181,7 +191,8 @@ namespace ConbunnArchipelago
         private int CountItem(string name)
         {
             long id;
-            return items.TryGetValue(name, out id) ? client.Inventory.Count(item => item.ItemId == id) : 0;
+            return (items.TryGetValue(name, out id) ? client.Inventory.Count(item => item.ItemId == id) : 0) +
+                (name == "CD" ? ContentRuntime.LocalCDCount : 0);
         }
         private bool LocationDone(string name)
         {
@@ -221,7 +232,7 @@ namespace ConbunnArchipelago
             GameHooks.Reconcile();
         }
         private void Error(string message) { Logger.LogError(message); if (panel != null) panel.Toast("Archipelago error", message); }
-        private void Update() { if (initialized) client.Update(); }
+        private void Update() { if (initialized) { client.Update(); ContentRuntime.Update(); } }
         private void OnDestroy()
         {
             GameHooks.TitleInputBlocked = null;

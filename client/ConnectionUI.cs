@@ -8,7 +8,7 @@ namespace ConbunnArchipelago
     /// Plain connection dialog, plus the notification feed. The panel stays out of the
     /// way and uses a high-contrast, readable layout; the cards keep the in-game styling.
     /// </summary>
-    public sealed class ConnectionUI : MonoBehaviour
+    public sealed partial class ConnectionUI : MonoBehaviour
     {
         public string Address = "archipelago.gg:38281";
         public string Slot = "";
@@ -46,7 +46,7 @@ namespace ConbunnArchipelago
         // A location can only be collected once per seed. Keep local guards as well as
         // the client's checked/pending sets so a repeated server update cannot toast twice.
         private readonly HashSet<long> handledChecks = new HashSet<long>();
-        private readonly HashSet<long> handledAwards = new HashSet<long>();
+        private readonly HashSet<string> handledAwards = new HashSet<string>();
 
         private string blockedItem;
         private string blockedLine;
@@ -143,11 +143,11 @@ namespace ConbunnArchipelago
         }
 
         /// <summary>An item arrived. It waits a moment in case the matching check is right behind it.</summary>
-        public void AwardArrived(long locationId, string itemName, string sourcePlayer, string locationName)
+        public void AwardArrived(long locationId, string itemName, string sourcePlayer, string locationName, int sourceSlot = 0)
         {
             // Ignore duplicated history for a real location. Starting inventory has
             // locationId -2 and must still be allowed through if it ever arrives late.
-            if (locationId > 0 && !handledAwards.Add(locationId)) return;
+            if (locationId > 0 && !handledAwards.Add(sourceSlot + ":" + locationId)) return;
             if (!PairChecks)
             {
                 Enqueue(new ToastNote { Time = Clock(), Kind = "received", Title = itemName, Detail = From(sourcePlayer, locationName) });
@@ -187,6 +187,7 @@ namespace ConbunnArchipelago
         {
             lock (toastLock)
             {
+                AddFeed(note);
                 if (pending.Count >= MaxPending) pending.Dequeue();
                 pending.Enqueue(note);
             }
@@ -201,8 +202,9 @@ namespace ConbunnArchipelago
         {
             if (Input.GetKeyDown(KeyCode.F8))
                 ShowPanel = !ShowPanel;
+            UpdateContentUI();
 
-            if (ShowPanel)
+            if (ShowPanel || ShowChecks)
             {
                 if (!cursorCaptured)
                 {
@@ -289,7 +291,7 @@ namespace ConbunnArchipelago
                 restoreFocus = false;
             }
             bool wallUp = Time.realtimeSinceStartup < blockedUntil;
-            if (!ShowPanel && visible.Count == 0 && !wallUp) return;
+            if (!ShowPanel && !ShowChecks && visible.Count == 0 && !UseTextFeed && !wallUp && ContentRuntime.TrapStatus == "") return;
             EnsureStyles();
 
             float scale = Mathf.Min(Screen.width / 1280f, Screen.height / 720f);
@@ -303,7 +305,8 @@ namespace ConbunnArchipelago
             try
             {
                 if (wallUp) DrawWall(width, height);
-                DrawToasts(width);
+                if (!UseTextFeed) DrawToasts(width);
+                DrawContentUI(width, height);
                 if (ShowPanel) DrawPanel(width, height);
             }
             finally
@@ -316,7 +319,7 @@ namespace ConbunnArchipelago
         private void DrawPanel(float width, float height)
         {
             const float cardWidth = 420f;
-            const float cardHeight = 370f;
+            const float cardHeight = 420f;
             float x = (width - cardWidth) * .5f;
             float y = (height - cardHeight) * .5f;
             float left = x + 24f;
@@ -359,6 +362,9 @@ namespace ConbunnArchipelago
             finally { GUI.enabled = previousEnabled; }
             if (GUI.Button(new Rect(left + 248, y + 310, 124, 40), "Close (F8)", secondaryButtonStyle))
                 ShowPanel = false;
+            if (GUI.Button(new Rect(left, y + 362, 180, 34), UseTextFeed ? "Feed (F7)" : "Toasts (F7)", secondaryButtonStyle)) ToggleFeed();
+            if (GUI.Button(new Rect(left + 192, y + 362, 180, 34), "Checks (F9)", secondaryButtonStyle))
+            { ShowPanel = false; ShowChecks = true; RefreshChecks(); }
         }
 
         private void DrawToasts(float width)

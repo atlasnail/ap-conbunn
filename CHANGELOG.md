@@ -1,5 +1,25 @@
 # changelog
 
+## v0.5.0 — 2026-12-07
+
+major content update. use the matching client and APWorld and generate a new seed.
+
+- YAML switches for costume and CD checks. disabled categories remain ordinary local rewards; physical CDs still satisfy the goal when CD checks are off.
+- optional first-visit checks for all 22 regions, including the starting region. up to 318 checks, with existing pickup IDs preserved.
+- rare Movement, Teleport, and Sluggish traps, with a master switch and individual switches. traps replace 0–2% of filler, rounded down and capped at 5 total. timed effects last 10 gameplay seconds, show a countdown, pause during menus/dialogue, and queue without stacking.
+- movement scrambling works at the shared Rewired keyboard/controller input boundary. sluggish traps halve actual movement speed. teleport traps use reachable, unlocked arrival points and the game's transition pipeline.
+- saved trap queue and inventory cursor prevent reconnects from replaying consumed traps.
+- filler now alternates between Cardboard Coin, Fans, Junk Vinyl, and Broken Headphones.
+- F9 opens a searchable in-memory check browser with available, locked, pending, and confirmed states. it uses the shared rules and current inventory and stays usable while disconnected.
+- selectable or randomized main-region starts. generation and local access rules use the resolved starting region; its entry unlock is precollected and return routes are represented in logic. resumed saves keep their checkpoints.
+- Bounce Pad placement modes: normal, start, local, early_local, and early_global. the legacy starting toggle remains supported.
+- optional random starting costume and costume changes on every transition, without collecting their underlying checks.
+- F7 switches between toast cards and a compact, color-coded item feed, including items sent to other players. the display choice is remembered.
+- fixed item-notification deduplication for different players whose locations share the same numeric ID.
+- optional all-in-one setup ZIP includes the verified official BepInEx 5.4.23.5 x64 archive, third-party notices, and UnityDoorstop 4.5.0 source. the installer adds BepInEx first, then waits for the required initial game launch before installing the mod.
+- documented the previously missing BepInEx first-run step in the README and packaged instructions.
+- added world-option tests, real seed-generation checks, and an isolated Unity runtime harness. see tests/README.md for coverage and limits.
+
 ## v0.4.4 — 2026-12-07
 
 simple blocked-transition box and notification deduplication.
