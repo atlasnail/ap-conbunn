@@ -1,0 +1,1787 @@
+{
+  "npcs": [
+    [
+      "Talk to the Museum Book",
+      "Cardbun Museum (Ribbon Village)"
+    ]
+  ],
+  "coins": [
+    [
+      "Cutout Forest Coin #1",
+      "Cutout Forest"
+    ],
+    [
+      "Cutout Forest Coin #2",
+      "Cutout Forest"
+    ],
+    [
+      "Cutout Forest Coin #3",
+      "Cutout Forest"
+    ],
+    [
+      "Cutout Forest Coin #4",
+      "Cutout Forest"
+    ],
+    [
+      "Cutout Forest Coin #5",
+      "Cutout Forest"
+    ],
+    [
+      "Cutout Forest Coin #6",
+      "Cutout Forest"
+    ],
+    [
+      "Cutout Forest Coin #7",
+      "Cutout Forest"
+    ],
+    [
+      "Cutout Forest Coin #8",
+      "Cutout Forest"
+    ],
+    [
+      "Cutout Forest Coin #9",
+      "Cutout Forest"
+    ],
+    [
+      "Cutout Forest Coin #10",
+      "Cutout Forest"
+    ],
+    [
+      "Cutout Forest Coin #11",
+      "Cutout Forest"
+    ],
+    [
+      "Cutout Forest Coin #12",
+      "Cutout Forest"
+    ],
+    [
+      "Cutout Forest Coin #13",
+      "Cutout Forest"
+    ],
+    [
+      "Ribbon Village Coin #1",
+      "Ribbon Village"
+    ],
+    [
+      "Ribbon Village Coin #2",
+      "Ribbon Village"
+    ],
+    [
+      "Ribbon Village Coin #3",
+      "Ribbon Village"
+    ],
+    [
+      "Ribbon Village Coin #4",
+      "Ribbon Village"
+    ],
+    [
+      "Ribbon Village Coin #5",
+      "Ribbon Village"
+    ],
+    [
+      "Ribbon Village Coin #6",
+      "Ribbon Village"
+    ],
+    [
+      "Ribbon Village Coin #7",
+      "Ribbon Village"
+    ],
+    [
+      "Ribbon Village Coin #8",
+      "Ribbon Village"
+    ],
+    [
+      "Ribbon Village Coin #9",
+      "Ribbon Village"
+    ],
+    [
+      "Ribbon Village Coin #10",
+      "Ribbon Village"
+    ],
+    [
+      "Ribbon Village Coin #11",
+      "Ribbon Village"
+    ],
+    [
+      "Ribbon Village Coin #12",
+      "Ribbon Village"
+    ],
+    [
+      "Ribbon Village Coin #13",
+      "Ribbon Village"
+    ],
+    [
+      "Ribbon Village Coin #14",
+      "Ribbon Village"
+    ],
+    [
+      "Ribbon Village Coin #15",
+      "Ribbon Village"
+    ],
+    [
+      "Ribbon Village Coin #16",
+      "Ribbon Village"
+    ],
+    [
+      "Ribbon Village Coin #17",
+      "Ribbon Village"
+    ],
+    [
+      "Ribbon Village Coin #18",
+      "Ribbon Village"
+    ],
+    [
+      "Origami Tree Coin #1",
+      "Origami Tree (Ribbon Village)"
+    ],
+    [
+      "Origami Tree Coin #2",
+      "Origami Tree (Ribbon Village)"
+    ],
+    [
+      "Origami Tree Coin #3",
+      "Origami Tree (Ribbon Village)"
+    ],
+    [
+      "Bunny Circuit Coin #1",
+      "Bunny Circuit (Ribbon Village)"
+    ],
+    [
+      "Bunny Circuit Coin #2",
+      "Bunny Circuit (Ribbon Village)"
+    ],
+    [
+      "Bunny Circuit Coin #3",
+      "Bunny Circuit (Ribbon Village)"
+    ],
+    [
+      "Ribbon Village Coin #19",
+      "Ribbon Village"
+    ],
+    [
+      "Ribbon Village Coin #20",
+      "Ribbon Village"
+    ],
+    [
+      "Ribbon Village Coin #21",
+      "Ribbon Village"
+    ],
+    [
+      "IBee's Honeycomb Coin #1",
+      "IBee's Honeycomb (Ribbon Village)"
+    ],
+    [
+      "IBee's Honeycomb Coin #2",
+      "IBee's Honeycomb (Ribbon Village)"
+    ],
+    [
+      "IBee's Honeycomb Coin #3",
+      "IBee's Honeycomb (Ribbon Village)"
+    ],
+    [
+      "IBee's Honeycomb Coin #4",
+      "IBee's Honeycomb (Ribbon Village)"
+    ],
+    [
+      "IBee's Honeycomb Coin #5",
+      "IBee's Honeycomb (Ribbon Village)"
+    ],
+    [
+      "IBee's Honeycomb Coin #6",
+      "IBee's Honeycomb (Ribbon Village)"
+    ],
+    [
+      "IBee's Honeycomb Coin #7",
+      "IBee's Honeycomb (Ribbon Village)"
+    ],
+    [
+      "Paint Hills Coin #1",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills Coin #2",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills Coin #3",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills Coin #4",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills Coin #5",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills Coin #6",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills Coin #7",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills Coin #8",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills Coin #9",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills Coin #10",
+      "Paint Hills"
+    ],
+    [
+      "Graffiti Panels Coin #1",
+      "Graffiti Panels (Paint Hills)"
+    ],
+    [
+      "Graffiti Panels Coin #2",
+      "Graffiti Panels (Paint Hills)"
+    ],
+    [
+      "Graffiti Panels Coin #3",
+      "Graffiti Panels (Paint Hills)"
+    ],
+    [
+      "Graffiti Panels Coin #4",
+      "Graffiti Panels (Paint Hills)"
+    ],
+    [
+      "Graffiti Panels Coin #5",
+      "Graffiti Panels (Paint Hills)"
+    ],
+    [
+      "Graffiti Panels Coin #6",
+      "Graffiti Panels (Paint Hills)"
+    ],
+    [
+      "Graffiti Panels Coin #7",
+      "Graffiti Panels (Paint Hills)"
+    ],
+    [
+      "Graffiti Panels Coin #8",
+      "Graffiti Panels (Paint Hills)"
+    ],
+    [
+      "Graffiti Panels Coin #9",
+      "Graffiti Panels (Paint Hills)"
+    ],
+    [
+      "Graffiti Panels Coin #10",
+      "Graffiti Panels (Paint Hills)"
+    ],
+    [
+      "Graffiti Panels Coin #11",
+      "Graffiti Panels (Paint Hills)"
+    ],
+    [
+      "Graffiti Panels Coin #12",
+      "Graffiti Panels (Paint Hills)"
+    ],
+    [
+      "Paint Hills Coin #11",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills Coin #12",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills Coin #13",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills Coin #14",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills Coin #15",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills Coin #16",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills Coin #17",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills Coin #18",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills Coin #19",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills Coin #20",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills Coin #21",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills Coin #22",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills Coin #23",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills Coin #24",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills Coin #25",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills Coin #26",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills Coin #27",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills Coin #28",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills Coin #29",
+      "Paint Hills"
+    ],
+    [
+      "Mountain Confetti Coin #1",
+      "Mountain Confetti"
+    ],
+    [
+      "Mountain Confetti Coin #2",
+      "Mountain Confetti"
+    ],
+    [
+      "Mountain Confetti Coin #3",
+      "Mountain Confetti"
+    ],
+    [
+      "Mountain Confetti Coin #4",
+      "Mountain Confetti"
+    ],
+    [
+      "Mountain Confetti Coin #5",
+      "Mountain Confetti"
+    ],
+    [
+      "Mountain Confetti Coin #6",
+      "Mountain Confetti"
+    ],
+    [
+      "Mountain Confetti Coin #7",
+      "Mountain Confetti"
+    ],
+    [
+      "Mountain Confetti Coin #8",
+      "Mountain Confetti"
+    ],
+    [
+      "Mountain Confetti Coin #9",
+      "Mountain Confetti"
+    ],
+    [
+      "Mountain Confetti Coin #10",
+      "Mountain Confetti"
+    ],
+    [
+      "Mountain Confetti Coin #11",
+      "Mountain Confetti"
+    ],
+    [
+      "Mountain Confetti Coin #12",
+      "Mountain Confetti"
+    ],
+    [
+      "Mountain Confetti Coin #13",
+      "Mountain Confetti"
+    ],
+    [
+      "Mountain Confetti Coin #14",
+      "Mountain Confetti"
+    ],
+    [
+      "Mountain Confetti Coin #15",
+      "Mountain Confetti"
+    ],
+    [
+      "Mountain Confetti Coin #16",
+      "Mountain Confetti"
+    ],
+    [
+      "Mountain Confetti Coin #17",
+      "Mountain Confetti"
+    ],
+    [
+      "Cotton Skies Coin #1",
+      "Cotton Skies (Mountain Confetti)"
+    ],
+    [
+      "Cotton Skies Coin #2",
+      "Cotton Skies (Mountain Confetti)"
+    ],
+    [
+      "Cotton Skies Coin #3",
+      "Cotton Skies (Mountain Confetti)"
+    ],
+    [
+      "Cotton Skies Coin #4",
+      "Cotton Skies (Mountain Confetti)"
+    ],
+    [
+      "Cotton Skies Coin #5",
+      "Cotton Skies (Mountain Confetti)"
+    ],
+    [
+      "Cotton Skies Coin #6",
+      "Cotton Skies (Mountain Confetti)"
+    ],
+    [
+      "Paint Hills Coin #30",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills Coin #31",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills Coin #32",
+      "Paint Hills"
+    ],
+    [
+      "Ribbon Village Coin #22",
+      "Ribbon Village"
+    ],
+    [
+      "Ribbon Village Coin #23",
+      "Ribbon Village"
+    ],
+    [
+      "Ribbon Village Coin #24",
+      "Ribbon Village"
+    ],
+    [
+      "Cardbun Museum Coin #1",
+      "Cardbun Museum (Ribbon Village)"
+    ],
+    [
+      "Cardbun Museum Coin #2",
+      "Cardbun Museum (Ribbon Village)"
+    ],
+    [
+      "Cardbun Museum Coin #3",
+      "Cardbun Museum (Ribbon Village)"
+    ],
+    [
+      "Connie's Garden Coin #1",
+      "Connie's Garden (Cutout Forest)"
+    ],
+    [
+      "Connie's Garden Coin #2",
+      "Connie's Garden (Cutout Forest)"
+    ],
+    [
+      "Paper Bay Coin #1",
+      "Paper Bay"
+    ],
+    [
+      "Paper Bay Coin #2",
+      "Paper Bay"
+    ],
+    [
+      "Paper Bay Coin #3",
+      "Paper Bay"
+    ],
+    [
+      "Cardbun Viewing Area Coin #1",
+      "Cardbun Viewing Area (Paper Bay)"
+    ],
+    [
+      "Cardbun Viewing Area Coin #2",
+      "Cardbun Viewing Area (Paper Bay)"
+    ],
+    [
+      "Paper Bay Coin #4",
+      "Paper Bay"
+    ],
+    [
+      "Paper Bay Coin #5",
+      "Paper Bay"
+    ],
+    [
+      "Paper Bay Coin #6",
+      "Paper Bay"
+    ],
+    [
+      "Paper Bay Coin #7",
+      "Paper Bay"
+    ],
+    [
+      "Paper Bay Coin #8",
+      "Paper Bay"
+    ],
+    [
+      "Paper Bay Coin #9",
+      "Paper Bay"
+    ],
+    [
+      "Paper Bay Coin #10",
+      "Paper Bay"
+    ],
+    [
+      "Paper Bay Coin #11",
+      "Paper Bay"
+    ],
+    [
+      "Paper Bay Coin #12",
+      "Paper Bay"
+    ],
+    [
+      "Paper Bay Coin #13",
+      "Paper Bay"
+    ],
+    [
+      "Paper Bay Coin #14",
+      "Paper Bay"
+    ],
+    [
+      "Paper Bay Coin #15",
+      "Paper Bay"
+    ],
+    [
+      "Paper Bay Coin #16",
+      "Paper Bay"
+    ],
+    [
+      "Paper Bay Coin #17",
+      "Paper Bay"
+    ],
+    [
+      "Paper Bay Coin #18",
+      "Paper Bay"
+    ],
+    [
+      "Paper Bay Coin #19",
+      "Paper Bay"
+    ],
+    [
+      "Paper Bay Coin #20",
+      "Paper Bay"
+    ],
+    [
+      "Paper Bay Coin #21",
+      "Paper Bay"
+    ],
+    [
+      "Paper Bay Coin #22",
+      "Paper Bay"
+    ],
+    [
+      "Paper Bay Coin #23",
+      "Paper Bay"
+    ],
+    [
+      "Paper Bay Coin #24",
+      "Paper Bay"
+    ],
+    [
+      "Paper Bay Coin #25",
+      "Paper Bay"
+    ],
+    [
+      "Paper Bay Coin #26",
+      "Paper Bay"
+    ],
+    [
+      "Paper Bay Coin #27",
+      "Paper Bay"
+    ],
+    [
+      "Paper Bay Coin #28",
+      "Paper Bay"
+    ],
+    [
+      "Paper Bay Coin #29",
+      "Paper Bay"
+    ],
+    [
+      "Ink Beach Coin #1",
+      "Ink Beach (Paper Bay)"
+    ],
+    [
+      "Ink Beach Coin #2",
+      "Ink Beach (Paper Bay)"
+    ],
+    [
+      "Ink Beach Coin #3",
+      "Ink Beach (Paper Bay)"
+    ],
+    [
+      "Ink Beach Coin #4",
+      "Ink Beach (Paper Bay)"
+    ],
+    [
+      "Ink Beach Coin #5",
+      "Ink Beach (Paper Bay)"
+    ],
+    [
+      "Ink Beach Coin #6",
+      "Ink Beach (Paper Bay)"
+    ],
+    [
+      "Ink Beach Coin #7",
+      "Ink Beach (Paper Bay)"
+    ],
+    [
+      "Clay Canyon Coin #1",
+      "Clay Canyon"
+    ],
+    [
+      "Clay Canyon Coin #2",
+      "Clay Canyon"
+    ],
+    [
+      "Clay Canyon Coin #3",
+      "Clay Canyon"
+    ],
+    [
+      "Clay Canyon Coin #4",
+      "Clay Canyon"
+    ],
+    [
+      "Clay Canyon Coin #5",
+      "Clay Canyon"
+    ],
+    [
+      "Clay Canyon Coin #6",
+      "Clay Canyon"
+    ],
+    [
+      "Clay Canyon Coin #7",
+      "Clay Canyon"
+    ],
+    [
+      "Clay Canyon Coin #8",
+      "Clay Canyon"
+    ],
+    [
+      "Clay Canyon Coin #9",
+      "Clay Canyon"
+    ],
+    [
+      "Clay Canyon Coin #10",
+      "Clay Canyon"
+    ],
+    [
+      "Clay Canyon Coin #11",
+      "Clay Canyon"
+    ],
+    [
+      "Clay Canyon Coin #12",
+      "Clay Canyon"
+    ],
+    [
+      "Clay Canyon Coin #13",
+      "Clay Canyon"
+    ],
+    [
+      "Clay Canyon Coin #14",
+      "Clay Canyon"
+    ],
+    [
+      "Clay Canyon Coin #15",
+      "Clay Canyon"
+    ],
+    [
+      "Clay Canyon Coin #16",
+      "Clay Canyon"
+    ],
+    [
+      "Clay Canyon Coin #17",
+      "Clay Canyon"
+    ],
+    [
+      "Clay Canyon Coin #18",
+      "Clay Canyon"
+    ],
+    [
+      "Clay Canyon Coin #19",
+      "Clay Canyon"
+    ],
+    [
+      "Samual Golf Coin #1",
+      "Samual Golf (Clay Canyon)"
+    ],
+    [
+      "Samual Golf Coin #2",
+      "Samual Golf (Clay Canyon)"
+    ],
+    [
+      "Samual Golf Coin #3",
+      "Samual Golf (Clay Canyon)"
+    ],
+    [
+      "Samual Golf Coin #4",
+      "Samual Golf (Clay Canyon)"
+    ],
+    [
+      "Samual Golf Coin #5",
+      "Samual Golf (Clay Canyon)"
+    ],
+    [
+      "Samual Golf Coin #6",
+      "Samual Golf (Clay Canyon)"
+    ],
+    [
+      "Samual Golf Coin #7",
+      "Samual Golf (Clay Canyon)"
+    ],
+    [
+      "Clay Canyon Coin #20",
+      "Clay Canyon"
+    ],
+    [
+      "Clay Canyon Coin #21",
+      "Clay Canyon"
+    ],
+    [
+      "Clay Canyon Coin #22",
+      "Clay Canyon"
+    ],
+    [
+      "Clay Canyon Coin #23",
+      "Clay Canyon"
+    ],
+    [
+      "Sticker Park Coin #1",
+      "Sticker Park"
+    ],
+    [
+      "Sticker Park Coin #2",
+      "Sticker Park"
+    ],
+    [
+      "Sticker Park Coin #3",
+      "Sticker Park"
+    ],
+    [
+      "Sticker Park Coin #4",
+      "Sticker Park"
+    ],
+    [
+      "Sticker Park Coin #5",
+      "Sticker Park"
+    ],
+    [
+      "Sticker Park Coin #6",
+      "Sticker Park"
+    ],
+    [
+      "Sticker Park Coin #7",
+      "Sticker Park"
+    ],
+    [
+      "Dragon Raceway Coin #1",
+      "Dragon Raceway (Sticker Park)"
+    ],
+    [
+      "Dragon Raceway Coin #2",
+      "Dragon Raceway (Sticker Park)"
+    ],
+    [
+      "Dragon Raceway Coin #3",
+      "Dragon Raceway (Sticker Park)"
+    ],
+    [
+      "Dragon Raceway Coin #4",
+      "Dragon Raceway (Sticker Park)"
+    ],
+    [
+      "Dragon Raceway Coin #5",
+      "Dragon Raceway (Sticker Park)"
+    ],
+    [
+      "Dragon Raceway Coin #6",
+      "Dragon Raceway (Sticker Park)"
+    ],
+    [
+      "Dragon Raceway Coin #7",
+      "Dragon Raceway (Sticker Park)"
+    ],
+    [
+      "Cardboard Station Coin #1",
+      "Cardboard Station (Sticker Park)"
+    ],
+    [
+      "Cardboard Station Coin #2",
+      "Cardboard Station (Sticker Park)"
+    ],
+    [
+      "Cardboard Station Coin #3",
+      "Cardboard Station (Sticker Park)"
+    ],
+    [
+      "Cardboard Station Coin #4",
+      "Cardboard Station (Sticker Park)"
+    ],
+    [
+      "Cardboard Station Coin #5",
+      "Cardboard Station (Sticker Park)"
+    ],
+    [
+      "Cardboard Station Coin #6",
+      "Cardboard Station (Sticker Park)"
+    ],
+    [
+      "Polystyrene Peak Coin #1",
+      "Polystyrene Peak"
+    ],
+    [
+      "Polystyrene Peak Coin #2",
+      "Polystyrene Peak"
+    ],
+    [
+      "Polystyrene Peak Coin #3",
+      "Polystyrene Peak"
+    ],
+    [
+      "Polystyrene Peak Coin #4",
+      "Polystyrene Peak"
+    ],
+    [
+      "Polystyrene Peak Coin #5",
+      "Polystyrene Peak"
+    ],
+    [
+      "Polystyrene Peak Coin #6",
+      "Polystyrene Peak"
+    ],
+    [
+      "Polystyrene Peak Coin #7",
+      "Polystyrene Peak"
+    ],
+    [
+      "Polystyrene Peak Coin #8",
+      "Polystyrene Peak"
+    ],
+    [
+      "Glue Summit Coin #1",
+      "Glue Summit (Polystyrene Peak)"
+    ],
+    [
+      "Glue Summit Coin #2",
+      "Glue Summit (Polystyrene Peak)"
+    ],
+    [
+      "Glue Summit Coin #3",
+      "Glue Summit (Polystyrene Peak)"
+    ],
+    [
+      "Glue Summit Coin #4",
+      "Glue Summit (Polystyrene Peak)"
+    ],
+    [
+      "Glue Summit Coin #5",
+      "Glue Summit (Polystyrene Peak)"
+    ],
+    [
+      "Polystyrene Peak Coin #9",
+      "Polystyrene Peak"
+    ],
+    [
+      "Polystyrene Peak Coin #10",
+      "Polystyrene Peak"
+    ],
+    [
+      "Polystyrene Peak Coin #11",
+      "Polystyrene Peak"
+    ],
+    [
+      "Polystyrene Peak Coin #12",
+      "Polystyrene Peak"
+    ],
+    [
+      "Polystyrene Peak Coin #13",
+      "Polystyrene Peak"
+    ],
+    [
+      "Polystyrene Peak Coin #14",
+      "Polystyrene Peak"
+    ],
+    [
+      "Polystyrene Peak Coin #15",
+      "Polystyrene Peak"
+    ],
+    [
+      "Polystyrene Peak Coin #16",
+      "Polystyrene Peak"
+    ],
+    [
+      "Polystyrene Peak Coin #17",
+      "Polystyrene Peak"
+    ],
+    [
+      "Polystyrene Peak Coin #18",
+      "Polystyrene Peak"
+    ],
+    [
+      "Polystyrene Peak Coin #19",
+      "Polystyrene Peak"
+    ],
+    [
+      "Polystyrene Peak Coin #20",
+      "Polystyrene Peak"
+    ],
+    [
+      "Polystyrene Peak Coin #21",
+      "Polystyrene Peak"
+    ],
+    [
+      "Polystyrene Peak Coin #22",
+      "Polystyrene Peak"
+    ],
+    [
+      "Polystyrene Peak Coin #23",
+      "Polystyrene Peak"
+    ],
+    [
+      "Polystyrene Peak Coin #24",
+      "Polystyrene Peak"
+    ],
+    [
+      "Polystyrene Peak Coin #25",
+      "Polystyrene Peak"
+    ],
+    [
+      "Polystyrene Peak Coin #26",
+      "Polystyrene Peak"
+    ],
+    [
+      "Polystyrene Peak Coin #27",
+      "Polystyrene Peak"
+    ],
+    [
+      "Cardbun Festival Coin #1",
+      "Cardbun Festival"
+    ],
+    [
+      "Cardbun Festival Coin #2",
+      "Cardbun Festival"
+    ],
+    [
+      "Cardbun Festival Coin #3",
+      "Cardbun Festival"
+    ],
+    [
+      "Cardbun Festival Coin #4",
+      "Cardbun Festival"
+    ],
+    [
+      "Cardbun Festival Coin #5",
+      "Cardbun Festival"
+    ],
+    [
+      "Cardbun Festival Coin #6",
+      "Cardbun Festival"
+    ],
+    [
+      "Cardbun Festival Coin #7",
+      "Cardbun Festival"
+    ],
+    [
+      "Cardbun Festival Coin #8",
+      "Cardbun Festival"
+    ]
+  ],
+  "cds": [
+    [
+      "Cutout Forest CD #1",
+      "Cutout Forest"
+    ],
+    [
+      "Cutout Forest CD #2",
+      "Cutout Forest"
+    ],
+    [
+      "Ribbon Village CD #1",
+      "Ribbon Village"
+    ],
+    [
+      "Ribbon Village CD #2",
+      "Ribbon Village"
+    ],
+    [
+      "Ribbon Village CD #3",
+      "Ribbon Village"
+    ],
+    [
+      "Ribbon Village CD #4",
+      "Ribbon Village"
+    ],
+    [
+      "Origami Tree CD #1",
+      "Origami Tree (Ribbon Village)"
+    ],
+    [
+      "Bunny Circuit CD #1",
+      "Bunny Circuit (Ribbon Village)"
+    ],
+    [
+      "IBee's Honeycomb CD #1",
+      "IBee's Honeycomb (Ribbon Village)"
+    ],
+    [
+      "Paint Hills CD #1",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills CD #2",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills CD #3",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills CD #4",
+      "Paint Hills"
+    ],
+    [
+      "Graffiti Panels CD #1",
+      "Graffiti Panels (Paint Hills)"
+    ],
+    [
+      "Paint Hills CD #5",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills CD #6",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills CD #7",
+      "Paint Hills"
+    ],
+    [
+      "Paint Hills CD #8",
+      "Paint Hills"
+    ],
+    [
+      "Mountain Confetti CD #1",
+      "Mountain Confetti"
+    ],
+    [
+      "Mountain Confetti CD #2",
+      "Mountain Confetti"
+    ],
+    [
+      "Cotton Skies CD #1",
+      "Cotton Skies (Mountain Confetti)"
+    ],
+    [
+      "Cardbun Viewing Area CD #1",
+      "Cardbun Viewing Area (Paper Bay)"
+    ],
+    [
+      "Paper Bay CD #1",
+      "Paper Bay"
+    ],
+    [
+      "Paper Bay CD #2",
+      "Paper Bay"
+    ],
+    [
+      "Paper Bay CD #3",
+      "Paper Bay"
+    ],
+    [
+      "Paper Bay CD #4",
+      "Paper Bay"
+    ],
+    [
+      "Paper Bay CD #5",
+      "Paper Bay"
+    ],
+    [
+      "Ink Beach CD #1",
+      "Ink Beach (Paper Bay)"
+    ],
+    [
+      "Clay Canyon CD #1",
+      "Clay Canyon"
+    ],
+    [
+      "Samual Golf CD #1",
+      "Samual Golf (Clay Canyon)"
+    ],
+    [
+      "Sticker Park CD #1",
+      "Sticker Park"
+    ],
+    [
+      "Dragon Raceway CD #1",
+      "Dragon Raceway (Sticker Park)"
+    ],
+    [
+      "Cardboard Station CD #1",
+      "Cardboard Station (Sticker Park)"
+    ],
+    [
+      "Cardboard Station CD #2",
+      "Cardboard Station (Sticker Park)"
+    ],
+    [
+      "Polystyrene Peak CD #1",
+      "Polystyrene Peak"
+    ],
+    [
+      "Polystyrene Peak CD #2",
+      "Polystyrene Peak"
+    ],
+    [
+      "Polystyrene Peak CD #3",
+      "Polystyrene Peak"
+    ],
+    [
+      "Polystyrene Peak CD #4",
+      "Polystyrene Peak"
+    ],
+    [
+      "Glue Summit CD #1",
+      "Glue Summit (Polystyrene Peak)"
+    ],
+    [
+      "Polystyrene Peak CD #5",
+      "Polystyrene Peak"
+    ]
+  ],
+  "skins": [
+    [
+      "Skin from Ara #1",
+      "Ribbon Village"
+    ],
+    [
+      "Skin from Ara #2",
+      "Ribbon Village"
+    ],
+    [
+      "Conbunn Suit",
+      "Cardbun Festival"
+    ],
+    [
+      "Space Suit",
+      "Cardboard Station (Sticker Park)"
+    ],
+    [
+      "Skin from Fuya",
+      "Connie's Garden (Cutout Forest)"
+    ]
+  ],
+  "unlocks": [
+    "Transition Unlock: Connie's Garden (Cutout Forest)",
+    "Transition Unlock: Ribbon Village",
+    "Transition Unlock: Origami Tree (Ribbon Village)",
+    "Transition Unlock: Paper Bay",
+    "Transition Unlock: Cardbun Viewing Area (Paper Bay)",
+    "Transition Unlock: Ink Beach (Paper Bay)",
+    "Transition Unlock: Bunny Circuit (Ribbon Village)",
+    "Transition Unlock: IBee's Honeycomb (Ribbon Village)",
+    "Transition Unlock: Cardbun Museum (Ribbon Village)",
+    "Transition Unlock: Graffiti Panels (Paint Hills)",
+    "Transition Unlock: Cotton Skies (Mountain Confetti)",
+    "Transition Unlock: Clay Canyon",
+    "Transition Unlock: Samual Golf (Clay Canyon)",
+    "Transition Unlock: Sticker Park",
+    "Transition Unlock: Dragon Raceway (Sticker Park)",
+    "Transition Unlock: Cardboard Station (Sticker Park)",
+    "Transition Unlock: Polystyrene Peak",
+    "Transition Unlock: Glue Summit (Polystyrene Peak)",
+    "Transition Unlock: Cardbun Festival"
+  ],
+  "abilities": [
+    "Bounce Pads",
+    "Dash",
+    "Cable Car"
+  ],
+  "rules": {
+    "Cutout Forest Coin #10": [
+      [
+        "item",
+        "Dash",
+        1
+      ]
+    ],
+    "Cutout Forest Coin #11": [
+      [
+        "item",
+        "Dash",
+        1
+      ]
+    ],
+    "Cutout Forest Coin #12": [
+      [
+        "item",
+        "Dash",
+        1
+      ]
+    ],
+    "Cutout Forest Coin #13": [
+      [
+        "item",
+        "Dash",
+        1
+      ]
+    ],
+    "Origami Tree CD #1": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Bunny Circuit CD #1": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Paint Hills CD #4": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Paint Hills Coin #23": [
+      [
+        "item",
+        "Dash",
+        1
+      ]
+    ],
+    "Paint Hills Coin #24": [
+      [
+        "item",
+        "Dash",
+        1
+      ]
+    ],
+    "Cardbun Viewing Area Coin #1": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Cardbun Viewing Area Coin #2": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Cardbun Viewing Area CD #1": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Paper Bay Coin #4": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Paper Bay Coin #5": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Paper Bay Coin #6": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Paper Bay Coin #7": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Paper Bay Coin #8": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Paper Bay Coin #9": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Paper Bay Coin #10": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Paper Bay CD #1": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Paper Bay CD #2": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Paper Bay CD #3": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Paper Bay Coin #19": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Paper Bay Coin #20": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Paper Bay Coin #21": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Paper Bay CD #5": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Paper Bay Coin #25": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Paper Bay Coin #26": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Paper Bay Coin #27": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Paper Bay Coin #28": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Paper Bay Coin #29": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Sticker Park Coin #5": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Sticker Park Coin #6": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Sticker Park Coin #7": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Sticker Park CD #1": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Polystyrene Peak CD #4": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Polystyrene Peak Coin #18": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Polystyrene Peak Coin #19": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Polystyrene Peak Coin #20": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Polystyrene Peak Coin #21": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Polystyrene Peak Coin #22": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Polystyrene Peak Coin #23": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Polystyrene Peak CD #5": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Polystyrene Peak Coin #24": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Polystyrene Peak Coin #25": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Polystyrene Peak Coin #26": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Polystyrene Peak Coin #27": [
+      [
+        "item",
+        "Bounce Pads",
+        1
+      ]
+    ],
+    "Skin from Ara #1": [
+      [
+        "item",
+        "Transition Unlock: Ribbon Village",
+        1
+      ],
+      [
+        "item",
+        "Real Coin",
+        50
+      ]
+    ],
+    "Skin from Ara #2": [
+      [
+        "item",
+        "Transition Unlock: Ribbon Village",
+        1
+      ],
+      [
+        "item",
+        "Real Coin",
+        150
+      ]
+    ],
+    "Conbunn Suit": [
+      [
+        "item",
+        "Transition Unlock: Cardbun Festival",
+        1
+      ]
+    ],
+    "Space Suit": [
+      [
+        "item",
+        "Transition Unlock: Cardboard Station (Sticker Park)",
+        1
+      ]
+    ],
+    "Skin from Fuya": [
+      [
+        "item",
+        "Transition Unlock: Connie's Garden (Cutout Forest)",
+        1
+      ]
+    ]
+  },
+  "edges": [
+    [
+      "Menu",
+      "Cutout Forest",
+      []
+    ],
+    [
+      "Cutout Forest",
+      "Connie's Garden (Cutout Forest)",
+      [
+        "Transition Unlock: Connie's Garden (Cutout Forest)"
+      ]
+    ],
+    [
+      "Cutout Forest",
+      "Ribbon Village",
+      [
+        "Dash",
+        "Transition Unlock: Ribbon Village"
+      ]
+    ],
+    [
+      "Ribbon Village",
+      "Origami Tree (Ribbon Village)",
+      [
+        "Transition Unlock: Origami Tree (Ribbon Village)"
+      ]
+    ],
+    [
+      "Ribbon Village",
+      "Paper Bay",
+      [
+        "Transition Unlock: Paper Bay"
+      ]
+    ],
+    [
+      "Paper Bay",
+      "Cardbun Viewing Area (Paper Bay)",
+      [
+        "Transition Unlock: Cardbun Viewing Area (Paper Bay)"
+      ]
+    ],
+    [
+      "Paper Bay",
+      "Ink Beach (Paper Bay)",
+      [
+        "Bounce Pads",
+        "Transition Unlock: Ink Beach (Paper Bay)"
+      ]
+    ],
+    [
+      "Ribbon Village",
+      "Bunny Circuit (Ribbon Village)",
+      [
+        "Transition Unlock: Bunny Circuit (Ribbon Village)"
+      ]
+    ],
+    [
+      "Ribbon Village",
+      "IBee's Honeycomb (Ribbon Village)",
+      [
+        "Transition Unlock: IBee's Honeycomb (Ribbon Village)"
+      ]
+    ],
+    [
+      "Ribbon Village",
+      "Cardbun Museum (Ribbon Village)",
+      [
+        "Transition Unlock: Cardbun Museum (Ribbon Village)"
+      ]
+    ],
+    [
+      "Ribbon Village",
+      "Paint Hills",
+      [
+        "Bounce Pads"
+      ]
+    ],
+    [
+      "Paint Hills",
+      "Graffiti Panels (Paint Hills)",
+      [
+        "Transition Unlock: Graffiti Panels (Paint Hills)"
+      ]
+    ],
+    [
+      "Paint Hills",
+      "Mountain Confetti",
+      [
+        "Bounce Pads"
+      ]
+    ],
+    [
+      "Mountain Confetti",
+      "Cotton Skies (Mountain Confetti)",
+      [
+        "Bounce Pads",
+        "Transition Unlock: Cotton Skies (Mountain Confetti)"
+      ]
+    ],
+    [
+      "Mountain Confetti",
+      "Clay Canyon",
+      [
+        "Transition Unlock: Clay Canyon"
+      ]
+    ],
+    [
+      "Clay Canyon",
+      "Samual Golf (Clay Canyon)",
+      [
+        "Transition Unlock: Samual Golf (Clay Canyon)"
+      ]
+    ],
+    [
+      "Clay Canyon",
+      "Sticker Park",
+      [
+        "Transition Unlock: Sticker Park"
+      ]
+    ],
+    [
+      "Sticker Park",
+      "Dragon Raceway (Sticker Park)",
+      [
+        "Bounce Pads",
+        "Transition Unlock: Dragon Raceway (Sticker Park)"
+      ]
+    ],
+    [
+      "Sticker Park",
+      "Cardboard Station (Sticker Park)",
+      [
+        "Transition Unlock: Cardboard Station (Sticker Park)"
+      ]
+    ],
+    [
+      "Clay Canyon",
+      "Polystyrene Peak",
+      [
+        "Transition Unlock: Polystyrene Peak"
+      ]
+    ],
+    [
+      "Polystyrene Peak",
+      "Glue Summit (Polystyrene Peak)",
+      [
+        "Bounce Pads",
+        "Transition Unlock: Glue Summit (Polystyrene Peak)"
+      ]
+    ],
+    [
+      "Polystyrene Peak",
+      "Cardbun Festival",
+      [
+        "Bounce Pads",
+        "Transition Unlock: Cardbun Festival"
+      ]
+    ],
+    [
+      "Ribbon Village",
+      "Polystyrene Peak",
+      [
+        "Cable Car",
+        "Transition Unlock: Polystyrene Peak"
+      ]
+    ],
+    [
+      "Polystyrene Peak",
+      "Ribbon Village",
+      [
+        "Cable Car",
+        "Transition Unlock: Ribbon Village"
+      ]
+    ],
+    [
+      "Polystyrene Peak",
+      "Clay Canyon",
+      []
+    ],
+    [
+      "Clay Canyon",
+      "Mountain Confetti",
+      []
+    ],
+    [
+      "Mountain Confetti",
+      "Paint Hills",
+      []
+    ]
+  ]
+}

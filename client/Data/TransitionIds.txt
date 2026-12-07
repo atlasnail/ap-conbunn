@@ -1,0 +1,21 @@
+TP_CasaConnieHuerto:Connie's Garden (Cutout Forest)
+TP_VillaSerpentinaEntrada:Ribbon Village
+TP_SubzonaArbolBalancin:Origami Tree (Ribbon Village)
+TP_BahiaCartulinaEntrada:Paper Bay
+TP_VillaSerpentinaMirador:Cardbun Viewing Area (Paper Bay)
+TP_SubzonaPlayaTinta:Ink Beach (Paper Bay)
+TP_Subzona_CircuitoConejo:Bunny Circuit (Ribbon Village)
+TP_Subzona_BeeHiveEntrada:IBee's Honeycomb (Ribbon Village)
+TP_SubzonaMuseoCardbun:Cardbun Museum (Ribbon Village)
+TP_Subzona_PanelesGrafiti:Graffiti Panels (Paint Hills)
+TP_SubzonaCieloAlgodon:Cotton Skies (Mountain Confetti)
+TP_CanyonArcillaEntrada:Clay Canyon
+TP_Subzona_SamualGolf:Samual Golf (Clay Canyon)
+TP_Subzona_ParquePegatina:Sticker Park
+TP_Subzona_PistaDragon:Dragon Raceway (Sticker Park)
+TP_Subzona_EstacionCarton:Cardboard Station (Sticker Park)
+TP_PicoPoliestirenoEntrada:Polystyrene Peak
+TP_SubzonaCumbrePegamento:Glue Summit (Polystyrene Peak)
+TP_Subzona_ConciertoCardbun:Cardbun Festival
+TP_TelefericoPico:Polystyrene Peak
+TP_TelefericoVilla:Ribbon Village

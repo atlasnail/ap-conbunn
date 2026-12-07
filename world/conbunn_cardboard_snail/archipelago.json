@@ -1,0 +1,8 @@
+{
+  "game": "Conbunn Cardboard (Snail Version)",
+  "minimum_ap_version": "0.6.5",
+  "world_version": "0.2.0",
+  "compatible_version": 7,
+  "version": 7,
+  "authors": ["Conbunn Archipelago contributors"]
+}

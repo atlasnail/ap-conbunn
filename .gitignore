@@ -1,0 +1,13 @@
+client/bin/
+client/obj/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+*.apsave
+*.archipelago
+*.log
+*.es3
+*.tmp
+host.lock

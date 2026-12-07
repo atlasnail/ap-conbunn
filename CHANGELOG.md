@@ -1,0 +1,33 @@
+# changelog
+
+## v0.3.0 — 2026-12-07
+
+first actual release. here's what's in it.
+
+### the world
+
+- registers as its own game, `Conbunn Cardboard (Snail Version)`, so it can live in the same multiworld as the original `Conbunn Cardboard` without the generator getting confused.
+- same 296 checks, same item and location IDs, same CD/ability options. the world package itself is version 0.2.0.
+- both worlds generated together in a local 0.6.7 test, and items/checks went both ways on a local server.
+
+### the client
+
+- new cardboard-and-marker look: taped panel, handwritten font, wobbly notification cards.
+- notifications now have a timestamp, the check name, and the item you got for it. they fade in and out instead of hanging around forever.
+- the old "check queued" toast is gone. checks only show up after the server confirms them.
+- in a solo seed, the check and its reward share one card. in a multiplayer seed they stay separate so it doesn't lie about which item came from where.
+- locked transitions now pop a brick wall with a taped sign reading **nuh uh!** and tell you what you're missing. the transition was already blocked; this just explains it.
+- item handling is unchanged: Dash, Bounce Pads, Cable Car, and the rest behave like before.
+
+### install and packaging
+
+- `package.py` builds the client, verifies the world/client mappings match, and writes both release files.
+- `install.py` copies a built client into a game folder and backs up the previous plugin folder first.
+- client zip now includes a short `INSTALL.txt`.
+- readme rewritten to be a bit more useful and a bit less corporate.
+
+### known rough edges
+
+- not a full start-to-finish playthrough. native UI interaction, vanilla-save isolation, and remote servers are still unproven.
+- uncompressed websockets only; Archipelago may drop support eventually.
+- the upstream Conbunnipelago v0.1.3 project has no stated license, so the derived world/mapping data isn't licensed for redistribution yet.

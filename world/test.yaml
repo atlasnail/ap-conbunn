@@ -1,0 +1,27 @@
+name: SnailTest
+game: Conbunn Cardboard (Snail Version)
+requires:
+  version: 0.6.5
+
+Conbunn Cardboard (Snail Version):
+  # short test run: 5 CDs. (5–40, 25 is normal.)
+  cds_required_to_goal: 5
+  # how many CDs are floating around. has to be at least the goal. (5–40)
+  cds_in_pool: 40
+  # start with these if you don't feel like hunting for them.
+  start_with_dash: false
+  start_with_bounce_pads: false
+  start_with_cable_car: false
+  # the usual archipelago options still work.
+  progression_balancing: 50
+  accessibility: full
+  local_items: []
+  non_local_items: []
+  start_inventory: {}
+  start_inventory_from_pool: {}
+  start_hints: []
+  start_location_hints: []
+  exclude_locations: []
+  priority_locations: []
+  item_links: []
+  plando_items: []
