@@ -4,24 +4,34 @@ requires:
   version: 0.6.5
 
 Conbunn Cardboard (Snail Version):
-  # short test run: 5 CDs. (5–40, 25 is normal.)
-  cds_required_to_goal: 5
-  # how many CDs are floating around. has to be at least the goal. (5–40)
+  # How many CDs you need before the DJ lets you finish. 25 is the normal run;
+  # use a lower number for a short test run. (Range: 5–40.)
+  cds_required_to_goal: 25
+  # How many CDs are shuffled into the item pool. Must be at least the goal;
+  # set this to 40 if you want every CD available somewhere in the world.
   cds_in_pool: 40
-  # start with these if you don't feel like hunting for them.
+  # Start with these movement abilities instead of finding them in the pool.
   start_with_dash: false
   start_with_bounce_pads: false
   start_with_cable_car: false
-  # the usual archipelago options still work.
+
+  # Standard Archipelago options. The defaults below are safe to keep.
+  # Higher progression balancing favors progression items earlier (0–99).
   progression_balancing: 50
+  # This world supports full accessibility; minimal is forced back to full.
   accessibility: full
+  # Force items into this world (or keep them out). Empty means no forcing.
   local_items: []
   non_local_items: []
+  # Start with extra items, separate from the CD pool.
   start_inventory: {}
   start_inventory_from_pool: {}
+  # Optional starting hints; leave empty for none.
   start_hints: []
   start_location_hints: []
+  # Skip or prioritize specific locations; leave empty for normal generation.
   exclude_locations: []
   priority_locations: []
+  # Advanced multiworld linking/plando; leave empty for a normal seed.
   item_links: []
   plando_items: []

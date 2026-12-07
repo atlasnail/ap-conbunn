@@ -48,7 +48,7 @@ close the game before swapping clients. don't try to run this and the original B
 - try to walk through a transition you haven't unlocked and you'll get a brick wall and a very polite **nuh uh!**, plus a reminder of what you're missing. the wall is just a visual; you can keep walking around.
 - the connection screen is plain, high-contrast, and uses a readable font. the notification cards and wall keep the cardboard look.
 
-the goal is to collect the required number of CDs, get to the Cardbun Festival, and talk to the DJ. with `test.yaml` that's 5 CDs.
+the goal is to collect the required number of CDs, get to the Cardbun Festival, and talk to the DJ. `test.yaml` uses the normal 25-CD goal; lower `cds_required_to_goal` for a shorter run.
 
 saves are kept per seed/team/slot in a file named `ConbunnArchipelagoSnail_...es3`, and unsent checks live under `BepInEx/config/ConbunnArchipelagoSnail`. disconnecting leaves the AP save active; plug back into the same slot, or restart for vanilla. if save setup goes sideways, restart the game instead of carrying on. **none of this has been proven to keep your vanilla save 100% untouched in every situation**, so keep that backup.
 

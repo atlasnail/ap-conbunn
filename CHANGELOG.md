@@ -1,5 +1,14 @@
 # changelog
 
+## v0.4.3 — 2026-12-07
+
+sign, setup, and connection fixes.
+
+- kept the blocked-transition sign straight so its tape strips stay on the top edge and the text cannot drift or clip.
+- gave the sign text a consistent inset and a taller body area.
+- added fuller comments to the sample YAML and changed its normal goal back to 25 CDs.
+- the connect screen now remembers the last address, slot, and password locally between sessions.
+
 ## v0.4.2 — 2026-12-07
 
 blocked-transition sign cleanup.

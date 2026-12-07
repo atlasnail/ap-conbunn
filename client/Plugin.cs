@@ -6,6 +6,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using BepInEx;
+using BepInEx.Configuration;
 using HarmonyLib;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -16,13 +17,16 @@ namespace ConbunnArchipelago
 {
     // Keep the original plugin GUID so BepInEx cannot activate two incompatible
     // clients in one process. Replace the existing client when switching versions.
-            [BepInPlugin("org.conbunn.archipelago", "Conbunn Archipelago (Snail Version)", "0.4.2")]
+            [BepInPlugin("org.conbunn.archipelago", "Conbunn Archipelago (Snail Version)", "0.4.3")]
     public sealed class Plugin : BaseUnityPlugin
     {
         private ArchipelagoClient client;
         private ConnectionUI panel;
         private Dictionary<string, string> collectibleMap, transitionMap, doorMap;
         private Dictionary<string, long> locations, items;
+        private ConfigEntry<string> rememberedAddress;
+        private ConfigEntry<string> rememberedSlot;
+        private ConfigEntry<string> rememberedPassword;
         private string pendingPath;
         private bool initialized;
 
@@ -47,6 +51,15 @@ namespace ConbunnArchipelago
                     if (!locations.ContainsKey(name)) throw new InvalidDataException("Unknown mapped location: " + name);
                 client = new ArchipelagoClient();
                 panel = gameObject.AddComponent<ConnectionUI>();
+                rememberedAddress = Config.Bind("Connection", "Address", "archipelago.gg:38281",
+                    "Last server address entered on the connect screen.");
+                rememberedSlot = Config.Bind("Connection", "Slot", "",
+                    "Last slot name entered on the connect screen.");
+                rememberedPassword = Config.Bind("Connection", "Password", "",
+                    "Last password entered on the connect screen. Stored locally in plain text.");
+                panel.Address = rememberedAddress.Value;
+                panel.Slot = rememberedSlot.Value;
+                panel.Password = rememberedPassword.Value;
                 panel.ShowPanel = SceneManager.GetActiveScene().name == "ConbunnTitle";
                 panel.ConnectRequested = Connect;
                 panel.DisconnectRequested = Disconnect;
@@ -83,6 +96,12 @@ namespace ConbunnArchipelago
 
         private void Connect(string address, string slot, string password)
         {
+            // Remember the last attempt locally so a restart does not require retyping.
+            rememberedAddress.Value = address;
+            rememberedSlot.Value = slot;
+            rememberedPassword.Value = password;
+            Config.Save();
+
             if (GameHooks.AttachmentFailed)
             {
                 panel.Status = "The AP save did not initialize. Restart the game before trying again.";
