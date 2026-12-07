@@ -1,5 +1,12 @@
 # changelog
 
+## v0.4.1 — 2026-12-07
+
+notification card hotfix.
+
+- tape now sits on the top edge of each notification card instead of floating above it.
+- `got` and `received` use different colours: blue for `got`, green for `received`.
+
 ## v0.4.0 — 2026-12-07
 
 notification cards and readable CD check names.

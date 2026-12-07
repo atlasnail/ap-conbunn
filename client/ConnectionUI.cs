@@ -35,6 +35,7 @@ namespace ConbunnArchipelago
         private static readonly Color ToastBlue = new Color(.16f, .31f, .40f);
         private static readonly Color MarkerRed = new Color(.68f, .24f, .19f);
         private static readonly Color MarkerBlue = new Color(.20f, .38f, .48f);
+        private static readonly Color MarkerGreen = new Color(.18f, .42f, .25f);
 
         private readonly object toastLock = new object();
         private readonly Queue<ToastNote> pending = new Queue<ToastNote>();
@@ -374,12 +375,16 @@ namespace ConbunnArchipelago
 
                 DrawCard(rect, toastTexture);
                 DrawBorder(rect, Ink, 2f);
-                DrawTape(new Rect(rect.x + rect.width * .5f - 42f, rect.y - 9f, 84f, 20f), i % 2 == 0 ? -2f : 2f);
-                DrawBorder(new Rect(rect.x + 10f, rect.y + 11f, 5f, rect.height - 22f), KindColor(note.Kind), 0f);
+                DrawTape(new Rect(rect.x + rect.width * .5f - 42f, rect.y + 1f, 84f, 18f), -1.5f);
+                Color kindColor = KindColor(note.Kind);
+                DrawBorder(new Rect(rect.x + 10f, rect.y + 11f, 5f, rect.height - 22f), kindColor, 0f);
 
                 float left = rect.x + 22f;
                 float contentWidth = rect.width - 44f;
+                Color oldKindColor = toastKindStyle.normal.textColor;
+                toastKindStyle.normal.textColor = kindColor;
                 GUI.Label(new Rect(left, rect.y + 5f, 210f, 20f), note.Kind ?? "", toastKindStyle);
+                toastKindStyle.normal.textColor = oldKindColor;
                 GUI.Label(new Rect(rect.x + rect.width - 100f, rect.y + 5f, 78f, 20f), note.Time ?? "", toastTimeStyle);
                 GUI.Label(new Rect(left, rect.y + 26f, contentWidth, 36f), Fit(note.Title, toastTitleStyle, contentWidth, 2), toastTitleStyle);
                 if (!string.IsNullOrEmpty(note.Detail))
@@ -425,7 +430,8 @@ namespace ConbunnArchipelago
 
         private static Color KindColor(string kind)
         {
-            if (kind == "got" || kind == "received") return MarkerBlue;
+            if (kind == "got") return MarkerBlue;
+            if (kind == "received") return MarkerGreen;
             return Pencil;
         }
 

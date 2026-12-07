@@ -16,7 +16,7 @@ namespace ConbunnArchipelago
 {
     // Keep the original plugin GUID so BepInEx cannot activate two incompatible
     // clients in one process. Replace the existing client when switching versions.
-            [BepInPlugin("org.conbunn.archipelago", "Conbunn Archipelago (Snail Version)", "0.4.0")]
+            [BepInPlugin("org.conbunn.archipelago", "Conbunn Archipelago (Snail Version)", "0.4.1")]
     public sealed class Plugin : BaseUnityPlugin
     {
         private ArchipelagoClient client;
