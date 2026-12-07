@@ -1,5 +1,12 @@
 # changelog
 
+## v0.4.2 — 2026-12-07
+
+blocked-transition sign cleanup.
+
+- removed the em dash footer sentence from the sign.
+- tidied the remaining sign text into one evenly spaced, left-aligned block and put both tape strips on the sign's top edge.
+
 ## v0.4.1 — 2026-12-07
 
 notification card hotfix.

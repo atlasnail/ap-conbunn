@@ -77,7 +77,6 @@ namespace ConbunnArchipelago
         private GUIStyle wallTitleStyle;
         private GUIStyle wallLineStyle;
         private GUIStyle wallNeedStyle;
-        private GUIStyle wallFootStyle;
 
         private sealed class ToastNote
         {
@@ -442,6 +441,7 @@ namespace ConbunnArchipelago
             if (alpha <= 0f) return;
             const float wallWidth = 720f;
             const float wallHeight = 300f;
+            const float signHeight = 174f;
             float x = (width - wallWidth) * .5f;
             float y = height * .30f;
             Rect wall = new Rect(x, y, wallWidth, wallHeight);
@@ -452,17 +452,20 @@ namespace ConbunnArchipelago
                 new Rect(0f, 0f, wall.width / 96f, wall.height / 48f));
             DrawBorder(wall, new Color(.22f, .13f, .10f), 3f);
 
-            Rect sign = new Rect(x + 80f, y + 48f, wallWidth - 160f, 198f);
+            Rect sign = new Rect(x + 80f, y + (wallHeight - signHeight) * .5f,
+                wallWidth - 160f, signHeight);
             Matrix4x4 oldMatrix = GUI.matrix;
             GUIUtility.RotateAroundPivot(-1.4f, new Vector2(sign.center.x, sign.center.y));
             DrawCard(sign, toastTexture);
             DrawBorder(sign, Ink, 2f);
-            DrawTape(new Rect(sign.x + 34f, sign.y - 10f, 96f, 24f), -8f);
-            DrawTape(new Rect(sign.x + sign.width - 130f, sign.y - 9f, 96f, 24f), 7f);
-            GUI.Label(new Rect(sign.x + 26f, sign.y + 10f, sign.width - 52f, 66f), "nuh uh!", wallTitleStyle);
-            GUI.Label(new Rect(sign.x + 26f, sign.y + 76f, sign.width - 52f, 28f), "this way's taped shut for now.", wallLineStyle);
-            GUI.Label(new Rect(sign.x + 26f, sign.y + 104f, sign.width - 52f, 48f), blockedLine ?? "", wallNeedStyle);
-            GUI.Label(new Rect(sign.x + 26f, sign.y + 156f, sign.width - 52f, 26f), "go poke around — it's out there somewhere.", wallFootStyle);
+            DrawTape(new Rect(sign.x + 34f, sign.y + 2f, 96f, 20f), -3f);
+            DrawTape(new Rect(sign.x + sign.width - 130f, sign.y + 1f, 96f, 20f), 3f);
+
+            float contentLeft = sign.x + 28f;
+            float contentWidth = sign.width - 56f;
+            GUI.Label(new Rect(contentLeft, sign.y + 4f, contentWidth, 64f), "nuh uh!", wallTitleStyle);
+            GUI.Label(new Rect(contentLeft, sign.y + 70f, contentWidth, 26f), "this way's taped shut for now.", wallLineStyle);
+            GUI.Label(new Rect(contentLeft, sign.y + 98f, contentWidth, 50f), blockedLine ?? "", wallNeedStyle);
             GUI.matrix = oldMatrix;
             GUI.color = oldColor;
         }
@@ -583,7 +586,6 @@ namespace ConbunnArchipelago
             wallTitleStyle = Hand(54, MarkerRed, true);
             wallLineStyle = Hand(17, Pencil, false);
             wallNeedStyle = Hand(20, Ink, true);
-            wallFootStyle = Hand(14, Pencil, false);
             stylesReady = true;
         }
 
@@ -595,6 +597,7 @@ namespace ConbunnArchipelago
             style.fontStyle = bold ? FontStyle.Bold : FontStyle.Normal;
             style.normal.textColor = color;
             style.wordWrap = true;
+            style.alignment = TextAnchor.MiddleLeft;
             style.clipping = TextClipping.Clip;
             return style;
         }
