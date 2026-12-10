@@ -125,7 +125,7 @@ class SnailWorldTests(unittest.TestCase):
         mw = self.generate(starting_location=6, random_starting_costume=True)
         data = mw.worlds[1].fill_slot_data()
         self.assertIn(data['starting_costume'], range(1, 6))
-        self.assertEqual(data['content_version'], 5)
+        self.assertEqual(data['content_version'], 6)
         world = self.generate().worlds[1]
         world.multiworld.re_gen_passthrough = {GAME: data}
         world.generate_early()
@@ -151,6 +151,31 @@ class SnailWorldTests(unittest.TestCase):
         distribute_items_restrictive(mw)
         self.assertTrue(mw.can_beat_game())
         self.assertEqual(next(loc.player for loc in mw.get_locations() if loc.item and loc.item.name == 'Bounce Pads' and loc.item.player == 1), 1)
+
+    def test_backtracking_preserves_pad_option_and_gate_symmetry(self):
+        for start in range(1, 6):
+            mw = self.generate(starting_location=start)
+            world = mw.worlds[1]
+            pads = [i for i in mw.precollected_items[1] if i.name == 'Bounce Pads']
+            self.assertFalse(pads)
+            self.assertEqual(sum(i.name == 'Bounce Pads' for i in mw.itempool), 1)
+            self.assertEqual(len(mw.itempool), 296)
+            self.assertEqual(world.fill_slot_data()['logic_version'], 2)
+        edges = {(a, b, tuple(items)) for a, b, items in DATA['edges']}
+        for gate in DATA['gates']:
+            a, b = gate['regions']
+            items = tuple(gate['items'])
+            self.assertIn((a, b, items), edges)
+            self.assertIn((b, a, items), edges)
+        late = self.generate(starting_location=5, bounce_pad_placement=3)
+        self.assertIn('Bounce Pads', late.local_early_items[1])
+        self.assertTrue(late.worlds[1].fill_slot_data()['fast_travel'])
+
+    def test_legacy_regeneration_keeps_old_rules(self):
+        old = self.generate().worlds[1]
+        old.multiworld.re_gen_passthrough = {GAME: {'resolved_start_region': 'Polystyrene Peak', 'content_version': 5}}
+        old.generate_early()
+        self.assertEqual(old.logic_version, 1)
 
 
 if __name__ == '__main__':

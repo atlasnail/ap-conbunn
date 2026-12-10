@@ -52,6 +52,6 @@ Expand-SafeZip (Join-Path $PSScriptRoot 'payload/ConbunnArchipelago-Snail-client
 $notices = Join-Path $GameDir 'ConbunnArchipelago-licenses'
 [IO.Directory]::CreateDirectory($notices) | Out-Null
 Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'licenses') -File | Copy-Item -Destination $notices -Force
-Write-Host 'Conbunn Archipelago v0.5.0 installed.'
-Write-Host 'Install the included APWorld through Archipelago, use the sample YAML, and generate a new seed.'
-Write-Host 'Disable any other Conbunnipelago client before playing. F8 connects, F9 shows checks, F7 changes the item display.'
+Write-Host 'Conbunn Archipelago v0.5.1 installed.'
+Write-Host 'Install the included APWorld and generate a new seed for bidirectional gates. Existing v0.5.0 seeds retain their original gate rules.'
+Write-Host 'Disable any other Conbunnipelago client. F8 connects, F6 travels, F9 shows checks, F7 changes the item display.'

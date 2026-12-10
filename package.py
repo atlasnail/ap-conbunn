@@ -33,9 +33,12 @@ this zip goes in the game folder, the one with ConbunnCardboard.exe.
 6. drop test.yaml into the player files folder, rename the slot, and generate a
    brand new multiworld. this isn't a rename of an old seed.
 7. start the game, press F8 on the title screen, and connect.
-   F7 switches toast/feed notifications; F9 opens the check browser.
+   F6 travels to learned loading zones; F7 switches toast/feed; F9 shows checks.
+   Hosted archipelago.gg addresses automatically use secure WebSockets.
 
-v0.5.0 needs its matching APWorld and a new seed; older seeds need their old client.
+v0.5.1 connects to v0.5.0 seeds with their original gate rules. Install the new
+APWorld and generate a new seed for bidirectional gates. Pre-v0.5.0 seeds need
+their matching older client.
 the full readme is included as ConbunnArchipelago-README.md and lives in the repo:
 https://github.com/atlasnail/ap-conbunn
 
@@ -98,5 +101,6 @@ if args.bepinex_zip:
         archive.write(args.doorstop_source, 'licenses/UnityDoorstop-4.5.0-source.zip')
         archive.writestr('START-HERE.txt', 'Extract this setup ZIP to a separate folder. Run Install.cmd and select your game folder.\n'
             'On first installation it installs BepInEx only. Run the game once through Steam, close it, then rerun Install.cmd.\n'
-            'The second pass installs the mod. Install the APWorld in Archipelago and generate a new v0.5.0 seed.\n')
+            'The second pass installs the mod. Install the APWorld and generate a new v0.5.1 seed for bidirectional gates.\n'
+            'Existing v0.5.0 seeds retain their original rules. F6 travels to reached zones; F7 changes notifications; F9 shows checks.\n')
     print('built ConbunnArchipelago-Snail-setup.zip (BepInEx, notices, Doorstop source, two-stage installer)')

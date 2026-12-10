@@ -359,6 +359,13 @@ namespace ConbunnArchipelago
             private static bool Prefix(TransitionTrigger __instance, Collider other)
             {
                 if (!Active || !IsPlayer(other)) return true;
+                if (ContentRuntime.BidirectionalGates && !__instance.isRespawn && !string.IsNullOrEmpty(__instance.ubicationPreciseData))
+                {
+                    string missing = ContentRuntime.MissingGate(__instance.name);
+                    if (missing == null) return true;
+                    Blocked(missing);
+                    return false;
+                }
                 if (__instance.name == "TP_TelefericoVilla" || __instance.name == "TP_TelefericoPico")
                 {
                     if (Has("Cable Car")) return true;

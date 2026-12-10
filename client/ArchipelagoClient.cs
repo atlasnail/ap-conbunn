@@ -52,6 +52,7 @@ namespace ConbunnArchipelago
         public int PlayerSlots { get; private set; }
         public bool IsConnected { get { return State == ConnectionState.Connected; } }
         public bool HasSession { get { return boundSeed != null; } }
+        public string ServerAddress { get { return address == null ? "" : address.ToString(); } }
         public long[] CheckedLocations { get { return checkedLocations.ToArray(); } }
         public long[] MissingLocations { get { return missingLocations.ToArray(); } }
         public long[] PendingLocations { get { return pendingLocations.ToArray(); } }
@@ -99,6 +100,8 @@ namespace ConbunnArchipelago
         private DateTime handshakeDeadline;
         private bool transportRunning;
         private bool disposed;
+        private bool awaitingDataPackage;
+        private const int MaxConnectionAttempts = 3;
 
         public ArchipelagoClient()
         {
@@ -114,7 +117,7 @@ namespace ConbunnArchipelago
             if (disposed) throw new ObjectDisposedException("ArchipelagoClient");
             Uri uri;
             var value = (serverAddress ?? "").Trim();
-            if (!value.Contains("://")) value = "ws://" + value;
+            if (!value.Contains("://")) value = DefaultScheme(value) + value;
             if (!Uri.TryCreate(value, UriKind.Absolute, out uri) ||
                 (uri.Scheme != "ws" && uri.Scheme != "wss") || string.IsNullOrEmpty(uri.Host) ||
                 uri.Port < 1 || !string.IsNullOrEmpty(uri.UserInfo) || !string.IsNullOrEmpty(uri.Fragment))
@@ -162,7 +165,7 @@ namespace ConbunnArchipelago
             if (disposed) throw new ObjectDisposedException("ArchipelagoClient");
             Uri uri;
             string value = (serverAddress ?? "").Trim();
-            if (!value.Contains("://")) value = "ws://" + value;
+            if (!value.Contains("://")) value = DefaultScheme(value) + value;
             if (boundSeed == null || !Uri.TryCreate(value, UriKind.Absolute, out uri) ||
                 (uri.Scheme != "ws" && uri.Scheme != "wss") || string.IsNullOrEmpty(uri.Host) ||
                 uri.Port < 1 || !string.IsNullOrEmpty(uri.UserInfo) || !string.IsNullOrEmpty(uri.Fragment) ||
@@ -286,6 +289,7 @@ namespace ConbunnArchipelago
             var signal = outgoingSignal;
             var token = cancellation.Token;
             var endpoint = address;
+            awaitingDataPackage = false;
             transportRunning = true;
             handshakeDeadline = DateTime.UtcNow.AddSeconds(20);
             SetState(attempts == 0 ? ConnectionState.Connecting : ConnectionState.Reconnecting,
@@ -304,28 +308,60 @@ namespace ConbunnArchipelago
 
         private async Task RunTransport(Uri uri, int current, ConcurrentQueue<string> queue, SemaphoreSlim signal, CancellationToken token)
         {
-            try
+            // Hosted rooms require TLS. For other plain endpoints, a failed HTTP
+            // upgrade gets one secure attempt; a requested secure URL is never downgraded.
+            var endpoints = uri.Scheme == "ws" ? new[] { uri, new UriBuilder(uri) { Scheme = "wss", Port = uri.Port }.Uri } : new[] { uri };
+            foreach (var endpoint in endpoints)
             {
-                using (var socket = new ClientWebSocket())
-                using (var linked = CancellationTokenSource.CreateLinkedTokenSource(token))
+                bool opened = false;
+                try
                 {
-                    // Mono's ClientWebSocket has no portable permessage-deflate API. See dependency note below.
-                    await socket.ConnectAsync(uri, linked.Token).ConfigureAwait(false);
-                    Task writer = WriteLoop(socket, queue, signal, linked.Token);
-                    // A send failure must interrupt a pending receive; otherwise reconnect could hang forever.
-                    var abortOnWriteFailure = writer.ContinueWith(t => { if (t.IsFaulted) socket.Abort(); }, TaskScheduler.Default);
-                    try { await ReadLoop(socket, current, linked.Token).ConfigureAwait(false); }
-                    finally { linked.Cancel(); try { await writer.ConfigureAwait(false); } catch (OperationCanceledException) { } }
+                    using (var socket = new ClientWebSocket())
+                    using (var linked = CancellationTokenSource.CreateLinkedTokenSource(token))
+                    {
+                        using (var connectTimeout = CancellationTokenSource.CreateLinkedTokenSource(token))
+                        {
+                            connectTimeout.CancelAfter(TimeSpan.FromSeconds(10));
+                            await socket.ConnectAsync(endpoint, connectTimeout.Token).ConfigureAwait(false);
+                        }
+                        opened = true;
+                        // Cache the working scheme so reconnects do not repeat a failed plain handshake.
+                        Post(current, () => { address = endpoint; handshakeDeadline = DateTime.UtcNow.AddSeconds(20); });
+                        Task writer = WriteLoop(socket, queue, signal, linked.Token);
+                        var abortOnWriteFailure = writer.ContinueWith(t => { if (t.IsFaulted) socket.Abort(); }, TaskScheduler.Default);
+                        try { await ReadLoop(socket, current, linked.Token).ConfigureAwait(false); }
+                        finally { linked.Cancel(); try { await writer.ConfigureAwait(false); } catch (OperationCanceledException) { } }
+                    }
+                    if (!token.IsCancellationRequested) Post(current, () => ConnectionLost("Server closed the connection."));
+                    return;
                 }
-                if (!token.IsCancellationRequested) Post(current, () => ConnectionLost("Server closed the connection."));
-            }
-            catch (OperationCanceledException) { }
-            catch (Exception ex)
-            {
-                if (!token.IsCancellationRequested) Post(current, () => ConnectionLost("Connection failed: " + ex.Message));
+                catch (Exception ex)
+                {
+                    if (token.IsCancellationRequested) return;
+                    if (!opened && endpoint.Scheme == "ws")
+                    {
+                        Post(current, () => {
+                            handshakeDeadline = DateTime.UtcNow.AddSeconds(20);
+                            SetState(attempts == 0 ? ConnectionState.Connecting : ConnectionState.Reconnecting,
+                                "Trying a secure connection (wss)…");
+                        });
+                        continue;
+                    }
+                    Post(current, () => ConnectionLost("Connection failed (" + endpoint.Scheme + "): " + ex.GetBaseException().Message));
+                    return;
+                }
             }
             // signal remains valid until the main thread consumes the disconnect notification;
             // otherwise a pickup arriving in that interval can race with disposal.
+        }
+
+        private static string DefaultScheme(string value)
+        {
+            Uri candidate;
+            if (Uri.TryCreate("ws://" + value, UriKind.Absolute, out candidate) &&
+                (candidate.Host.Equals("archipelago.gg", StringComparison.OrdinalIgnoreCase) ||
+                 candidate.Host.EndsWith(".archipelago.gg", StringComparison.OrdinalIgnoreCase))) return "wss://";
+            return "ws://";
         }
 
         private static async Task WriteLoop(ClientWebSocket socket, ConcurrentQueue<string> queue, SemaphoreSlim signal, CancellationToken token)
@@ -385,10 +421,24 @@ namespace ConbunnArchipelago
         private void ConnectionLost(string message)
         {
             if (!wantsConnection) return;
+            StopTransport();
             transportRunning = false;
             attempts++;
+            if (attempts >= MaxConnectionAttempts)
+            {
+                FailConnection(message + " Stopped after " + MaxConnectionAttempts + " attempts; check the address and press Connect to retry.");
+                return;
+            }
             reconnectAt = DateTime.UtcNow.AddSeconds(Math.Min(30, Math.Pow(2, Math.Min(attempts - 1, 5))));
-            SetState(ConnectionState.Reconnecting, message + " Retrying…");
+            SetState(ConnectionState.Reconnecting, message + " Retrying (" + (attempts + 1) + "/" + MaxConnectionAttempts + ")…");
+        }
+
+        public void FailConnection(string message)
+        {
+            wantsConnection = false;
+            StopTransport();
+            password = null;
+            SetState(ConnectionState.Error, message);
         }
 
         private void SetState(ConnectionState state, string status)
@@ -440,7 +490,7 @@ namespace ConbunnArchipelago
             catch (Exception ex)
             {
                 ReportError("Invalid server packet: " + ex.Message);
-                if (wantsConnection) { StopTransport(); ConnectionLost("Could not process server data."); }
+                if (wantsConnection) FailConnection("Could not process server data: " + ex.Message);
             }
         }
 
@@ -458,7 +508,13 @@ namespace ConbunnArchipelago
             }
             SeedName = seed;
             var games = packet["games"] as JArray ?? new JArray(GameName);
+            awaitingDataPackage = true;
             Send(new JObject { ["cmd"] = "GetDataPackage", ["games"] = games.DeepClone() });
+        }
+
+        private void SendConnect()
+        {
+            awaitingDataPackage = false;
             Send(new JObject {
                 ["cmd"] = "Connect", ["game"] = GameName, ["name"] = player,
                 ["password"] = password, ["uuid"] = clientUuid,
@@ -573,6 +629,7 @@ namespace ConbunnArchipelago
                 if (items != null) itemNames[game.Name] = Invert(items);
                 if (locations != null) locationNames[game.Name] = Invert(locations);
             }
+            if (awaitingDataPackage && itemNames.ContainsKey(GameName) && locationNames.ContainsKey(GameName)) SendConnect();
         }
 
         private static Dictionary<long, string> Invert(JObject names)

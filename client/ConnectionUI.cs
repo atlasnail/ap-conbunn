@@ -201,10 +201,13 @@ namespace ConbunnArchipelago
         private void Update()
         {
             if (Input.GetKeyDown(KeyCode.F8))
+            {
                 ShowPanel = !ShowPanel;
+                if (ShowPanel) { ShowChecks = false; ShowTravel = false; }
+            }
             UpdateContentUI();
 
-            if (ShowPanel || ShowChecks)
+            if (ShowPanel || ShowChecks || ShowTravel)
             {
                 if (!cursorCaptured)
                 {
@@ -291,7 +294,7 @@ namespace ConbunnArchipelago
                 restoreFocus = false;
             }
             bool wallUp = Time.realtimeSinceStartup < blockedUntil;
-            if (!ShowPanel && !ShowChecks && visible.Count == 0 && !UseTextFeed && !wallUp && ContentRuntime.TrapStatus == "") return;
+            if (!ShowPanel && !ShowChecks && !ShowTravel && visible.Count == 0 && !UseTextFeed && !wallUp && ContentRuntime.TrapStatus == "") return;
             EnsureStyles();
 
             float scale = Mathf.Min(Screen.width / 1280f, Screen.height / 720f);
@@ -319,7 +322,7 @@ namespace ConbunnArchipelago
         private void DrawPanel(float width, float height)
         {
             const float cardWidth = 420f;
-            const float cardHeight = 420f;
+            const float cardHeight = 460f;
             float x = (width - cardWidth) * .5f;
             float y = (height - cardHeight) * .5f;
             float left = x + 24f;
@@ -343,12 +346,12 @@ namespace ConbunnArchipelago
             GUI.SetNextControlName("ap-password");
             Password = GUI.PasswordField(new Rect(left, y + 222, fieldWidth, 38), Password ?? "", '•', fieldStyle);
 
-            GUI.Label(new Rect(left, y + 268, fieldWidth, 36), Status ?? "", statusStyle);
+            GUI.Label(new Rect(left, y + 268, fieldWidth, 70), Status ?? "", statusStyle);
 
             bool previousEnabled = GUI.enabled;
             try
             {
-                if (GUI.Button(new Rect(left, y + 310, 236, 40),
+                if (GUI.Button(new Rect(left, y + 350, 236, 40),
                         Connected ? "Disconnect" : (Connecting ? "Cancel" : "Connect"), buttonStyle))
                 {
                     if (Connected || Connecting)
@@ -360,11 +363,13 @@ namespace ConbunnArchipelago
                 }
             }
             finally { GUI.enabled = previousEnabled; }
-            if (GUI.Button(new Rect(left + 248, y + 310, 124, 40), "Close (F8)", secondaryButtonStyle))
+            if (GUI.Button(new Rect(left + 248, y + 350, 124, 40), "Close (F8)", secondaryButtonStyle))
                 ShowPanel = false;
-            if (GUI.Button(new Rect(left, y + 362, 180, 34), UseTextFeed ? "Feed (F7)" : "Toasts (F7)", secondaryButtonStyle)) ToggleFeed();
-            if (GUI.Button(new Rect(left + 192, y + 362, 180, 34), "Checks (F9)", secondaryButtonStyle))
+            if (GUI.Button(new Rect(left, y + 402, 116, 34), UseTextFeed ? "Feed (F7)" : "Toasts (F7)", filterStyle)) ToggleFeed();
+            if (GUI.Button(new Rect(left + 128, y + 402, 116, 34), "Checks (F9)", filterStyle))
             { ShowPanel = false; ShowChecks = true; RefreshChecks(); }
+            if (GUI.Button(new Rect(left + 256, y + 402, 116, 34), "Travel (F6)", filterStyle))
+            { ShowPanel = false; ShowChecks = false; ShowTravel = true; }
         }
 
         private void DrawToasts(float width)

@@ -1607,6 +1607,404 @@
       ]
     ],
     [
+      "Connie's Garden (Cutout Forest)",
+      "Cutout Forest",
+      [
+        "Transition Unlock: Connie's Garden (Cutout Forest)"
+      ]
+    ],
+    [
+      "Cutout Forest",
+      "Ribbon Village",
+      [
+        "Dash",
+        "Transition Unlock: Ribbon Village"
+      ]
+    ],
+    [
+      "Ribbon Village",
+      "Cutout Forest",
+      [
+        "Dash",
+        "Transition Unlock: Ribbon Village"
+      ]
+    ],
+    [
+      "Ribbon Village",
+      "Origami Tree (Ribbon Village)",
+      [
+        "Transition Unlock: Origami Tree (Ribbon Village)"
+      ]
+    ],
+    [
+      "Origami Tree (Ribbon Village)",
+      "Ribbon Village",
+      [
+        "Transition Unlock: Origami Tree (Ribbon Village)"
+      ]
+    ],
+    [
+      "Ribbon Village",
+      "Paper Bay",
+      [
+        "Transition Unlock: Paper Bay"
+      ]
+    ],
+    [
+      "Paper Bay",
+      "Ribbon Village",
+      [
+        "Transition Unlock: Paper Bay"
+      ]
+    ],
+    [
+      "Paper Bay",
+      "Cardbun Viewing Area (Paper Bay)",
+      [
+        "Transition Unlock: Cardbun Viewing Area (Paper Bay)"
+      ]
+    ],
+    [
+      "Cardbun Viewing Area (Paper Bay)",
+      "Paper Bay",
+      [
+        "Transition Unlock: Cardbun Viewing Area (Paper Bay)"
+      ]
+    ],
+    [
+      "Paper Bay",
+      "Ink Beach (Paper Bay)",
+      [
+        "Bounce Pads",
+        "Transition Unlock: Ink Beach (Paper Bay)"
+      ]
+    ],
+    [
+      "Ink Beach (Paper Bay)",
+      "Paper Bay",
+      [
+        "Bounce Pads",
+        "Transition Unlock: Ink Beach (Paper Bay)"
+      ]
+    ],
+    [
+      "Ribbon Village",
+      "Bunny Circuit (Ribbon Village)",
+      [
+        "Transition Unlock: Bunny Circuit (Ribbon Village)"
+      ]
+    ],
+    [
+      "Bunny Circuit (Ribbon Village)",
+      "Ribbon Village",
+      [
+        "Transition Unlock: Bunny Circuit (Ribbon Village)"
+      ]
+    ],
+    [
+      "Ribbon Village",
+      "IBee's Honeycomb (Ribbon Village)",
+      [
+        "Transition Unlock: IBee's Honeycomb (Ribbon Village)"
+      ]
+    ],
+    [
+      "IBee's Honeycomb (Ribbon Village)",
+      "Ribbon Village",
+      [
+        "Transition Unlock: IBee's Honeycomb (Ribbon Village)"
+      ]
+    ],
+    [
+      "Ribbon Village",
+      "Cardbun Museum (Ribbon Village)",
+      [
+        "Transition Unlock: Cardbun Museum (Ribbon Village)"
+      ]
+    ],
+    [
+      "Cardbun Museum (Ribbon Village)",
+      "Ribbon Village",
+      [
+        "Transition Unlock: Cardbun Museum (Ribbon Village)"
+      ]
+    ],
+    [
+      "Paint Hills",
+      "Graffiti Panels (Paint Hills)",
+      [
+        "Transition Unlock: Graffiti Panels (Paint Hills)"
+      ]
+    ],
+    [
+      "Graffiti Panels (Paint Hills)",
+      "Paint Hills",
+      [
+        "Transition Unlock: Graffiti Panels (Paint Hills)"
+      ]
+    ],
+    [
+      "Mountain Confetti",
+      "Cotton Skies (Mountain Confetti)",
+      [
+        "Bounce Pads",
+        "Transition Unlock: Cotton Skies (Mountain Confetti)"
+      ]
+    ],
+    [
+      "Cotton Skies (Mountain Confetti)",
+      "Mountain Confetti",
+      [
+        "Bounce Pads",
+        "Transition Unlock: Cotton Skies (Mountain Confetti)"
+      ]
+    ],
+    [
+      "Mountain Confetti",
+      "Clay Canyon",
+      [
+        "Transition Unlock: Clay Canyon"
+      ]
+    ],
+    [
+      "Clay Canyon",
+      "Mountain Confetti",
+      [
+        "Transition Unlock: Clay Canyon"
+      ]
+    ],
+    [
+      "Clay Canyon",
+      "Samual Golf (Clay Canyon)",
+      [
+        "Transition Unlock: Samual Golf (Clay Canyon)"
+      ]
+    ],
+    [
+      "Samual Golf (Clay Canyon)",
+      "Clay Canyon",
+      [
+        "Transition Unlock: Samual Golf (Clay Canyon)"
+      ]
+    ],
+    [
+      "Clay Canyon",
+      "Sticker Park",
+      [
+        "Transition Unlock: Sticker Park"
+      ]
+    ],
+    [
+      "Sticker Park",
+      "Clay Canyon",
+      [
+        "Transition Unlock: Sticker Park"
+      ]
+    ],
+    [
+      "Sticker Park",
+      "Dragon Raceway (Sticker Park)",
+      [
+        "Bounce Pads",
+        "Transition Unlock: Dragon Raceway (Sticker Park)"
+      ]
+    ],
+    [
+      "Dragon Raceway (Sticker Park)",
+      "Sticker Park",
+      [
+        "Bounce Pads",
+        "Transition Unlock: Dragon Raceway (Sticker Park)"
+      ]
+    ],
+    [
+      "Sticker Park",
+      "Cardboard Station (Sticker Park)",
+      [
+        "Transition Unlock: Cardboard Station (Sticker Park)"
+      ]
+    ],
+    [
+      "Cardboard Station (Sticker Park)",
+      "Sticker Park",
+      [
+        "Transition Unlock: Cardboard Station (Sticker Park)"
+      ]
+    ],
+    [
+      "Clay Canyon",
+      "Polystyrene Peak",
+      [
+        "Transition Unlock: Polystyrene Peak"
+      ]
+    ],
+    [
+      "Polystyrene Peak",
+      "Clay Canyon",
+      [
+        "Transition Unlock: Polystyrene Peak"
+      ]
+    ],
+    [
+      "Polystyrene Peak",
+      "Glue Summit (Polystyrene Peak)",
+      [
+        "Bounce Pads",
+        "Transition Unlock: Glue Summit (Polystyrene Peak)"
+      ]
+    ],
+    [
+      "Glue Summit (Polystyrene Peak)",
+      "Polystyrene Peak",
+      [
+        "Bounce Pads",
+        "Transition Unlock: Glue Summit (Polystyrene Peak)"
+      ]
+    ],
+    [
+      "Polystyrene Peak",
+      "Cardbun Festival",
+      [
+        "Bounce Pads",
+        "Transition Unlock: Cardbun Festival"
+      ]
+    ],
+    [
+      "Cardbun Festival",
+      "Polystyrene Peak",
+      [
+        "Bounce Pads",
+        "Transition Unlock: Cardbun Festival"
+      ]
+    ],
+    [
+      "Ribbon Village",
+      "Polystyrene Peak",
+      [
+        "Cable Car"
+      ]
+    ],
+    [
+      "Polystyrene Peak",
+      "Ribbon Village",
+      [
+        "Cable Car"
+      ]
+    ],
+    [
+      "Ribbon Village",
+      "Paint Hills",
+      [
+        "Bounce Pads"
+      ]
+    ],
+    [
+      "Paint Hills",
+      "Ribbon Village",
+      []
+    ],
+    [
+      "Paint Hills",
+      "Mountain Confetti",
+      [
+        "Bounce Pads"
+      ]
+    ],
+    [
+      "Mountain Confetti",
+      "Paint Hills",
+      []
+    ]
+  ],
+  "fillers": [
+    "Cardboard Coin",
+    "Fans",
+    "Junk Vinyl",
+    "Broken Headphones"
+  ],
+  "traps": [
+    "Movement Trap",
+    "Teleport Trap",
+    "Sluggish Trap"
+  ],
+  "regions": [
+    "Bunny Circuit (Ribbon Village)",
+    "Cardboard Station (Sticker Park)",
+    "Cardbun Festival",
+    "Cardbun Museum (Ribbon Village)",
+    "Cardbun Viewing Area (Paper Bay)",
+    "Clay Canyon",
+    "Connie's Garden (Cutout Forest)",
+    "Cotton Skies (Mountain Confetti)",
+    "Cutout Forest",
+    "Dragon Raceway (Sticker Park)",
+    "Glue Summit (Polystyrene Peak)",
+    "Graffiti Panels (Paint Hills)",
+    "IBee's Honeycomb (Ribbon Village)",
+    "Ink Beach (Paper Bay)",
+    "Mountain Confetti",
+    "Origami Tree (Ribbon Village)",
+    "Paint Hills",
+    "Paper Bay",
+    "Polystyrene Peak",
+    "Ribbon Village",
+    "Samual Golf (Clay Canyon)",
+    "Sticker Park"
+  ],
+  "region_keys": {
+    "Foresta Recorte": "Cutout Forest",
+    "Villa Serpentina": "Ribbon Village",
+    "Pradera Pintura": "Paint Hills",
+    "Colina Confeti": "Mountain Confetti",
+    "Canon Arcilla": "Clay Canyon",
+    "Pico Poliestireno": "Polystyrene Peak",
+    "Bahia Cartulina": "Paper Bay",
+    "Huerto Connie": "Connie's Garden (Cutout Forest)",
+    "Panal Ibee": "IBee's Honeycomb (Ribbon Village)",
+    "Circuito Conejo": "Bunny Circuit (Ribbon Village)",
+    "Arbol Origami": "Origami Tree (Ribbon Village)",
+    "Paneles Grafiti": "Graffiti Panels (Paint Hills)",
+    "Cielo Algodon": "Cotton Skies (Mountain Confetti)",
+    "Golf Samual": "Samual Golf (Clay Canyon)",
+    "Parque Pegatina": "Sticker Park",
+    "Pista Dragon": "Dragon Raceway (Sticker Park)",
+    "Estacion Carton": "Cardboard Station (Sticker Park)",
+    "Cumbre Pegamento": "Glue Summit (Polystyrene Peak)",
+    "Concierto Cardbun": "Cardbun Festival",
+    "Playa Tinta": "Ink Beach (Paper Bay)",
+    "Mirador Cardbun": "Cardbun Viewing Area (Paper Bay)",
+    "Museo Cardbun": "Cardbun Museum (Ribbon Village)",
+    "Casa Connie": "Cutout Forest"
+  },
+  "starting_regions": [
+    "Cutout Forest",
+    "Ribbon Village",
+    "Paper Bay",
+    "Clay Canyon",
+    "Polystyrene Peak"
+  ],
+  "start_triggers": {
+    "Cutout Forest": "TP_CasaConnieOutside",
+    "Ribbon Village": "TP_VillaSerpentinaEntrada",
+    "Paper Bay": "TP_BahiaCartulinaEntrada",
+    "Clay Canyon": "TP_CanyonArcillaEntrada",
+    "Polystyrene Peak": "TP_PicoPoliestirenoEntrada"
+  },
+  "return_edges": [],
+  "legacy_edges": [
+    [
+      "Menu",
+      "Cutout Forest",
+      []
+    ],
+    [
+      "Cutout Forest",
+      "Connie's Garden (Cutout Forest)",
+      [
+        "Transition Unlock: Connie's Garden (Cutout Forest)"
+      ]
+    ],
+    [
       "Cutout Forest",
       "Ribbon Village",
       [
@@ -1782,83 +2180,7 @@
       "Mountain Confetti",
       "Paint Hills",
       []
-    ]
-  ],
-  "fillers": [
-    "Cardboard Coin",
-    "Fans",
-    "Junk Vinyl",
-    "Broken Headphones"
-  ],
-  "traps": [
-    "Movement Trap",
-    "Teleport Trap",
-    "Sluggish Trap"
-  ],
-  "regions": [
-    "Bunny Circuit (Ribbon Village)",
-    "Cardboard Station (Sticker Park)",
-    "Cardbun Festival",
-    "Cardbun Museum (Ribbon Village)",
-    "Cardbun Viewing Area (Paper Bay)",
-    "Clay Canyon",
-    "Connie's Garden (Cutout Forest)",
-    "Cotton Skies (Mountain Confetti)",
-    "Cutout Forest",
-    "Dragon Raceway (Sticker Park)",
-    "Glue Summit (Polystyrene Peak)",
-    "Graffiti Panels (Paint Hills)",
-    "IBee's Honeycomb (Ribbon Village)",
-    "Ink Beach (Paper Bay)",
-    "Mountain Confetti",
-    "Origami Tree (Ribbon Village)",
-    "Paint Hills",
-    "Paper Bay",
-    "Polystyrene Peak",
-    "Ribbon Village",
-    "Samual Golf (Clay Canyon)",
-    "Sticker Park"
-  ],
-  "region_keys": {
-    "Foresta Recorte": "Cutout Forest",
-    "Villa Serpentina": "Ribbon Village",
-    "Pradera Pintura": "Paint Hills",
-    "Colina Confeti": "Mountain Confetti",
-    "Canon Arcilla": "Clay Canyon",
-    "Pico Poliestireno": "Polystyrene Peak",
-    "Bahia Cartulina": "Paper Bay",
-    "Huerto Connie": "Connie's Garden (Cutout Forest)",
-    "Panal Ibee": "IBee's Honeycomb (Ribbon Village)",
-    "Circuito Conejo": "Bunny Circuit (Ribbon Village)",
-    "Arbol Origami": "Origami Tree (Ribbon Village)",
-    "Paneles Grafiti": "Graffiti Panels (Paint Hills)",
-    "Cielo Algodon": "Cotton Skies (Mountain Confetti)",
-    "Golf Samual": "Samual Golf (Clay Canyon)",
-    "Parque Pegatina": "Sticker Park",
-    "Pista Dragon": "Dragon Raceway (Sticker Park)",
-    "Estacion Carton": "Cardboard Station (Sticker Park)",
-    "Cumbre Pegamento": "Glue Summit (Polystyrene Peak)",
-    "Concierto Cardbun": "Cardbun Festival",
-    "Playa Tinta": "Ink Beach (Paper Bay)",
-    "Mirador Cardbun": "Cardbun Viewing Area (Paper Bay)",
-    "Museo Cardbun": "Cardbun Museum (Ribbon Village)",
-    "Casa Connie": "Cutout Forest"
-  },
-  "starting_regions": [
-    "Cutout Forest",
-    "Ribbon Village",
-    "Paper Bay",
-    "Clay Canyon",
-    "Polystyrene Peak"
-  ],
-  "start_triggers": {
-    "Cutout Forest": "TP_CasaConnieOutside",
-    "Ribbon Village": "TP_VillaSerpentinaEntrada",
-    "Paper Bay": "TP_BahiaCartulinaEntrada",
-    "Clay Canyon": "TP_CanyonArcillaEntrada",
-    "Polystyrene Peak": "TP_PicoPoliestirenoEntrada"
-  },
-  "return_edges": [
+    ],
     [
       "Connie's Garden (Cutout Forest)",
       "Cutout Forest",
@@ -1907,9 +2229,7 @@
     [
       "Paint Hills",
       "Ribbon Village",
-      [
-        "Bounce Pads"
-      ]
+      []
     ],
     [
       "Graffiti Panels (Paint Hills)",
@@ -1951,5 +2271,273 @@
       "Polystyrene Peak",
       []
     ]
+  ],
+  "gates": [
+    {
+      "regions": [
+        "Cutout Forest",
+        "Connie's Garden (Cutout Forest)"
+      ],
+      "items": [
+        "Transition Unlock: Connie's Garden (Cutout Forest)"
+      ],
+      "triggers": [
+        "TP_CasaConnieHuerto",
+        "TP_CasaConnieBehind"
+      ]
+    },
+    {
+      "regions": [
+        "Cutout Forest",
+        "Ribbon Village"
+      ],
+      "items": [
+        "Dash",
+        "Transition Unlock: Ribbon Village"
+      ],
+      "triggers": [
+        "TP_VillaSerpentinaEntrada",
+        "TP_ForestaRecorteSalida"
+      ]
+    },
+    {
+      "regions": [
+        "Ribbon Village",
+        "Origami Tree (Ribbon Village)"
+      ],
+      "items": [
+        "Transition Unlock: Origami Tree (Ribbon Village)"
+      ],
+      "triggers": [
+        "TP_SubzonaArbolBalancin",
+        "TP_VillaSerpentinaArbol"
+      ]
+    },
+    {
+      "regions": [
+        "Ribbon Village",
+        "Paper Bay"
+      ],
+      "items": [
+        "Transition Unlock: Paper Bay"
+      ],
+      "triggers": [
+        "TP_BahiaCartulinaEntrada",
+        "TP_VillaSerpentinaInferior"
+      ]
+    },
+    {
+      "regions": [
+        "Paper Bay",
+        "Cardbun Viewing Area (Paper Bay)"
+      ],
+      "items": [
+        "Transition Unlock: Cardbun Viewing Area (Paper Bay)"
+      ],
+      "triggers": [
+        "TP_VillaSerpentinaMirador",
+        "TP_BahiaPuertaMirador"
+      ]
+    },
+    {
+      "regions": [
+        "Paper Bay",
+        "Ink Beach (Paper Bay)"
+      ],
+      "items": [
+        "Bounce Pads",
+        "Transition Unlock: Ink Beach (Paper Bay)"
+      ],
+      "triggers": [
+        "TP_SubzonaPlayaTinta",
+        "TP_BahiaPuertaPlaya"
+      ]
+    },
+    {
+      "regions": [
+        "Ribbon Village",
+        "Bunny Circuit (Ribbon Village)"
+      ],
+      "items": [
+        "Transition Unlock: Bunny Circuit (Ribbon Village)"
+      ],
+      "triggers": [
+        "TP_Subzona_CircuitoConejo",
+        "TP_VillaSerpentinaPuertaCircuito"
+      ]
+    },
+    {
+      "regions": [
+        "Ribbon Village",
+        "IBee's Honeycomb (Ribbon Village)"
+      ],
+      "items": [
+        "Transition Unlock: IBee's Honeycomb (Ribbon Village)"
+      ],
+      "triggers": [
+        "TP_Subzona_BeeHiveEntrada",
+        "TP_VillaSerpentinaPuertaBee"
+      ]
+    },
+    {
+      "regions": [
+        "Ribbon Village",
+        "Cardbun Museum (Ribbon Village)"
+      ],
+      "items": [
+        "Transition Unlock: Cardbun Museum (Ribbon Village)"
+      ],
+      "triggers": [
+        "TP_SubzonaMuseoCardbun",
+        "TP_VillaSerpentinaMuseo"
+      ]
+    },
+    {
+      "regions": [
+        "Paint Hills",
+        "Graffiti Panels (Paint Hills)"
+      ],
+      "items": [
+        "Transition Unlock: Graffiti Panels (Paint Hills)"
+      ],
+      "triggers": [
+        "TP_Subzona_PanelesGrafiti",
+        "TP_PinturaPuertaGrafiti"
+      ]
+    },
+    {
+      "regions": [
+        "Mountain Confetti",
+        "Cotton Skies (Mountain Confetti)"
+      ],
+      "items": [
+        "Bounce Pads",
+        "Transition Unlock: Cotton Skies (Mountain Confetti)"
+      ],
+      "triggers": [
+        "TP_SubzonaCieloAlgodon",
+        "TP_CCPuertaAlgodon"
+      ]
+    },
+    {
+      "regions": [
+        "Mountain Confetti",
+        "Clay Canyon"
+      ],
+      "items": [
+        "Transition Unlock: Clay Canyon"
+      ],
+      "triggers": [
+        "TP_CanyonArcillaEntrada",
+        "TP_ColinaConfetiSalida"
+      ]
+    },
+    {
+      "regions": [
+        "Clay Canyon",
+        "Samual Golf (Clay Canyon)"
+      ],
+      "items": [
+        "Transition Unlock: Samual Golf (Clay Canyon)"
+      ],
+      "triggers": [
+        "TP_Subzona_SamualGolf",
+        "TP_CanonPuertaBunny"
+      ]
+    },
+    {
+      "regions": [
+        "Clay Canyon",
+        "Sticker Park"
+      ],
+      "items": [
+        "Transition Unlock: Sticker Park"
+      ],
+      "triggers": [
+        "TP_Subzona_ParquePegatina",
+        "TP_CanonSalidaParque"
+      ]
+    },
+    {
+      "regions": [
+        "Sticker Park",
+        "Dragon Raceway (Sticker Park)"
+      ],
+      "items": [
+        "Bounce Pads",
+        "Transition Unlock: Dragon Raceway (Sticker Park)"
+      ],
+      "triggers": [
+        "TP_Subzona_PistaDragon",
+        "TP_ParquePuertaBunnyDragon"
+      ]
+    },
+    {
+      "regions": [
+        "Sticker Park",
+        "Cardboard Station (Sticker Park)"
+      ],
+      "items": [
+        "Transition Unlock: Cardboard Station (Sticker Park)"
+      ],
+      "triggers": [
+        "TP_Subzona_EstacionCarton",
+        "TP_ParquePuertaCohete"
+      ]
+    },
+    {
+      "regions": [
+        "Clay Canyon",
+        "Polystyrene Peak"
+      ],
+      "items": [
+        "Transition Unlock: Polystyrene Peak"
+      ],
+      "triggers": [
+        "TP_PicoPoliestirenoEntrada",
+        "TP_CanyonArcillaSalida"
+      ]
+    },
+    {
+      "regions": [
+        "Polystyrene Peak",
+        "Glue Summit (Polystyrene Peak)"
+      ],
+      "items": [
+        "Bounce Pads",
+        "Transition Unlock: Glue Summit (Polystyrene Peak)"
+      ],
+      "triggers": [
+        "TP_SubzonaCumbrePegamento",
+        "TP_PicoPuertaPegamento"
+      ]
+    },
+    {
+      "regions": [
+        "Polystyrene Peak",
+        "Cardbun Festival"
+      ],
+      "items": [
+        "Bounce Pads",
+        "Transition Unlock: Cardbun Festival"
+      ],
+      "triggers": [
+        "TP_Subzona_ConciertoCardbun",
+        "TP_PicoPoliestirenoSalida"
+      ]
+    },
+    {
+      "regions": [
+        "Ribbon Village",
+        "Polystyrene Peak"
+      ],
+      "items": [
+        "Cable Car"
+      ],
+      "triggers": [
+        "TP_TelefericoPico",
+        "TP_TelefericoVilla"
+      ]
+    }
   ]
 }

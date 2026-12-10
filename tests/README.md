@@ -1,5 +1,32 @@
 # verification
 
+## v0.5.1 connection and travel regressions
+
+`ProtocolHarness.csproj` tests the transport without Unity. Run
+`protocol_fixture.py` with the Archipelago Python dependencies, then build the
+harness and run it with `fixture` to check delayed mapping-data ordering and
+stable protocol errors. `failure 127.0.0.1:39873` checks that a closed endpoint
+stops after three attempts. `travel` checks both ends of all 20 gate pairs and
+the directional Bounce Pad routes. These tests never send checks or goal updates.
+
+`NetworkRegressionHarness.csproj` is a separate test-only BepInEx plugin for the
+same disposable game described below. Disable the original `SnailContentTests.dll`
+before installing it. Generate a loopback player named `RegressionTest`, starting
+at Polystyrene Peak with normal shuffled Bounce Pads, no visit checks/traps, and
+a five-CD goal/pool. Host it on 127.0.0.1:39971. The harness checks actual blocked
+forward/reverse triggers, learning/persisting loading zones, refusing an unvisited
+travel destination, returning to a later area without pads, and browser access.
+It invokes game handlers directly; it does not claim a physical walk through each gate.
+
+A read-only live probe is opt-in: set `SNAIL_NETWORK_LIVE=1` and explicitly supply
+`SNAIL_LIVE_SERVER` and `SNAIL_LIVE_SLOT`. `SNAIL_NETWORK_ONLY=1` stops after that
+handshake. It creates a separate protocol client, validates mapping data, and never
+attaches GameHooks or submits progression. No live-server address is committed.
+
+`HiddenDesktop.dll --network` selects the network harness result file for native
+rendering of the F6 travel menu and current-area browser. Fresh copies of the real
+DLL must have their persistent paths redirected again after every rebuild.
+
 The world and client share identical JSON tables. Changes to check selection, IDs,
 starting roots, trap pool sizes, local CDs, and Bounce Pad modes are covered by
 `world/test_world.py`. `test_assets.py` checks the built archives and exact DLL/data

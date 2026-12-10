@@ -6,7 +6,7 @@
 
 a homemade Archipelago world and BepInEx client for **Conbunn Cardboard** on Windows. it registers as `Conbunn Cardboard (Snail Version)`, so it can share a multiworld with the original `Conbunn Cardboard` world.
 
-**v0.5.0 is a content update. install the matching client and APWorld and generate a new seed.** older seeds need their old client. physical pickup IDs are preserved, but the new item table and optional check categories need the new world.
+**v0.5.1 fixes secure hosted connections and adds saved F6 fast travel and bidirectional gates.** the client can connect to existing v0.5.0 seeds. generate a new seed with the v0.5.1 APWorld to use the corrected bidirectional gate logic; existing seeds keep their original gate rules. physical pickup and item IDs are unchanged.
 
 ## download
 
@@ -16,13 +16,13 @@ get the files from [releases](https://github.com/atlasnail/ap-conbunn/releases/l
 - `ConbunnArchipelago-Snail-client.zip`: just the client, for an existing BepInEx installation.
 - `conbunn_cardboard_snail.apworld`: install through the Archipelago launcher.
 - `test.yaml`: documented player options. also available as [world/test.yaml](world/test.yaml).
-- `Conbunn-Cardboard-Snail-v0.5.0.mediawiki`: paste-ready source for the Archipelago community wiki article.
+- `Conbunn-Cardboard-Snail-v0.5.1.mediawiki`: paste-ready source for the Archipelago community wiki article.
 
 you need the Windows Steam game and Archipelago. generation and local-server testing use **Archipelago 0.6.7**; the world declares 0.6.5 minimum. building from source also needs Python 3 and the .NET SDK.
 
 ## upgrading from v0.4.4 or earlier
 
-close the game, keep a copy of your old client if you still play an older seed, and install the v0.5.0 client and APWorld together. update your player YAML and generate a new multiworld. a seed generated with the previous world cannot enable the new checks or items.
+close the game, keep a copy of your old client if you still play a pre-v0.5.0 seed, and install the v0.5.1 client and APWorld together. update your player YAML and generate a new multiworld. a seed generated before v0.5.0 cannot enable the new checks or items.
 
 an existing, initialized BepInEx installation does not need another first-run setup. the setup installer backs up the previous mod folder; the client-only ZIP can also update an existing installation. your server and slot settings remain in the local BepInEx config. the normal YAML defaults still use a 25-CD goal, 40 CDs in the pool, CD/costume checks on, and traps/visit checks/random starts off.
 
@@ -51,13 +51,16 @@ for source builds, `py -3 install.py --game-dir "C:/path/to/Conbunn Cardboard"` 
 
 ## playing
 
+- **F6**: fast travel to loading zones you have already reached. stops are saved with the AP session. you can return after a one-way drop without needing to climb back with Bounce Pads. unvisited zones stay unavailable; travel does not grant gate items or collect pickups. the starting region and current area are recorded, and confirmed visit checks can restore known stops from v0.5.0 saves. travel waits until you are out of menus, dialogue, cutscenes, and transitions.
 - **F8**: connection panel. remembers your last server, slot, and password locally. the password is stored in plain text in the BepInEx config.
 - **F7**: switch between cardboard toast cards and a compact text feed. the choice is remembered locally. the feed uses green for items, blue for checks, purple for players, and pink for traps. it keeps the latest 80 entries in memory, including items sent to other players.
 - **F9**: check browser. search by name or region, and filter Available, Remaining, or Done. it includes server-confirmed checks, locally queued checks, and locked checks. disabled check categories are omitted.
 
-panels release the cursor and block gameplay input. close them to move again. checks queue durably during a connection outage and send after reconnecting to the same seed and slot. the browser still works from the data already in memory while disconnected.
+panels release the cursor and block gameplay input. close them to move again. checks queue durably during a connection outage and send after reconnecting to the same seed and slot. the browser and learned travel stops still work from the data already in memory while disconnected.
 
-“Available” uses the generator's region graph, current items, and coins you have actually collected. it is an estimate of logical access, not a map route or a guarantee you can reach a platform from your current position. it does not reveal rewards or ask the server for hints.
+hosted addresses such as `archipelago.gg:59311` automatically use secure WebSockets. explicit `wss://` addresses are also supported. local servers can use plain `ws://`; a failed plain handshake gets a secure attempt. a failed connection stops after three attempts and keeps the error visible so you can correct the address and retry. valid saves and pending checks are retained.
+
+“Available” uses your current region, saved fast-travel stops, current items, and physically collected coins. uphill return routes still require Bounce Pads unless you have learned a loading-zone stop there. pad-dependent pickups remain locked until you have pads. the browser is an estimate of logical access, not a platforming route guide; it does not reveal rewards or ask the server for hints.
 
 the goal is to collect the required number of CDs, reach the Cardbun Festival, and talk to the DJ. locked transitions still show the brick wall and **nuh uh!** reminder.
 
@@ -101,7 +104,9 @@ turning every individual type off produces no traps even if the master switch is
 
 `starting_location` accepts `vanilla`, `cutout_forest`, `ribbon_village`, `paper_bay`, `clay_canyon`, `polystyrene_peak`, and `random_region`. random chooses one of those five regions, using a normal transition arrival point. `vanilla` keeps Connie's house.
 
-the selected region becomes the generator's root and the check browser's root. its entrance unlock, when applicable, is precollected and replaced by filler. return routes use the game's normal exits; forward gates and movement requirements still matter. this changes which unlocks are useful first, without shuffling entrance destinations. starting-region and costume choices are stored in slot data for regeneration. an existing save resumes at its checkpoint, so reconnecting does not send you back to the starting point.
+the selected region becomes the generator's root. its entrance unlock, when applicable, is precollected and replaced by filler. in newly generated v0.5.1 seeds, both ends of a gate require the same unlock and associated movement abilities; a free reverse exit can no longer strand you behind a locked entrance. seamless downhill paths and uphill Bounce Pad requirements are represented separately. F6 records reached loading zones so you can return for missed coins without silently granting Bounce Pads or overriding their placement option. an existing save resumes at its checkpoint.
+
+the v0.5.1 client keeps v0.5.0 seeds' original gate rules to avoid changing the logic they were generated with. secure connections, fast travel, the current-area browser, and clearer errors still work on those seeds. generate a new seed for the symmetric gate rules.
 
 ### jump pads
 
@@ -155,12 +160,12 @@ see [tests/README.md](tests/README.md) for runtime-test scope and limitations.
 
 ## community wiki
 
-the [atlasnail wiki link](https://archipelago.miraheze.org/wiki/Conbunn_Cardboard_%28atlasnail%29) redirects to [Conbunn Cardboard (Snail Version)](https://archipelago.miraheze.org/wiki/Conbunn_Cardboard_%28Snail_Version%29). editable MediaWiki source for the v0.5.0 article is in [docs/wiki/Conbunn-Cardboard-Snail-v0.5.0.mediawiki](docs/wiki/Conbunn-Cardboard-Snail-v0.5.0.mediawiki), with paste instructions in [docs/wiki/README.md](docs/wiki/README.md). the original redirect can stay in place.
+the [atlasnail wiki link](https://archipelago.miraheze.org/wiki/Conbunn_Cardboard_%28atlasnail%29) redirects to [Conbunn Cardboard (Snail Version)](https://archipelago.miraheze.org/wiki/Conbunn_Cardboard_%28Snail_Version%29). editable MediaWiki source for the v0.5.1 article is in [docs/wiki/Conbunn-Cardboard-Snail-v0.5.1.mediawiki](docs/wiki/Conbunn-Cardboard-Snail-v0.5.1.mediawiki), with paste instructions in [docs/wiki/README.md](docs/wiki/README.md). the original redirect can stay in place.
 
 ## if it breaks
 
 - plugin missing: check `BepInEx/LogOutput.log` (or `LogOutput.txt` on some installations), the DLL path, and whether you completed BepInEx's first game launch.
-- connection refused: the slot must use `Conbunn Cardboard (Snail Version)` and a freshly generated v0.5.0 seed.
+- connection refused: the slot must use `Conbunn Cardboard (Snail Version)` with a v0.5.0 or v0.5.1 seed. hosted rooms use `wss://`; a scheme-less `archipelago.gg:PORT` address selects that automatically. a stable error replaces endless reconnect loops.
 - two clients fighting: disable the old MelonLoader or BepInEx Conbunnipelago client.
 - unexpected save state: restart; if it persists, restore your backup and include the log when reporting it.
 

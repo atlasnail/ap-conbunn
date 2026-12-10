@@ -1,0 +1,249 @@
+{{Infobox game
+| title              = Conbunn Cardboard (Snail Version)
+| boxart             = File:Conbunn Cardboard Cover.png
+| platform           = PC
+| genre              = 3D Platformer
+| developer          = Keiby
+| publisher          = Keiby
+| ap-maintainer      = atlasnail
+| ap-status          = Custom
+| ap-infolink        = [https://github.com/atlasnail/ap-conbunn GitHub]
+| ap-setuplink       = [https://github.com/atlasnail/ap-conbunn#install-with-the-setup-package Setup guide]
+| ap-optionslink     = [https://github.com/atlasnail/ap-conbunn#yaml-options YAML options]
+| ap-download        = [https://github.com/atlasnail/ap-conbunn/releases/latest Latest release]
+| ap-bugreportlink   = [https://github.com/atlasnail/ap-conbunn/issues GitHub issues]
+}}
+
+'''Conbunn Cardboard (Snail Version)''' is a [[Custom|custom]] Archipelago implementation of Conbunn Cardboard, maintained by atlasnail. It registers as <code>Conbunn Cardboard (Snail Version)</code>, separately from [[Conbunn Cardboard|the original implementation]], so both worlds can appear in the same multiworld.
+
+'''Version 0.5.1''' fixes secure hosted connections and adds saved fast travel and symmetric gates, building on optional check categories, region visits, rare traps, randomized starting regions and costumes, an in-memory check browser, and a text-feed notification option. The v0.5.1 client connects to existing v0.5.0 seeds with their original gate rules. Install the new APWorld and '''generate a new seed for bidirectional gates'''. Seeds from before v0.5.0 need their matching older client.
+
+== Requirements and downloads ==
+* The Windows Steam version of Conbunn Cardboard.
+* BepInEx '''5.4.23.5, Windows x64''' for Unity Mono, included in the optional setup package.
+* Archipelago. The declared minimum is 0.6.5; generation and local-server testing use '''0.6.7'''.
+
+Download from [https://github.com/atlasnail/ap-conbunn/releases/latest the latest GitHub release]:
+* <code>ConbunnArchipelago-Snail-setup.zip</code>: two-stage Windows installer, BepInEx, client, APWorld, sample YAML, and third-party notices/source.
+* <code>ConbunnArchipelago-Snail-client.zip</code>: client-only package for an existing BepInEx installation.
+* <code>conbunn_cardboard_snail.apworld</code>: the Archipelago world package.
+* <code>test.yaml</code>: documented example player file.
+
+== Setup ==
+=== Using the setup package ===
+# Close the game and back up your saves. Extract the setup ZIP into a separate folder.
+# Run <code>Install.cmd</code> and enter the game folder containing <code>ConbunnCardboard.exe</code>. Steam's '''Manage → Browse local files''' opens that folder.
+# On a first installation, the installer adds '''BepInEx only''' and stops. '''Launch the game once through Steam, then close it. BepInEx must generate its folders before putting any mod in its plugins folder.'''
+# Run <code>Install.cmd</code> again. It installs the client and backs up an existing <code>ConbunnArchipelago</code> plugin folder. An existing, initialized BepInEx installation can install the client in one pass.
+# Disable any other Conbunnipelago client. Only one game client should be loaded at a time; the original and Snail APWorlds may remain installed together.
+# In the Archipelago launcher, choose '''Install APWorld''' and select <code>conbunn_cardboard_snail.apworld</code>. Restart the launcher if prompted.
+# Copy <code>test.yaml</code> into Archipelago's <code>Players</code> folder, change <code>name:</code>, choose your options, and generate a '''new''' multiworld.
+# Start the game. On the title screen, press '''F8''', enter the server, slot and password, then select '''Connect'''.
+
+The installer preserves an existing BepInEx loader. It stops if an unfamiliar <code>winhttp.dll</code> is present without BepInEx, or if the game is running.
+
+=== Manual installation ===
+# Close the game and back up your saves.
+# Extract [https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.5 BepInEx 5.4.23.5 Windows x64] into the folder containing <code>ConbunnCardboard.exe</code>.
+# '''Launch the game once through Steam, then close it.''' Confirm that BepInEx has created its <code>plugins</code> and <code>config</code> folders before adding the mod.
+# Disable any other Conbunnipelago client. Extract the client ZIP into the game folder. The DLL should be at <code>BepInEx/plugins/ConbunnArchipelago/ConbunnArchipelago.dll</code>, with its <code>Data</code> folder beside it.
+# Install the APWorld, customize the YAML and generate a new seed as above.
+
+When upgrading from v0.4.4 or earlier, update both the client and APWorld. Existing initialized BepInEx installations do not need another first-run setup. Keep the older client if you still need to play older seeds.
+
+== Checks ==
+The default configuration has '''296 checks''':
+* 250 cardboard coin pickups.
+* 40 CD pickups, named after their disc titles followed by <code>(CD)</code>.
+* 5 costume rewards.
+* 1 NPC check: the Museum Book.
+
+CD and costume checks can be disabled independently. Optional region visits add '''22 checks''', one for arriving in each logic region, including the starting region. Connie's house shares Cutout Forest's visit. There are between '''251 and 318 checks''', depending on these options.
+
+With <code>cd_checks: false</code>, all 40 CDs remain in their normal locations and are collected locally for the goal; no CD items are shuffled. With <code>costume_checks: false</code>, costume rewards remain ordinary local rewards.
+
+Physical coins count toward coin requirements. Receiving a filler item does not add physical coins or other progression.
+
+== Items and progression ==
+There are '''30 item names''':
+* 19 transition unlocks, named after their destinations, such as <code>Transition Unlock: Ribbon Village</code>.
+* Three abilities: '''Dash''', '''Bounce Pads''' and '''Cable Car'''.
+* '''CD''', a progression item when CD checks are enabled.
+* Four filler items: '''Cardboard Coin''', '''Fans''', '''Junk Vinyl''' and '''Broken Headphones'''. Fans means music fans. These items provide no additional progression or currency.
+* Three trap items: '''Movement Trap''', '''Teleport Trap''' and '''Sluggish Trap'''.
+
+Filler is divided evenly between the four filler names. Trap items, when enabled, replace a small amount of filler; they do not replace abilities, transition unlocks or CDs.
+
+=== Transitions ===
+In newly generated v0.5.1 seeds, both ends of a gate require the same transition unlock and associated movement abilities. A free exit can no longer leave the return entrance locked. Existing v0.5.0 seeds keep their original gate rules. For example, Ink Beach needs Bounce Pads as well as its transition unlock. Some main-area connections depend on movement abilities rather than separate entrance items. Cable Car connects Ribbon Village and Polystyrene Peak.
+
+Walking into a locked transition displays '''nuh uh!''' and identifies the missing unlock. This explains the gate without preventing movement elsewhere.
+
+=== Goal ===
+Collect the required number of CDs, reach the '''Cardbun Festival''', and '''talk to the DJ'''. The default goal is 25 CDs, with 40 CDs in the shuffled pool. A lower goal can be selected for a shorter run. With CD checks off, physical CD pickups still satisfy the goal.
+
+=== Jump pads ===
+Jump pads are controlled by the '''Bounce Pads''' Archipelago item. They remain hidden and inactive until it is received, unless starting access is enabled.
+
+<code>bounce_pad_placement</code> offers five modes:
+* <code>normal</code>: ordinary multiworld placement.
+* <code>start</code>: start with access.
+* <code>local</code>: keep the item in the player's own world.
+* <code>early_local</code>: request an early placement in the player's world.
+* <code>early_global</code>: request an early placement anywhere in the multiworld.
+
+Early placement uses Archipelago's early-item rules; it does not guarantee a particular amount of playtime. Local modes conflict with placing Bounce Pads in <code>non_local_items</code>. The legacy <code>start_with_bounce_pads: true</code> setting takes priority over the placement mode.
+
+=== Starting locations and costumes ===
+The default start is Connie's house. A starting region can instead be selected from '''Cutout Forest''', '''Ribbon Village''', '''Paper Bay''', '''Clay Canyon''' and '''Polystyrene Peak'''. <code>random_region</code> chooses one of those five regions at generation time.
+
+The selected region becomes the starting point for generation logic. The check browser follows the current region and saved fast-travel stops. Its entrance unlock, if applicable, is precollected and replaced by filler. The rules distinguish free downhill paths from uphill routes that require Bounce Pads. Reached loading zones are recorded for return travel, so dropping to an earlier area does not strand the player away from missed coins. Bounce Pads still follow their configured placement mode. This changes which unlocks are useful first; it does not shuffle entrance destinations. Existing saves resume at their checkpoints instead of returning to the initial start.
+
+<code>random_starting_costume</code> starts Connie wearing a seed-selected non-default costume. <code>randomize_costume_on_transition</code> chooses a different costume after every transition. Both are cosmetic: they do not collect costume checks or skip the underlying costume rewards.
+
+=== Traps ===
+Traps are '''off by default'''. With the master switch on, each trap type can also be enabled or disabled independently.
+
+{| class="wikitable"
+! Trap !! Effect
+|-
+| Movement Trap || Swaps and flips movement directions for 10 gameplay seconds. The same scramble affects keyboard and controller through the game's shared input system.
+|-
+| Teleport Trap || Sends Connie to a reachable, unlocked transition arrival point using the game's camera, lighting, music and transition pipeline. Respawn and special-case transitions are excluded.
+|-
+| Sluggish Trap || Halves movement speed for 10 gameplay seconds. Jumping and Dash remain available.
+|}
+
+Timed traps show an on-screen countdown. Timers pause in menus, dialogue, the CD collection screen and Archipelago panels. Effects queue instead of stacking, with at least five gameplay seconds between effects. Traps wait for ordinary gameplay before activating.
+
+The default trap percentage, when enabled, is 1% of filler, rounded down. The allowed range is 0–2%, with a maximum of '''five traps total per player'''. A normal configuration usually contains about two traps at 1%. Disabling all individual types produces no traps even when the master switch is on.
+
+Queued traps and consumed-item history are saved per AP save so reconnecting does not replay consumed traps. An interrupted active timed effect ends on restart.
+
+== YAML options ==
+Custom options go under <code>Conbunn Cardboard (Snail Version):</code>. The [https://github.com/atlasnail/ap-conbunn/blob/main/world/test.yaml sample YAML] contains comments for every option.
+
+{| class="wikitable"
+! Option !! Values !! Default !! Description
+|-
+| <code>cd_checks</code> || true / false || true || Shuffle CDs and make CD pickups checks. Off keeps all 40 CDs local and ignores <code>cds_in_pool</code>.
+|-
+| <code>costume_checks</code> || true / false || true || Make costume rewards checks. Off leaves them as local rewards.
+|-
+| <code>visit_checks</code> || true / false || false || Add 22 region-arrival checks, including the starting region.
+|-
+| <code>cds_required_to_goal</code> || 5–40 || 25 || Number of CDs needed for the DJ goal.
+|-
+| <code>cds_in_pool</code> || 5–40 || 40 || Number of shuffled CDs. Must be at least the goal when CD checks are on.
+|-
+| <code>traps</code> || true / false || false || Master switch for traps.
+|-
+| <code>trap_percentage</code> || 0–2 || 1 || Percentage of filler replaced by traps, rounded down and capped at five total.
+|-
+| <code>movement_trap</code> || true / false || true || Allow movement scrambling when traps are enabled.
+|-
+| <code>teleport_trap</code> || true / false || true || Allow teleport traps when traps are enabled.
+|-
+| <code>sluggish_trap</code> || true / false || true || Allow half-speed traps when traps are enabled.
+|-
+| <code>starting_location</code> || vanilla / cutout_forest / ribbon_village / paper_bay / clay_canyon / polystyrene_peak / random_region || vanilla || Select the initial region. Resuming a save keeps its checkpoint.
+|-
+| <code>bounce_pad_placement</code> || normal / start / local / early_local / early_global || normal || Choose how Bounce Pads enter the game.
+|-
+| <code>start_with_dash</code> || true / false || false || Precollect Dash and replace the pool copy with filler.
+|-
+| <code>start_with_bounce_pads</code> || true / false || false || Precollect Bounce Pads. Overrides <code>bounce_pad_placement</code>.
+|-
+| <code>start_with_cable_car</code> || true / false || false || Precollect Cable Car and replace the pool copy with filler.
+|-
+| <code>random_starting_costume</code> || true / false || false || Wear a seed-selected non-default costume without collecting its check.
+|-
+| <code>randomize_costume_on_transition</code> || true / false || false || Wear a different random costume after each transition without collecting costume checks.
+|}
+
+Example player file using the normal defaults:
+<pre>
+name: YourName
+game: Conbunn Cardboard (Snail Version)
+requires:
+  version: 0.6.5
+
+Conbunn Cardboard (Snail Version):
+  cds_required_to_goal: 25
+  cds_in_pool: 40
+  cd_checks: true
+  costume_checks: true
+  visit_checks: false
+  traps: false
+  trap_percentage: 1
+  movement_trap: true
+  teleport_trap: true
+  sluggish_trap: true
+  starting_location: vanilla
+  bounce_pad_placement: normal
+  start_with_dash: false
+  start_with_bounce_pads: false
+  start_with_cable_car: false
+  random_starting_costume: false
+  randomize_costume_on_transition: false
+</pre>
+
+Standard Archipelago options such as <code>start_inventory</code>, <code>start_inventory_from_pool</code>, <code>local_items</code>, hints and excluded locations are also available. Minimal accessibility is forced back to full.
+
+Generation rejects a shuffled CD pool below the CD goal, conflicting local/non-local Bounce Pad settings, or duplicate requests for the same starting ability through a start toggle and <code>start_inventory_from_pool</code>. Do not also request a starting-region unlock from the pool when it is already granted by the chosen start.
+
+== Loading-zone fast travel ==
+Press '''F6''' to return to a loading zone already reached in this AP session. The starting region and subsequent arrivals are recorded durably. Confirmed visit checks can restore known destinations from older v0.5.0 saves. Unvisited destinations remain unavailable; travel does not grant transition items or collect pickups.
+
+Travel uses the game's arrival, camera, lighting and music pipeline, and restores special gravity settings appropriately. It is disabled during pause screens, dialogue, CD collection, saving and other transitions. Learned stops also provide real return routes for the check browser, even before Bounce Pads are available.
+
+== Client controls and notifications ==
+{| class="wikitable"
+! Key !! Action
+|-
+| '''F6''' || Open or close fast travel to loading zones already reached. Stops are saved per AP session.
+|-
+| '''F8''' || Open or close the connection panel. Connect from the title screen with the server address, slot and password.
+|-
+| '''F7''' || Switch between cardboard toast cards and the compact text feed. The display choice is remembered locally.
+|-
+| '''F9''' || Open or close the check browser. Search by check or region and filter All, Available, Remaining or Done.
+|}
+
+Panels release the cursor and block gameplay input. Close them before moving. Scheme-less hosted addresses such as <code>archipelago.gg:PORT</code> automatically select secure WebSockets; explicit <code>wss://</code> URLs also work. A failed plain handshake gets one secure attempt. Reconnect failures stop after three attempts and leave an actionable error visible. The connection panel remembers the last server, slot and password locally; the password is stored in plain text in the BepInEx config.
+
+Toast cards show item information and timestamps, pairing a local check with its reward in solo seeds. Multiplayer sends identify the recipient. The text feed keeps the latest 80 entries in memory, using green for items, blue for checks, purple for players and pink for trap items. It includes both received items and items sent to other players. Repeated acknowledgements do not generate duplicate cards, and overlapping check IDs from different players are handled separately.
+
+=== Check browser ===
+The browser uses the current region, saved fast-travel stops, current inventory and physically collected coins. It accounts for directional cliffs, jump-pad requirements and both gate ends. It displays confirmed, pending, available and locked checks, and omits disabled check categories. It remains usable during a disconnection after the session data has loaded.
+
+'''Available''' is an estimate of logical access, not a route guide or a guarantee that a platform can be reached from the player's current position. The browser does not reveal item placements or request hints from the server.
+
+== Saves and reconnecting ==
+AP saves use filenames beginning <code>ConbunnArchipelagoSnail_</code> and are separated by seed, team and slot. Unsent checks are kept under <code>BepInEx/config/ConbunnArchipelagoSnail</code> and sent after reconnecting to the same seed and slot.
+
+Disconnecting leaves the AP save attached. Reconnect to the same slot or restart the game to return to vanilla. If AP save setup fails, restart before retrying. Keep a backup: testing with redirected disposable saves does not prove every production-save interaction is isolated.
+
+== Troubleshooting ==
+* '''Plugin does not load:''' confirm BepInEx's required first game launch was completed, then check the DLL path and <code>BepInEx/LogOutput.log</code> (or <code>LogOutput.txt</code> on some installations).
+* '''Cannot connect:''' the slot must use <code>Conbunn Cardboard (Snail Version)</code>, with a v0.5.0 or v0.5.1 seed and matching game data.
+* '''Conflicting clients:''' disable older Conbunnipelago BepInEx or MelonLoader clients. Only one game client should run at a time.
+* '''Unexpected save state:''' restart the game; if it persists, restore a backup and report the problem with the log.
+
+== Notes and credits ==
+* The release has world-option/full-fill tests, archive and installer checks, isolated Unity runtime tests against a local Archipelago server, and native-rendered UI inspection. It has not had a full start-to-finish playthrough. Physical controller interaction, remote servers, every teleport route and production-save isolation need broader playtesting.
+* The client uses uncompressed WebSockets; Archipelago warns about this.
+* World tables and mappings derive from [https://github.com/SWCreeperKing/Conbunnipelago/releases/tag/v0.1.3 Conbunnipelago v0.1.3], which has no stated source license. No license is claimed for the derived project.
+* The optional setup bundle includes the official BepInEx 5.4.23.5 release, its MIT notice and other third-party notices, plus the corresponding LGPL UnityDoorstop 4.5.0 source archive. No game assemblies are packaged.
+
+== External links ==
+* [https://github.com/atlasnail/ap-conbunn Source and README]
+* [https://github.com/atlasnail/ap-conbunn/releases/latest Downloads]
+* [https://github.com/atlasnail/ap-conbunn/blob/main/world/test.yaml Documented sample YAML]
+* [https://github.com/atlasnail/ap-conbunn/issues Bug reports]
+* [https://store.steampowered.com/app/2004590/Conbunn_Cardboard/ Conbunn Cardboard on Steam]
+
+[[Category:PC implementations]]
+[[Category:Platformer implementations]]
+[[Category:Implementations]]
+[[Category:Custom implementations]]

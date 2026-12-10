@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="ProtocolHarness.cs" />
+    <Compile Include="../client/ArchipelagoClient.cs" Link="ArchipelagoClient.cs" />
+    <Compile Include="../client/WorldLogic.cs" Link="WorldLogic.cs" />
+    <Reference Include="Newtonsoft.Json"><HintPath>../../ConbunnCardboard_Data/Managed/Newtonsoft.Json.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

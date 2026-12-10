@@ -33,7 +33,10 @@ Conbunn Cardboard (Snail Version):
   # Any of those names can also be selected directly. The chosen region's
   # transition unlock is precollected (replaced by filler), and the generator
   # and in-memory check browser both use that region as their starting point.
-  # Return routes stay open; this does not shuffle entrance destinations.
+  # Gates require the same unlock/abilities in both directions. F6 records zones
+  # you have reached for fast travel, preventing one-way drops from stranding you.
+  # The browser accounts for current area, learned stops and jump-pad requirements.
+  # This does not shuffle entrances or silently grant Bounce Pads for later starts.
   # Resuming a save keeps your current checkpoint instead of moving you again.
   starting_location: vanilla
 

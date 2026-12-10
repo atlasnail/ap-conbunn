@@ -7,7 +7,7 @@ using System.Text;
 if (!OperatingSystem.IsWindows()) throw new PlatformNotSupportedException();
 string project = Path.GetFullPath(Path.Combine(Environment.CurrentDirectory, ".test-work/runtime-test/game"));
 string exe = Path.Combine(project, "ConbunnCardboard.exe");
-string result = Path.Combine(project, "content-result.txt");
+string result = Path.Combine(project, Array.IndexOf(args, "--network") >= 0 ? "network-result.txt" : "content-result.txt");
 string log = Path.Combine(project, "ui-native.log");
 if (!File.Exists(exe)) throw new FileNotFoundException("Disposable player missing", exe);
 if (File.Exists(result)) File.Delete(result);

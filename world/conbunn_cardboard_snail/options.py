@@ -79,7 +79,9 @@ class TrapPercentage(Range):
 class StartingLocation(Choice):
     """Start at home, or choose a safe main-region entrance. Random chooses one of the five regions.
     The chosen region's entrance item starts unlocked and is replaced by filler.
-    Return routes and generation logic follow the resolved starting region.
+    Reached loading zones are recorded for F6 fast travel, so downhill backtracking
+    cannot strand you below missed coins. Gates use the same unlock and movement
+    requirements in both directions. Bounce Pads remain subject to their own option.
     """
     display_name = "Starting location"
     option_vanilla = 0

@@ -28,10 +28,26 @@ namespace ConbunnArchipelago
         private static string activeTrap;
         private static float remaining, pollAt, cooldown;
         private static string region;
+        private static readonly HashSet<string> travelRegions = new HashSet<string>();
+        public static bool CanTravel
+        {
+            get
+            {
+                if (!InGame || Time.timeScale <= 0) return false;
+                var dialogue = Object.FindObjectOfType<PlayerDialogue>();
+                var menu = Object.FindObjectOfType<PauseMenu>();
+                var cd = Object.FindObjectOfType<CDConseguido>();
+                return dialogue != null && !dialogue.estaHablando && !dialogue.estaTransition &&
+                    (menu == null || !menu.estaPausa) && (cd == null || !cd.estaCDGet) &&
+                    (SaveFileTrigger.Instance == null || !SaveFileTrigger.Instance.isSaving);
+            }
+        }
         public static string CurrentRegion { get { return region ?? "Unknown"; } }
         public static string TrapStatus { get { return remaining > 0 ? activeTrap + "  " + Mathf.CeilToInt(remaining) + "s" : ""; } }
         public static bool CDChecks { get { return Option("cd_checks", true); } }
         public static bool CostumeChecks { get { return Option("costume_checks", true); } }
+        public static bool BidirectionalGates { get { return (int?)client.SlotData["logic_version"] >= 2; } }
+        public static string MissingGate(string trigger) { return WorldLogic.MissingGate(world, trigger, item => Count(item) > 0); }
         private static bool Option(string name, bool fallback = false)
         { return client == null || client.SlotData[name] == null ? fallback : (int)client.SlotData[name] != 0; }
         private static bool InGame { get { return GameHooks.Active && SceneManager.GetActiveScene().name == "ConbunnGame"; } }
@@ -40,13 +56,7 @@ namespace ConbunnArchipelago
         {
             get
             {
-                if (!InGame || Time.timeScale <= 0 || panel.ShowPanel || panel.ShowChecks) return false;
-                var dialogue = Object.FindObjectOfType<PlayerDialogue>();
-                var menu = Object.FindObjectOfType<PauseMenu>();
-                var cd = Object.FindObjectOfType<CDConseguido>();
-                return dialogue != null && !dialogue.estaHablando && !dialogue.estaTransition &&
-                    (menu == null || !menu.estaPausa) && (cd == null || !cd.estaCDGet) &&
-                    (SaveFileTrigger.Instance == null || !SaveFileTrigger.Instance.isSaving);
+                return CanTravel && !panel.ShowPanel && !panel.ShowChecks && !panel.ShowTravel;
             }
         }
 
@@ -83,20 +93,26 @@ namespace ConbunnArchipelago
         public static HashSet<string> ReachableRegions()
         {
             string start = (string)client.SlotData["resolved_start_region"] ?? "Cutout Forest";
-            var reached = new HashSet<string> { "Menu", start };
-            var edges = world["edges"].OfType<JArray>().Concat(world["return_edges"].OfType<JArray>()).ToArray();
-            bool changed;
-            do
-            {
-                changed = false;
-                foreach (var edge in edges)
-                {
-                    if ((string)edge[0] == "Menu") continue;
-                    if (reached.Contains((string)edge[0]) && edge[2].Values<string>().All(x => Count(x) > 0))
-                        changed |= reached.Add((string)edge[1]);
-                }
-            } while (changed);
+            // A one-way drop changes what is reachable now. Do not keep using the
+            // original spawn as if the player could still return there without pads.
+            if (InGame && region != null) start = region;
+            var reached = WorldLogic.Reachable(world, start, item => Count(item) > 0, BidirectionalGates);
+            // Learned loading zones provide real return routes even when a cliff
+            // cannot be climbed yet. New areas still obey their gates/abilities.
+            if (InGame)
+                foreach (string learned in travelRegions)
+                    reached.UnionWith(WorldLogic.Reachable(world, learned, item => Count(item) > 0, BidirectionalGates));
             return reached;
+        }
+
+        public static string[] TravelRegions() { return travelRegions.OrderBy(x => x, StringComparer.Ordinal).ToArray(); }
+
+        private static void LearnTravelRegion(string area)
+        {
+            if (area == null || !world["regions"].Values<string>().Contains(area) || travelRegions.Contains(area)) return;
+            var learned = travelRegions.Concat(new[] { area }).ToArray();
+            ES3.Save("AP_fast_travel_regions", learned);
+            travelRegions.Add(area);
         }
 
         public static CheckEntry[] Checks()
@@ -116,9 +132,8 @@ namespace ConbunnArchipelago
             }).Select(row => {
                 string name = (string)row[0];
                 long id = locations[name];
-                var rules = world["rules"][name] as JArray;
                 bool reachable = reached.Contains((string)row[1]) &&
-                    (rules == null || rules.OfType<JArray>().All(rule => Count((string)rule[1]) >= (int)rule[2]));
+                    WorldLogic.LocationRules(world, name, (string)row[1], BidirectionalGates).All(rule => Count((string)rule[1]) >= (int)rule[2]);
                 return new CheckEntry { Name = name, Region = (string)row[1], State = checkedIds.Contains(id) ? "Done" :
                     pending.Contains(id) ? "Pending" : reachable ? "Available" : "Locked" };
             }).ToArray();
@@ -132,6 +147,16 @@ namespace ConbunnArchipelago
                 if (!attached)
                 {
                     LoadTrapState();
+                    travelRegions.Clear();
+                    foreach (string area in ES3.Load("AP_fast_travel_regions", new string[0])) travelRegions.Add(area);
+                    LearnTravelRegion((string)client.SlotData["resolved_start_region"] ?? "Cutout Forest");
+                    // v0.5.0 had visit checks but no travel journal. Confirmed visits
+                    // can restore known destinations without revealing any new area.
+                    foreach (string area in world["regions"].Values<string>())
+                    {
+                        long visit;
+                        if (locations.TryGetValue("Visit: " + area, out visit) && client.CheckedLocations.Contains(visit)) LearnTravelRegion(area);
+                    }
                 }
                 var newItems = client.Inventory.Where(x => x.Index > lastItem).ToArray();
                 if (newItems.Length > 0)
@@ -151,6 +176,7 @@ namespace ConbunnArchipelago
                     var m = SaveLoadManager.Instance;
                     string key = m.ubicationNameFinal[FileIndex];
                     region = (string)world["region_keys"][key] ?? region;
+                    if (Playable && region != null) LearnTravelRegion(region);
                     if (Playable && Option("visit_checks") && region != null) RecordVisit(region);
                 }
                 if (!Playable) return;
@@ -256,7 +282,21 @@ namespace ConbunnArchipelago
         private static TransitionTrigger FindStart(string name)
         {
             return Resources.FindObjectsOfTypeAll<TransitionTrigger>().FirstOrDefault(t => t != null &&
-                t.gameObject.scene.name == "ConbunnGame" && t.name == name && !t.isRespawn);
+                t.gameObject.scene.name == "ConbunnGame" && t.name == name && !t.isRespawn && !string.IsNullOrEmpty(t.ubicationPreciseData));
+        }
+
+        public static bool FastTravel(string area)
+        {
+            if (!CanTravel || !travelRegions.Contains(area)) return false;
+            string preferred = (string)world["start_triggers"][area];
+            var stop = preferred == null ? null : FindStart(preferred);
+            if (stop == null)
+                stop = Resources.FindObjectsOfTypeAll<TransitionTrigger>().FirstOrDefault(t => t != null &&
+                    t.gameObject.scene.name == "ConbunnGame" && !t.isRespawn && !string.IsNullOrEmpty(t.ubicationPreciseData) &&
+                    (string)world["region_keys"][t.ubicationPreciseData] == area);
+            if (stop == null) { panel.Toast("Travel unavailable", "No safe loading-zone arrival was found for " + area + "."); return false; }
+            TravelTo(stop);
+            return true;
         }
 
         // Let the game's own transition pipeline update camera, lighting, music and save position.
@@ -271,6 +311,7 @@ namespace ConbunnArchipelago
                 string unlock = "Transition Unlock: " + area;
                 bool gated = world["unlocks"].Values<string>().Contains(unlock);
                 if (area == null || !reachable.Contains(area) || (gated && Count(unlock) == 0)) continue;
+                if (region != null && !WorldLogic.Reachable(world, area, item => Count(item) > 0, BidirectionalGates).Contains(region)) continue;
                 var player = Object.FindObjectOfType<PlayerMovement>();
                 if (player != null && Vector3.Distance(player.transform.position, new Vector3(trigger.positionX, trigger.positionY, trigger.positionZ)) < 5f) continue;
                 // Duplicate trigger colliders share destinations; select each stop only once.
@@ -279,6 +320,12 @@ namespace ConbunnArchipelago
             }
             if (candidates.Count == 0) return false;
             var stop = candidates[UnityEngine.Random.Range(0, candidates.Count)];
+            TravelTo(stop);
+            return true;
+        }
+
+        private static void TravelTo(TransitionTrigger stop)
+        {
             var m = SaveLoadManager.Instance;
             m.conniePosX[FileIndex] = stop.positionX; m.conniePosY[FileIndex] = stop.positionY; m.conniePosZ[FileIndex] = stop.positionZ;
             m.lightingID[FileIndex] = stop.lightingID; m.pauseCursorID[FileIndex] = stop.pauseCursorID;
@@ -288,10 +335,18 @@ namespace ConbunnArchipelago
             if (movement != null) movement.rb.velocity = Vector3.zero;
             Object.FindObjectOfType<PlayerDialogue>().estaHablando = true;
             Object.FindObjectOfType<PlayerDialogue>().estaTransition = true;
-            tc.isRespawnCT = false; tc.isExceptionCT = false; tc.changeMusicCT = true; tc.resetElementsCT = true;
+            tc.isRespawnCT = false; tc.isExceptionCT = stop.isException; tc.isExceptionIDCT = stop.isExceptionID;
+            tc.changeMusicCT = true; tc.resetElementsCT = true;
+            // Reset low gravity when leaving the special region without using its exit trigger.
+            m.gravityID[FileIndex] = stop.isException && stop.isExceptionID == 4 ? 1 : 0;
             tc.saveInTransitions = true;
             tc.TransitionControllerEnterFile();
-            return true;
+            // The native transition saver has a four-second cooldown. A quick F6
+            // return must still resume at its destination if the game is closed now.
+            ES3.Save("F_conniePosX", m.conniePosX); ES3.Save("F_conniePosY", m.conniePosY); ES3.Save("F_conniePosZ", m.conniePosZ);
+            ES3.Save("F_lightingID", m.lightingID); ES3.Save("F_pauseCursorID", m.pauseCursorID);
+            ES3.Save("F_ubicationPrecise", m.ubicationSpecific); ES3.Save("F_gravityID", m.gravityID);
+            ES3.Save("G_ubicationNameFinal", m.ubicationNameFinal); ES3.Save("G_ubicationNameESP", m.ubicationNameESP); ES3.Save("G_ubicationNameENG", m.ubicationNameENG);
         }
 
         [HarmonyPatch(typeof(SaveLoadManager), "EnterFileActions")]
@@ -333,6 +388,7 @@ namespace ConbunnArchipelago
                 if (!GameHooks.Active) return;
                 string key = SaveLoadManager.Instance.ubicationNameFinal[FileIndex];
                 region = (string)world["region_keys"][key] ?? region;
+                if (region != null) LearnTravelRegion(region);
                 if (Option("visit_checks") && region != null) RecordVisit(region);
                 if (Option("randomize_costume_on_transition"))
                 {
